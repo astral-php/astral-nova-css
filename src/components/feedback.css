@@ -4,8 +4,8 @@
   gap: 0.25rem;
   padding: 0.2rem 0.55rem;
   border-radius: var(--nova-radius-full);
-  color: var(--nova-primary);
-  background: var(--nova-primary-soft);
+  color: color-mix(in oklch, var(--nova-primary) 80%, var(--nova-text));
+  background: var(--nova-opacity-25, var(--nova-primary-soft));
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.4;
@@ -31,6 +31,45 @@
   background: var(--nova-info-soft);
 }
 
+/* Numeric counter (standalone or nested in btn / icon-btn) */
+.nova-count,
+.nova-badge--count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: var(--nova-radius-full);
+  color: var(--nova-primary-contrast);
+  background: var(--nova-primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.nova-count--soft {
+  color: var(--nova-primary);
+  background: var(--nova-primary-soft);
+}
+
+.nova-count--danger {
+  color: var(--nova-danger-contrast, #fff);
+  background: var(--nova-danger);
+}
+
+.nova-count--dot {
+  position: absolute;
+  top: -0.2rem;
+  inset-inline-end: -0.2rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.28rem;
+  font-size: 0.62rem;
+  pointer-events: none;
+}
+
 .nova-avatar {
   width: 3.5rem;
   height: 3.5rem;
@@ -42,6 +81,86 @@
   background: var(--nova-primary-soft);
   font-size: 1.35rem;
   font-weight: 800;
+}
+
+.nova-avatar--sm {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.75rem;
+}
+
+.nova-avatar--md {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1rem;
+}
+
+.nova-avatar--lg {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.35rem;
+}
+
+.nova-avatar--xl {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 1.6rem;
+}
+
+.nova-empty {
+  display: grid;
+  gap: 0.75rem;
+  place-items: center;
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed var(--nova-border);
+  border-radius: var(--nova-radius-md);
+  background: color-mix(in oklch, var(--nova-surface) 70%, var(--nova-background));
+  text-align: center;
+}
+
+.nova-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--nova-radius-full);
+  color: var(--nova-primary);
+  background: var(--nova-primary-soft);
+}
+
+.nova-empty__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.nova-empty__text {
+  margin: 0;
+  max-width: 28ch;
+  color: var(--nova-text-muted);
+  font-size: 0.9rem;
+}
+
+.nova-kbd {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.35rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--nova-border);
+  border-bottom-width: 2px;
+  border-radius: 0.35rem;
+  color: var(--nova-text-muted);
+  background: var(--nova-surface);
+  font-family: var(--nova-font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.nova-divider {
+  height: 1px;
+  margin: var(--nova-space-6, 1.5rem) 0;
+  border: 0;
+  background: var(--nova-border);
 }
 
 .nova-description-list {
@@ -118,4 +237,103 @@
 
 .nova-text-muted {
   color: var(--nova-text-muted);
+}
+
+/* Skeleton / progress / spinner */
+.nova-skeleton {
+  display: block;
+  border-radius: var(--nova-radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--nova-opacity-06, color-mix(in oklch, var(--nova-primary) 6%, transparent)) 0%,
+    var(--nova-opacity-12, color-mix(in oklch, var(--nova-primary) 12%, transparent)) 50%,
+    var(--nova-opacity-06, color-mix(in oklch, var(--nova-primary) 6%, transparent)) 100%
+  );
+  background-size: 200% 100%;
+  animation: nova-skeleton-shine 1.2s ease-in-out infinite;
+}
+
+.nova-skeleton--text {
+  height: 0.85rem;
+  width: 100%;
+}
+
+.nova-skeleton--title {
+  height: 1.25rem;
+  width: 60%;
+}
+
+.nova-skeleton--avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--nova-radius-full);
+}
+
+.nova-skeleton--card {
+  height: 8rem;
+  width: 100%;
+}
+
+@keyframes nova-skeleton-shine {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.nova-progress {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--nova-radius-full);
+  background: var(--nova-opacity-12, var(--nova-primary-soft));
+}
+
+.nova-progress__bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--nova-primary);
+  transition: width var(--nova-transition-normal, 220ms ease);
+}
+
+.nova-progress--success .nova-progress__bar {
+  background: var(--nova-success);
+}
+
+.nova-spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--nova-opacity-25, var(--nova-primary-soft));
+  border-top-color: var(--nova-primary);
+  border-radius: var(--nova-radius-full);
+  animation: nova-spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+.nova-spinner--sm {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.nova-spinner--lg {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-width: 3px;
+}
+
+@keyframes nova-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nova-skeleton {
+    animation: none;
+  }
+
+  .nova-spinner {
+    animation: none;
+    border-top-color: var(--nova-primary);
+    opacity: 0.85;
+  }
 }

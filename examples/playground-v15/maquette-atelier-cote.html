@@ -1,0 +1,863 @@
+<!doctype html>
+<html
+  lang="fr"
+  data-nova-univers="premium"
+  data-nova-theme="orange"
+  data-nova-mode="light"
+  data-nova-canvas="pale"
+>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Atelier Côte — maquette landing restauration Premium orange, fond pâle.">
+  <title>Atelier Côte — Exemple de maquette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=15-maquette2">
+  <style>
+    [data-nova-univers="premium"] {
+      --nova-font-display: "Instrument Serif", Georgia, serif;
+      --nova-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    .site {
+      min-height: 100vh;
+      color: var(--nova-text);
+      background: var(--nova-background);
+    }
+
+    .site-wrap {
+      width: min(72rem, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in oklch, var(--nova-background) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--nova-border);
+    }
+
+    .site-nav .site-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .site-brand {
+      font-family: var(--nova-font-display);
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.25rem;
+      align-items: center;
+    }
+
+    .site-nav-links a:not(.nova-btn) {
+      color: var(--nova-text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .site-nav-links a:not(.nova-btn):hover {
+      color: var(--nova-text);
+    }
+
+    /* Spécificité > .site-nav-links a — texte blanc lisible sur primary */
+    .site-nav-links .nova-btn-primary,
+    .site-nav-links .nova-btn-primary:hover {
+      color: #ffffff;
+    }
+
+    .site .nova-btn-primary {
+      color: var(--nova-primary-contrast, #ffffff);
+    }
+
+    .site-hero {
+      padding: clamp(3rem, 9vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem);
+    }
+
+    .site-hero-grid {
+      display: grid;
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: stretch;
+    }
+
+    @media (width >= 56rem) {
+      .site-hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .site-hero .nova-display {
+      margin: 0.35rem 0 1rem;
+      max-width: 11ch;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .site-hero .nova-lead {
+      margin: 0;
+      max-width: 36ch;
+      color: var(--nova-text-muted);
+      font-size: 1.05rem;
+    }
+
+    .site-hero-panel {
+      position: relative;
+      min-height: 24rem;
+      border-radius: var(--nova-radius-xl);
+      overflow: hidden;
+      box-shadow: var(--nova-shadow-card);
+      color: #fff7f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.75rem;
+      background: #1a120c center / cover no-repeat;
+    }
+
+    .site-hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgb(10 8 6 / 78%) 100%);
+    }
+
+    .site-hero-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-hero-panel p {
+      margin: 0;
+      max-width: 22ch;
+      font-family: var(--nova-font-display);
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      line-height: 1.15;
+    }
+
+    .site-hero-panel span {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .site-section {
+      padding: clamp(2.25rem, 6vw, 4rem) 0;
+    }
+
+    .site-section__head {
+      max-width: 42rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .site-section__head h2 {
+      margin: 0.25rem 0 0.65rem;
+      font-family: var(--nova-font-display);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      letter-spacing: -0.02em;
+      font-weight: 500;
+    }
+
+    .site-section__head p {
+      margin: 0;
+      color: var(--nova-text-muted);
+    }
+
+    .site-cards {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+
+    .site-card {
+      background: var(--nova-card-bg, #fff);
+      border: 1px solid var(--nova-border);
+      border-radius: var(--nova-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--nova-shadow-sm, 0 1px 2px rgb(0 0 0 / 4%));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-card__media {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      width: 100%;
+      display: block;
+      background: var(--nova-surface);
+    }
+
+    .site-card__body {
+      padding: 1.15rem 1.2rem 1.35rem;
+    }
+
+    .site-card__meta {
+      margin: 0 0 0.45rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--nova-primary);
+      font-weight: 600;
+    }
+
+    .site-card h3 {
+      margin: 0 0 0.45rem;
+      font-family: var(--nova-font-display);
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .site-card p {
+      margin: 0;
+      color: var(--nova-text-muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .site-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+    }
+
+    .site-quote {
+      border-block: 1px solid var(--nova-border);
+      padding: clamp(2.5rem, 7vw, 4rem) 0;
+      text-align: center;
+    }
+
+    .site-quote blockquote {
+      margin: 0 auto;
+      max-width: 22ch;
+      font-family: var(--nova-font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.65rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-style: italic;
+    }
+
+    .site-quote cite {
+      display: block;
+      margin-top: 1rem;
+      font-style: normal;
+      font-size: 0.9rem;
+      color: var(--nova-text-muted);
+    }
+
+    .site-split {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (width >= 52rem) {
+      .site-split {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .site-panel {
+      background: var(--nova-card-bg, #fff);
+      border: 1px solid var(--nova-border);
+      border-radius: var(--nova-radius-xl);
+      padding: 1.35rem 1.4rem;
+    }
+
+    .site-panel h3 {
+      margin: 0 0 1rem;
+      font-family: var(--nova-font-display);
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+
+    .site-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .site-form-row {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (width >= 36rem) {
+      .site-form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .site-gallery {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .site-gallery img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: var(--nova-radius-md);
+      display: block;
+    }
+
+    .site-gallery img:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 14rem;
+    }
+
+    .site-cta {
+      display: grid;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.75rem;
+      border-radius: var(--nova-radius-xl);
+      border: 1px solid var(--nova-border);
+      background: var(--nova-card-bg, #fff);
+    }
+
+    @media (width >= 48rem) {
+      .site-cta {
+        grid-template-columns: 1fr auto;
+        padding: 2rem 2.25rem;
+      }
+    }
+
+    .site-cta h2 {
+      margin: 0 0 0.4rem;
+      font-family: var(--nova-font-display);
+      font-size: clamp(1.6rem, 2.5vw, 2rem);
+      font-weight: 500;
+    }
+
+    .site-cta p {
+      margin: 0;
+      color: var(--nova-text-muted);
+      max-width: 40ch;
+    }
+
+    .site-demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .site-footer {
+      margin-top: 1rem;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid var(--nova-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      justify-content: space-between;
+      color: var(--nova-text-muted);
+      font-size: 0.88rem;
+    }
+
+    .site-footer a {
+      color: inherit;
+    }
+
+    .site-toast {
+      position: fixed;
+      inset-inline-end: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      max-width: 22rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--nova-radius-md);
+      background: var(--nova-surface-elevated, #fff);
+      border: 1px solid var(--nova-border);
+      box-shadow: var(--nova-shadow-lg);
+      opacity: 0;
+      transform: translateY(0.5rem);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .site-toast.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    #reservation-dialog {
+      background: var(--nova-card-bg, #fff);
+    }
+
+    .site-acc {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .site-acc__trigger {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--nova-border);
+      border-radius: var(--nova-radius-md);
+      background: var(--nova-background);
+      color: var(--nova-text);
+      font: inherit;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .site-acc__trigger::after {
+      content: "+";
+      color: var(--nova-primary);
+      font-weight: 700;
+    }
+
+    .site-acc__trigger[aria-expanded="true"]::after {
+      content: "–";
+    }
+
+    .nova-accordion-panel {
+      padding: 0.35rem 0.35rem 0.85rem;
+    }
+  </style>
+</head>
+<body class="site">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-nav">
+    <div class="site-wrap">
+      <a class="site-brand" href="#main">Atelier Côte</a>
+      <nav class="site-nav-links" aria-label="Navigation">
+        <a href="#carte">La carte</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#infos">Infos</a>
+        <a href="#composants">Composants</a>
+        <button type="button" class="nova-btn nova-btn-primary nova-btn-sm" data-open-reservation>Réserver</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="site-hero">
+      <div class="site-wrap site-hero-grid">
+        <div>
+          <p class="nova-eyebrow">Restaurant · Méditerranée</p>
+          <h1 class="nova-display">Le feu, le sel, la mer.</h1>
+          <p class="nova-lead">Cuisine de littoral, produits du jour, salle ouverte sur l’horizon. Premium orange sur fond pâle — contrastes nets pour hero, typo et boutons.</p>
+          <div class="nova-hero-actions" style="margin-top:1.5rem">
+            <button type="button" class="nova-btn nova-btn-primary nova-btn-lg" data-open-reservation>Réserver une table</button>
+            <a class="nova-btn nova-btn-outline" href="#carte">Voir la carte</a>
+          </div>
+          <div class="site-badges" style="margin-top:1.25rem">
+            <span class="nova-badge">Michelin Bib</span>
+            <span class="nova-badge nova-badge-success">Produits du jour</span>
+            <span class="nova-badge nova-badge-info">Terrasse mer</span>
+          </div>
+        </div>
+        <aside
+          class="site-hero-panel"
+          aria-label="Suggestion du soir"
+          style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80')"
+        >
+          <p>Huître tiède, beurre d’algue, citron confit.</p>
+          <span>Suggestion du soir</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="site-section" id="carte">
+      <div class="site-wrap">
+        <div class="site-section__head">
+          <p class="nova-eyebrow">La carte</p>
+          <h2>Trois gestes, une table.</h2>
+          <p>Photos de plats + cards blanches sur page pâle — le primary orange guide l’œil sans saturer le fond.</p>
+        </div>
+        <div class="site-cards">
+          <article class="site-card">
+            <img
+              class="site-card__media"
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+              alt="Assiette d’entrée poisson cru"
+              width="800"
+              height="600"
+              loading="lazy"
+            >
+            <div class="site-card__body">
+              <p class="site-card__meta">Entrée</p>
+              <h3>Tartare de daurade</h3>
+              <p>Huile d’olive ripe, estragon, croûtons au piment doux.</p>
+              <div class="site-badges">
+                <span class="nova-badge nova-badge-success">Sans gluten</span>
+              </div>
+            </div>
+          </article>
+          <article class="site-card">
+            <img
+              class="site-card__media"
+              src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+              alt="Poisson grillé au plat"
+              width="800"
+              height="600"
+              loading="lazy"
+            >
+            <div class="site-card__body">
+              <p class="site-card__meta">Plat</p>
+              <h3>Bar de ligne</h3>
+              <p>Fenouil braisé, fumet corail, zestes grillés.</p>
+              <div class="site-badges">
+                <span class="nova-badge nova-badge-warning">Signature</span>
+              </div>
+            </div>
+          </article>
+          <article class="site-card">
+            <img
+              class="site-card__media"
+              src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+              alt="Dessert fruité en assiette"
+              width="800"
+              height="600"
+              loading="lazy"
+            >
+            <div class="site-card__body">
+              <p class="site-card__meta">Dessert</p>
+              <h3>Abricot rôti</h3>
+              <p>Lait d’amande, thym citron, croustillant sésame.</p>
+              <div class="site-badges">
+                <span class="nova-badge">Végétarien</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section" id="galerie" style="padding-top:0">
+      <div class="site-wrap">
+        <div class="site-section__head">
+          <p class="nova-eyebrow">Galerie</p>
+          <h2>La salle, le feu, le plateau.</h2>
+        </div>
+        <div class="site-gallery">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Salle du restaurant" width="1200" height="900" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Plateau de fruits de mer" width="600" height="600" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Plat gastronomique" width="600" height="600" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Steak et légumes" width="600" height="600" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Assiette dessert" width="600" height="600" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="site-quote" aria-label="Citation">
+      <div class="site-wrap">
+        <blockquote>« On cuisine ce que la marée laisse. »</blockquote>
+        <cite>— Maison Atelier Côte</cite>
+      </div>
+    </section>
+
+    <section class="site-section" id="infos">
+      <div class="site-wrap site-split">
+        <div class="site-panel">
+          <h3>Horaires</h3>
+          <div class="nova-table-wrap">
+            <table class="nova-table">
+              <thead>
+                <tr>
+                  <th>Jour</th>
+                  <th>Service</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Mar → Jeu</td><td>12h–14h · 19h–22h</td></tr>
+                <tr><td>Ven → Sam</td><td>12h–14h30 · 19h–23h</td></tr>
+                <tr><td>Dimanche</td><td>12h–15h</td></tr>
+                <tr><td>Lundi</td><td>Fermé</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="nova-alert nova-alert-info" style="margin-top:1rem" role="status">
+            Terrasse chauffée dès 18 °C. Chiens acceptés en extérieur.
+          </div>
+        </div>
+        <div class="site-panel" id="reserver">
+          <h3>Réserver une table</h3>
+          <p class="nova-text-muted" style="margin:0 0 1rem;font-size:0.95rem">Formulaire intégré — ou ouvrez la modale depuis la nav.</p>
+          <form class="site-form" id="reservation-inline" novalidate>
+            <div class="site-form-row">
+              <div class="nova-form-group">
+                <label class="nova-label" for="r-name">Nom</label>
+                <input class="nova-input" id="r-name" name="name" autocomplete="name" required placeholder="Camille Martin">
+              </div>
+              <div class="nova-form-group">
+                <label class="nova-label" for="r-email">E-mail</label>
+                <input class="nova-input" id="r-email" name="email" type="email" autocomplete="email" required placeholder="camille@mail.fr">
+              </div>
+            </div>
+            <div class="site-form-row">
+              <div class="nova-form-group">
+                <label class="nova-label" for="r-date">Date</label>
+                <input class="nova-input" id="r-date" name="date" type="date" required>
+              </div>
+              <div class="nova-form-group">
+                <label class="nova-label" for="r-guests">Couverts</label>
+                <select class="nova-select" id="r-guests" name="guests" required>
+                  <option value="" selected disabled>Choisir</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                  <option>6+</option>
+                </select>
+              </div>
+            </div>
+            <div class="nova-form-group">
+              <label class="nova-label" for="r-slot">Service</label>
+              <select class="nova-select" id="r-slot" name="slot" required>
+                <option value="" selected disabled>Choisir</option>
+                <option>Déjeuner</option>
+                <option>Dîner</option>
+              </select>
+            </div>
+            <div class="nova-form-group">
+              <label class="nova-label" for="r-note">Note</label>
+              <textarea class="nova-textarea" id="r-note" name="note" rows="3" placeholder="Allergie, anniversaire…"></textarea>
+            </div>
+            <label class="nova-check">
+              <input type="checkbox" name="terrace" value="1">
+              <span class="nova-check__box" aria-hidden="true"></span>
+              <span>Je préfère la terrasse</span>
+            </label>
+            <label class="nova-check">
+              <input type="checkbox" name="newsletter" value="1">
+              <span class="nova-check__box" aria-hidden="true"></span>
+              <span>Recevoir la carte du week-end</span>
+            </label>
+            <button class="nova-btn nova-btn-primary nova-btn-lg" type="submit">Confirmer la réservation</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section" id="composants">
+      <div class="site-wrap">
+        <div class="site-section__head">
+          <p class="nova-eyebrow">Vitrine composants</p>
+          <h2>Ce que le thème porte ici.</h2>
+          <p>Boutons, badges, alertes, progress, switch, accordion et empty — même fond pâle.</p>
+        </div>
+
+        <div class="site-panel" style="margin-bottom:1rem">
+          <p class="nova-eyebrow" style="margin:0 0 0.75rem">Boutons</p>
+          <div class="site-demo-row">
+            <button type="button" class="nova-btn nova-btn-primary">Primary</button>
+            <button type="button" class="nova-btn nova-btn-secondary">Secondary</button>
+            <button type="button" class="nova-btn nova-btn-outline">Outline</button>
+            <button type="button" class="nova-btn nova-btn-danger">Danger</button>
+            <button type="button" class="nova-btn nova-btn-primary" disabled>Disabled</button>
+            <button type="button" class="nova-btn nova-btn-primary nova-btn-sm">Small</button>
+            <button type="button" class="nova-btn nova-btn-primary nova-btn-lg">Large</button>
+          </div>
+          <p class="nova-eyebrow" style="margin:0.5rem 0 0.75rem">Badges</p>
+          <div class="site-demo-row">
+            <span class="nova-badge">Default</span>
+            <span class="nova-badge nova-badge-success">Success</span>
+            <span class="nova-badge nova-badge-warning">Warning</span>
+            <span class="nova-badge nova-badge-danger">Danger</span>
+            <span class="nova-badge nova-badge-info">Info</span>
+            <span class="nova-badge nova-badge--count">3</span>
+          </div>
+          <p class="nova-eyebrow" style="margin:0.5rem 0 0.75rem">Alertes</p>
+          <div class="nova-alert nova-alert-success" role="status">Réservation enregistrée (exemple succès).</div>
+          <div class="nova-alert nova-alert-warning" style="margin-top:0.65rem" role="status">Service complet samedi soir — liste d’attente.</div>
+          <div class="nova-alert nova-alert-danger" style="margin-top:0.65rem" role="status">Paiement non traité — maquette démo.</div>
+        </div>
+
+        <div class="site-split">
+          <div class="site-panel">
+            <p class="nova-eyebrow" style="margin:0 0 0.75rem">Progress · spinner · switch</p>
+            <p style="margin:0 0 0.5rem;font-size:0.9rem">Occupation salle</p>
+            <div class="nova-progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+              <div class="nova-progress__bar" style="width:68%"></div>
+            </div>
+            <div class="site-demo-row" style="margin-top:1rem">
+              <span class="nova-spinner" aria-hidden="true"></span>
+              <span class="nova-text-muted" style="font-size:0.9rem">Chargement créneaux…</span>
+            </div>
+            <label class="nova-switch" style="margin-top:1rem">
+              <input type="checkbox" checked>
+              <span class="nova-switch__track" aria-hidden="true"></span>
+              <span>Rappel SMS</span>
+            </label>
+          </div>
+          <div class="site-panel">
+            <p class="nova-eyebrow" style="margin:0 0 0.75rem">Accordion</p>
+            <div class="site-acc">
+              <button type="button" class="site-acc__trigger" aria-expanded="true" data-acc="a1">Allergies &amp; régimes</button>
+              <div class="nova-accordion-panel" id="a1">
+                <p class="nova-text-muted" style="margin:0;font-size:0.95rem">Prévenez-nous à la réservation. Cuisine sans gluten possible sur demande.</p>
+              </div>
+              <button type="button" class="site-acc__trigger" aria-expanded="false" data-acc="a2">Parking</button>
+              <div class="nova-accordion-panel" id="a2" hidden>
+                <p class="nova-text-muted" style="margin:0;font-size:0.95rem">Places visiteurs derrière la criée · 2 h gratuites.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nova-empty" style="margin-top:1rem">
+          <div class="nova-empty__icon" aria-hidden="true">◇</div>
+          <p class="nova-empty__title">Pas encore d’avis ce mois-ci</p>
+          <p class="nova-empty__text">Empty state Nova — prêt pour une liste d’avis clients.</p>
+          <button type="button" class="nova-btn nova-btn-outline nova-btn-sm" data-open-reservation>Laisser une empreinte — réserver</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section" style="padding-top:0">
+      <div class="site-wrap">
+        <div class="site-cta">
+          <div>
+            <h2>Une table face à l’eau.</h2>
+            <p>Déjeuner et dîner · 7j/7. Maquette démo — aucun paiement réel.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem">
+            <button type="button" class="nova-btn nova-btn-primary" data-open-reservation>Ouvrir le formulaire</button>
+            <a class="nova-btn nova-btn-outline" href="./">Retour hub Nova</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-wrap site-footer">
+    <span>Atelier Côte · exemple de maquette · Premium orange · canvas pale</span>
+    <a href="./">Astral Nova CSS Premium</a>
+  </footer>
+
+  <dialog class="nova-modal" id="reservation-dialog" aria-labelledby="reservation-title">
+    <div class="nova-modal-header">
+      <h2 id="reservation-title" style="margin:0;font-family:var(--nova-font-display);font-size:1.35rem;font-weight:500">Réserver une table</h2>
+      <button type="button" class="nova-btn nova-btn-outline nova-btn-sm" data-close-reservation aria-label="Fermer">Fermer</button>
+    </div>
+    <div class="nova-modal-body">
+      <form class="site-form" id="reservation-modal-form" novalidate>
+        <div class="nova-form-group">
+          <label class="nova-label" for="m-name">Nom</label>
+          <input class="nova-input" id="m-name" name="name" required autocomplete="name">
+        </div>
+        <div class="nova-form-group">
+          <label class="nova-label" for="m-email">E-mail</label>
+          <input class="nova-input" id="m-email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="site-form-row">
+          <div class="nova-form-group">
+            <label class="nova-label" for="m-date">Date</label>
+            <input class="nova-input" id="m-date" name="date" type="date" required>
+          </div>
+          <div class="nova-form-group">
+            <label class="nova-label" for="m-guests">Couverts</label>
+            <select class="nova-select" id="m-guests" name="guests" required>
+              <option value="" selected disabled>Choisir</option>
+              <option>2</option>
+              <option>4</option>
+              <option>6+</option>
+            </select>
+          </div>
+        </div>
+        <div class="nova-form-group">
+          <label class="nova-label" for="m-slot">Service</label>
+          <select class="nova-select" id="m-slot" name="slot" required>
+            <option value="" selected disabled>Choisir</option>
+            <option>Déjeuner</option>
+            <option>Dîner</option>
+          </select>
+        </div>
+        <div class="nova-modal-footer" style="padding:0;border:0;margin-top:0.25rem">
+          <button type="button" class="nova-btn nova-btn-outline" data-close-reservation>Annuler</button>
+          <button type="submit" class="nova-btn nova-btn-primary">Confirmer</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const dialog = document.getElementById('reservation-dialog');
+      const toast = document.getElementById('site-toast');
+      let toastTimer;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3200);
+      }
+
+      function openReservation() {
+        if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+        else location.hash = '#reserver';
+      }
+
+      function closeReservation() {
+        if (dialog?.open) dialog.close();
+      }
+
+      document.querySelectorAll('[data-open-reservation]').forEach((el) => {
+        el.addEventListener('click', openReservation);
+      });
+      document.querySelectorAll('[data-close-reservation]').forEach((el) => {
+        el.addEventListener('click', closeReservation);
+      });
+
+      function bindForm(form) {
+        if (!form) return;
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          closeReservation();
+          showToast('Demande envoyée (démo) — nous vous recontactons.');
+          form.reset();
+        });
+      }
+
+      bindForm(document.getElementById('reservation-inline'));
+      bindForm(document.getElementById('reservation-modal-form'));
+
+      document.querySelectorAll('.site-acc__trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-acc');
+          const panel = id ? document.getElementById(id) : null;
+          if (!panel) return;
+          const open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!open));
+          panel.hidden = open;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

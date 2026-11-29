@@ -1,0 +1,163 @@
+/* Icon usage patterns — button / link / card */
+
+.nova-icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md);
+  color: var(--nova-text);
+  background: var(--nova-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--nova-transition-fast),
+    border-color var(--nova-transition-fast),
+    color var(--nova-transition-fast);
+}
+
+.nova-icon-btn:hover:not(:disabled) {
+  color: var(--nova-primary);
+  border-color: var(--nova-border-strong, var(--nova-border));
+  background: color-mix(in oklch, var(--nova-primary) 8%, var(--nova-surface));
+}
+
+.nova-icon-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.nova-icon-btn--primary {
+  color: var(--nova-primary-contrast);
+  background: var(--nova-primary);
+  border-color: var(--nova-primary);
+}
+
+.nova-icon-btn--primary:hover:not(:disabled) {
+  color: var(--nova-primary-contrast);
+  background: var(--nova-primary-hover);
+  border-color: var(--nova-primary-hover);
+}
+
+.nova-icon-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.nova-icon-btn--sm {
+  width: 2rem;
+  height: 2rem;
+}
+
+.nova-icon-btn--lg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.nova-icon-btn .nova-icon,
+.nova-icon-btn svg.nova-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.nova-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--nova-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nova-icon-link:hover,
+.nova-icon-link:focus-visible {
+  text-decoration: underline;
+}
+
+.nova-icon-link .nova-icon,
+.nova-icon-link svg.nova-icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+.nova-icon-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.1rem 1rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md);
+  background: var(--nova-surface);
+  color: var(--nova-text);
+  text-decoration: none;
+  transition:
+    border-color var(--nova-transition-fast),
+    box-shadow var(--nova-transition-fast);
+}
+
+a.nova-icon-card:hover,
+a.nova-icon-card:focus-visible {
+  border-color: var(--nova-primary);
+  box-shadow: var(--nova-shadow-sm, 0 1px 2px color-mix(in oklch, var(--nova-text) 8%, transparent));
+}
+
+.nova-icon-card__glyph {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--nova-radius-md);
+  color: var(--nova-primary);
+  background: var(--nova-primary-soft);
+}
+
+.nova-icon-card__glyph .nova-icon,
+.nova-icon-card__glyph svg.nova-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.nova-icon-card__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.nova-icon-card__text {
+  margin: 0;
+  color: var(--nova-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.nova-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.65rem;
+}
+
+.nova-icon-cell {
+  display: grid;
+  gap: 0.45rem;
+  place-items: center;
+  padding: 0.85rem 0.5rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md);
+  background: var(--nova-surface);
+  text-align: center;
+}
+
+.nova-icon-cell .nova-icon,
+.nova-icon-cell svg.nova-icon {
+  color: var(--nova-primary);
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.nova-icon-cell code {
+  font-size: 0.65rem;
+  color: var(--nova-text-muted);
+  word-break: break-all;
+}

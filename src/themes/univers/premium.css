@@ -1,0 +1,83 @@
+/* Univers « premium » — typographie / rythme / chrome seulement.
+   Les couleurs viennent de data-nova-theme (white, blue, indigo, …).
+   Usage : <html data-nova-univers="premium" data-nova-theme="indigo" data-nova-mode="light"> */
+
+[data-nova-univers="premium"] {
+  --nova-font-display: Georgia, "Instrument Serif", "Times New Roman", serif;
+  --nova-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --nova-radius-sm: 0.25rem;
+  --nova-radius-md: 0.375rem;
+  --nova-radius-lg: 0.625rem;
+  --nova-radius-xl: 0.875rem;
+  --nova-shadow-card: 0 24px 48px -24px color-mix(in oklch, var(--nova-text, #121316) 22%, transparent);
+  --nova-icon-stroke: 1.7;
+  --nova-icon-size: 1.1rem;
+  --nova-container-width: 77.5rem;
+  --nova-text-display: clamp(2.1rem, 3.4vw, 3.15rem);
+
+  /* Code window neutre (lisible sur toutes les palettes) */
+  --nova-code-bg: #14151a;
+  --nova-code-fg: #e6e8ee;
+  --nova-code-muted: #8e93a4;
+  --nova-code-border: color-mix(in oklch, #fff 8%, transparent);
+  --nova-code-kw: #a5b4fc;
+  --nova-code-type: #fde68a;
+  --nova-code-fn: #93c5fd;
+  --nova-code-str: #86efac;
+  --nova-code-com: #6b7280;
+}
+
+/* Fallback couleurs si aucune palette n’est posée (évite page « nue ») */
+[data-nova-univers="premium"]:not([data-nova-theme]) {
+  color-scheme: light;
+  --nova-background: #f9f8f6;
+  --nova-surface: #f2f0ec;
+  --nova-surface-elevated: #ffffff;
+  --nova-surface-hover: var(--nova-surface-elevated);
+  --nova-text: #121316;
+  --nova-text-muted: #7e828c;
+  --nova-text-secondary: #52555e;
+  --nova-primary: #5b4cf5;
+  --nova-primary-contrast: #ffffff;
+  --nova-primary-hover: #4a3de0;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+  --nova-border: color-mix(in oklch, var(--nova-text) 10%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+  --nova-focus-ring: var(--nova-primary);
+  --nova-success: #15803d;
+  --nova-warning: #a16207;
+  --nova-danger: #b91c1c;
+  --nova-danger-contrast: #ffffff;
+  --nova-info: #0369a1;
+  --nova-success-soft: #ecfdf3;
+  --nova-warning-soft: #fffaeb;
+  --nova-danger-soft: #fef3f2;
+  --nova-info-soft: #eff8ff;
+}
+
+[data-nova-univers="premium"]:not([data-nova-theme])[data-nova-mode="dark"] {
+  color-scheme: dark;
+  --nova-background: #0e1018;
+  --nova-surface: #16182a;
+  --nova-surface-elevated: #22253c;
+  --nova-surface-hover: var(--nova-surface-elevated);
+  --nova-text: #e8eaf0;
+  --nova-text-muted: #a5b4fc;
+  --nova-text-secondary: #b4b8c5;
+  --nova-primary: #a5b4fc;
+  --nova-primary-contrast: #1e1b4b;
+  --nova-primary-hover: #c7d2fe;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 16%, transparent);
+  --nova-border: color-mix(in oklch, var(--nova-text) 12%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+  --nova-focus-ring: var(--nova-primary);
+  --nova-success: #4ade80;
+  --nova-warning: #facc15;
+  --nova-danger: #fca5a5;
+  --nova-danger-contrast: #1e1b4b;
+  --nova-info: #7dd3fc;
+  --nova-success-soft: #123a2a;
+  --nova-warning-soft: #3b2b12;
+  --nova-danger-soft: #421d1b;
+  --nova-info-soft: #132f45;
+}

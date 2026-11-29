@@ -1,30 +1,38 @@
-/* Neutral dark code window — usable on every palette / mode. */
+/* Code window — token-driven (univers `dev` pose --nova-code-*). */
 
 .nova-code-window {
   position: relative;
   z-index: 1;
   overflow: hidden;
-  color: #d7ebe0;
-  background: #15241d;
-  border: 1px solid #2a4035;
-  border-radius: var(--nova-radius-xl);
-  box-shadow: var(--nova-shadow-lg);
+  color: var(--nova-code-fg, #d7ebe0);
+  background: var(--nova-code-bg, #15241d);
+  border: 1px solid var(--nova-code-border, #2a4035);
+  border-radius: var(--nova-radius-lg, var(--nova-radius-xl));
+  box-shadow: var(--nova-shadow-card, var(--nova-shadow-lg));
   min-height: 16rem;
 }
 
 .nova-code-window__bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  background: color-mix(in oklch, #fff 3%, var(--nova-code-bg, #15241d));
+  border-bottom: 1px solid var(--nova-code-border, #2a4035);
+}
+
+.nova-code-window__dots {
+  display: flex;
+  align-items: center;
   gap: 0.4rem;
-  padding: 0.85rem 1rem;
-  background: #1a2c24;
-  border-bottom: 1px solid #30463d;
 }
 
 .nova-code-window__dot {
   width: 0.7rem;
   height: 0.7rem;
   border-radius: var(--nova-radius-full);
+  background: color-mix(in oklch, #fff 16%, transparent);
 }
 
 .nova-code-window__dot--red {
@@ -40,9 +48,10 @@
 }
 
 .nova-code-window__title {
-  margin-inline-start: 0.65rem;
-  color: #9bb5a8;
-  font-size: 0.82rem;
+  margin-inline-start: auto;
+  color: var(--nova-code-muted, #9bb5a8);
+  font-family: var(--nova-font-mono);
+  font-size: 0.75rem;
 }
 
 .nova-code-window__body {
@@ -53,9 +62,9 @@
 
 .nova-code-window__tree {
   padding: 0.9rem 0.75rem;
-  color: #8eaa9c;
-  background: #12201a;
-  border-inline-end: 1px solid #30463d;
+  color: var(--nova-code-muted, #8eaa9c);
+  background: color-mix(in oklch, #000 18%, var(--nova-code-bg, #15241d));
+  border-inline-end: 1px solid var(--nova-code-border, #30463d);
   font: 0.72rem / 1.7 var(--nova-font-mono);
 }
 
@@ -68,35 +77,40 @@
 }
 
 .nova-code-window__tree-item--active {
-  color: #8dffb4;
+  color: var(--nova-code-str, #8dffb4);
   font-weight: 700;
 }
 
 .nova-code-window__pre {
   margin: 0;
-  padding: 1rem 1.1rem;
+  padding: 1.25rem 1.35rem;
   overflow: auto;
-  color: #cfe4d8;
-  font: 0.8rem / 1.7 var(--nova-font-mono);
+  color: var(--nova-code-fg, #cfe4d8);
+  font: 0.84rem / 1.75 var(--nova-font-mono);
 }
 
 .nova-code-window__kw {
-  color: #7ee0a8;
+  color: var(--nova-code-kw, #7ee0a8);
 }
 
 .nova-code-window__type {
-  color: #9fd4ff;
+  color: var(--nova-code-type, #9fd4ff);
 }
 
 .nova-code-window__fn {
-  color: #ffe08a;
+  color: var(--nova-code-fn, #ffe08a);
 }
 
 .nova-code-window__str {
-  color: #9ae6b4;
+  color: var(--nova-code-str, #9ae6b4);
 }
 
-/* Compact : code only (no file tree). */
+.nova-code-window__com {
+  color: var(--nova-code-com, #6b7280);
+  font-style: italic;
+}
+
+/* Compact : code only (no file tree) — ideal hero docs */
 .nova-code-window--compact {
   min-height: 0;
 }
@@ -108,6 +122,26 @@
 
 .nova-code-window--compact .nova-code-window__tree {
   display: none;
+}
+
+/* Inline CLI strip (starter box, docs) */
+.nova-cli {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  color: var(--nova-code-fg, #f3f4f6);
+  background: var(--nova-code-bg, #14151a);
+  border: 1px solid var(--nova-code-border, transparent);
+  border-radius: var(--nova-radius-md);
+  font-family: var(--nova-font-mono);
+  font-size: 0.8rem;
+}
+
+.nova-cli__prompt {
+  color: var(--nova-code-str, #86efac);
+  flex: none;
 }
 
 @media (width <= 640px) {

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="dev" data-nova-mode="light" data-pg-force-univers>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS v1.5 — admin shell sous univers Dev.">
+  <title>Admin Dev — Nova Playground v1.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=15-atelier">
+  <link rel="stylesheet" href="/packages/astral-nova-icons/dist/nova-icons.css">
+  <link rel="stylesheet" href="./playground.css?v=15-atelier">
+</head>
+<body class="pg pg-admin">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <div class="nova-app-shell" data-nova-shell>
+    <aside class="nova-sidebar" aria-label="Navigation admin Dev">
+      <a class="nova-sidebar-brand" href="./dev.html">Nova · Dev</a>
+      <nav class="nova-nav">
+        <span class="nova-nav-section">Espace</span>
+        <a class="nova-nav-link" href="./admin-dev.html" aria-current="page">Vue d’ensemble</a>
+        <a class="nova-nav-link" href="./admin-dev.html#packages">Packages</a>
+        <a class="nova-nav-link" href="./admin-dev.html#deploys">Déploiements</a>
+        <span class="nova-nav-section">Site</span>
+        <a class="nova-nav-link" href="./dev.html">Univers Dev</a>
+        <a class="nova-nav-link" href="./premium.html">Premium</a>
+        <a class="nova-nav-link" href="./cms.html">CMS</a>
+        <a class="nova-nav-link" href="./composants.html">Composants</a>
+        <span class="nova-nav-section">Autres shells</span>
+        <a class="nova-nav-link" href="./admin.html">Admin Tech</a>
+        <a class="nova-nav-link" href="./index.html">Index</a>
+      </nav>
+    </aside>
+    <button type="button" class="nova-shell-backdrop" data-nova-shell-backdrop aria-label="Fermer" hidden></button>
+
+    <main class="nova-main" id="main">
+      <header class="nova-topbar">
+        <button class="nova-shell-toggle" type="button" data-nova-shell-toggle aria-expanded="false" aria-label="Menu">☰</button>
+        <div class="nova-breadcrumbs">
+          <a href="./dev.html">Dev</a><span>/</span><span aria-current="page">Admin</span>
+        </div>
+        <div class="pg-admin-controls">
+          <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev" selected>Dev</option>
+            <option value="swiss-minimal-light">Swiss</option>
+            <option value="editorial-dark">Editorial</option>
+            <option value="saas-tech-modern">Tech</option>
+            <option value="warm-atelier-light">Atelier</option>
+          </select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+            <option value="light" selected>Clair</option>
+            <option value="dark">Sombre</option>
+            <option value="system">Système</option>
+          </select>
+          <button class="nova-icon-btn" type="button" aria-label="Notifications">
+            <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-bell"></use></svg>
+            <span class="nova-count nova-count--dot">2</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="nova-page">
+        <p class="pg-eyebrow">Admin · univers Dev</p>
+        <h1 class="nova-page-title">Espace développement</h1>
+        <p class="nova-text-muted" style="max-width:52ch;margin:.5rem 0 0">Shell applicatif sous <code>data-nova-univers="dev"</code> — mêmes composants que le lab, voix docs / framework.</p>
+
+        <section class="pg-metrics" aria-label="Indicateurs">
+          <article class="pg-metric"><span>Packages</span><strong>12</strong></article>
+          <article class="pg-metric"><span>Builds OK</span><strong>98%</strong></article>
+          <article class="pg-metric"><span>Issues</span><strong>3</strong></article>
+          <article class="pg-metric"><span>Deploys</span><strong>24</strong></article>
+        </section>
+
+        <section class="pg-panel" id="packages">
+          <div class="pg-cluster" style="justify-content:space-between;margin-bottom:1rem">
+            <h2 style="margin:0">Packages</h2>
+            <button class="nova-btn nova-btn-primary nova-btn-sm" type="button">
+              <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-plus"></use></svg>
+              Nouveau
+            </button>
+          </div>
+          <ul class="nova-list">
+            <li class="nova-list-item">
+              <span class="nova-list-item__label">
+                <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-package"></use></svg>
+                astral-core
+              </span>
+              <span class="nova-badge nova-badge-success">stable</span>
+            </li>
+            <li class="nova-list-item nova-list-item--link">
+              <a href="./composants.html">
+                <span class="nova-list-item__label">
+                  <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-palette"></use></svg>
+                  nova-css
+                </span>
+                <span class="nova-list-item__count">1.5</span>
+              </a>
+            </li>
+            <li class="nova-list-item">
+              <span class="nova-list-item__label">
+                <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-code"></use></svg>
+                astral-starter
+              </span>
+              <span class="nova-badge nova-badge-info">2.2</span>
+            </li>
+            <li class="nova-list-item nova-list-item--link">
+              <a href="./admin-dev.html#deploys">
+                <span class="nova-list-item__label">Files en attente</span>
+                <span class="nova-list-item__count">4</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <div class="pg-lab-grid pg-lab-grid--2" style="margin-top:1.25rem">
+          <section class="pg-panel" id="deploys">
+            <h2>Déploiements</h2>
+            <p class="nova-text-muted" style="margin:0 0 1rem">CLI + table — workflow docs / ops.</p>
+            <div class="nova-cli" style="margin-bottom:1rem" aria-label="Commande deploy">
+              <span class="nova-cli__prompt">$</span>
+              <code>php bin/console deploy:status</code>
+            </div>
+            <div class="pg-table-wrap">
+              <table class="pg-table">
+                <thead>
+                  <tr><th>Env</th><th>Statut</th><th>Quand</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>staging</td><td><span class="nova-badge nova-badge-success">OK</span></td><td>il y a 2 h</td></tr>
+                  <tr><td>docs</td><td><span class="nova-badge nova-badge-info">sync</span></td><td>il y a 5 h</td></tr>
+                  <tr><td>prod</td><td><span class="nova-badge nova-badge-warning">attente</span></td><td>hier</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="pg-panel">
+            <h2>Entrée rapide</h2>
+            <form style="display:grid;gap:1rem;margin-top:1rem" data-pg-form data-pg-success="Ticket créé (démo).">
+              <div class="nova-form-group">
+                <label class="nova-label" for="dev-title">Titre</label>
+                <input class="nova-input" id="dev-title" name="title" placeholder="Corriger le bootstrap…" required>
+              </div>
+              <div class="nova-form-group">
+                <label class="nova-label" for="dev-area">Zone</label>
+                <select class="nova-select" id="dev-area" name="area">
+                  <option>Core</option>
+                  <option>Nova CSS</option>
+                  <option>Docs</option>
+                  <option>CLI</option>
+                </select>
+              </div>
+              <div class="pg-lab-row">
+                <button class="nova-btn nova-btn-primary" type="submit">Créer</button>
+                <button class="nova-btn nova-btn-outline" type="reset">Annuler</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <section class="pg-panel" style="margin-top:1.25rem">
+          <div class="nova-cta-band">
+            <div>
+              <h3 class="nova-cta-band__title">Même thème, deux surfaces</h3>
+              <p class="nova-cta-band__text">Marketing Dev (hero + code) et cet admin partagent les tokens indigo papier.</p>
+            </div>
+            <div class="nova-cta-band__actions">
+              <a class="nova-btn nova-btn-primary" href="./dev.html">Univers Dev</a>
+              <a class="nova-btn nova-btn-outline" href="./admin.html">Admin Tech</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="pg-toast" data-pg-toast role="status" aria-live="polite"></div>
+  <script type="module" src="./playground.js?v=15-atelier"></script>
+</body>
+</html>

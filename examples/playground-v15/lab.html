@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab — redirection</title>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      params.set('hub', '1');
+      var target = './composants.html?' + params.toString() + window.location.hash;
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <p style="font-family:system-ui;padding:2rem">Ouverture du lab composants…</p>
+  <p style="font-family:system-ui;padding:0 2rem"><a href="./composants.html?hub=1">Continuer</a> · <a href="./">Accueil</a></p>
+</body>
+</html>

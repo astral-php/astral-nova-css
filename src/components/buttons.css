@@ -66,3 +66,19 @@
 .nova-btn-block {
   width: 100%;
 }
+
+/* Count pill inside a button (cart, inbox, filters) */
+.nova-btn .nova-count,
+.nova-btn .nova-badge--count {
+  margin-inline-start: 0.15rem;
+}
+
+.nova-btn-primary .nova-count {
+  color: var(--nova-primary);
+  background: var(--nova-primary-contrast);
+}
+
+.nova-btn-icon {
+  width: 2.5rem;
+  padding-inline: 0;
+}

@@ -14,7 +14,9 @@ const required = [
 ];
 
 test('all seven palettes define the full light/dark semantic contract', async () => {
-  const files = (await readdir(themesDir)).filter((name) => name.endsWith('.css'));
+  const files = (await readdir(themesDir)).filter(
+    (name) => name.endsWith('.css') && !name.startsWith('_') && name !== 'soft-harmonize.css',
+  );
   assert.equal(files.length, 7);
   for (const file of files) {
     const css = await readFile(new URL(file, themesDir), 'utf8');

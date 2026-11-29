@@ -1,0 +1,104 @@
+/* Univers « atelier-black » — studio minimal gold / noir (design-premium-ex1).
+   Dark ONLY. Typo = Inter / system (comme l’exemple), pas de serif display.
+   Surfaces RAW. Alias : atelier-noir */
+
+[data-nova-univers="atelier-black"],
+[data-nova-univers="atelier-noir"] {
+  color-scheme: dark;
+  --nova-surface-mode: raw;
+
+  --nova-background: #0c0c0c;
+  --nova-surface: #151515;
+  --nova-surface-elevated: #1c1c1c;
+  --nova-surface-hover: #222222;
+  --nova-text: #f4f4f0;
+  --nova-text-secondary: #c8c8c2;
+  --nova-text-muted: #8e8e8a;
+  --nova-primary: #d4af37;
+  --nova-primary-contrast: #0c0c0c;
+  --nova-primary-hover: #e0c04a;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 16%, transparent);
+  --nova-accent: #d4af37;
+  --nova-accent-soft: color-mix(in oklch, var(--nova-accent) 14%, transparent);
+  --nova-link: #e0c04a;
+  --nova-border: color-mix(in oklch, #ffffff 10%, transparent);
+  --nova-border-strong: color-mix(in oklch, #ffffff 18%, transparent);
+  --nova-focus-ring: #d4af37;
+  --nova-success: #8ab889;
+  --nova-success-soft: color-mix(in oklch, var(--nova-success) 16%, transparent);
+  --nova-success-contrast: #dcfce7;
+  --nova-warning: #e0c04a;
+  --nova-warning-soft: color-mix(in oklch, var(--nova-warning) 16%, transparent);
+  --nova-warning-contrast: #fef3c7;
+  --nova-danger: #e06c75;
+  --nova-danger-soft: color-mix(in oklch, var(--nova-danger) 16%, transparent);
+  --nova-danger-contrast: #0c0c0c;
+  --nova-info: #8ab8d4;
+  --nova-info-soft: color-mix(in oklch, var(--nova-info) 16%, transparent);
+  --nova-info-contrast: #e0f2fe;
+
+  --nova-card-bg: var(--nova-surface-elevated);
+  --nova-table-bg: var(--nova-surface);
+  --nova-table-stripe: color-mix(in oklch, var(--nova-primary) 8%, var(--nova-surface));
+  --nova-shadow-card: 0 18px 48px -24px rgb(0 0 0 / 55%);
+  --nova-shadow-sm: 0 1px 2px rgb(0 0 0 / 35%);
+  --nova-shadow-md: 0 12px 32px rgb(0 0 0 / 40%);
+  --nova-shadow-lg: 0 24px 64px rgb(0 0 0 / 50%);
+
+  /* Typo = exemple ATELIER. (Inter / system, display = même famille, tracking serré) */
+  --nova-font-display: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --nova-font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --nova-font-weight-medium: 500;
+  --nova-text-display: clamp(2.5rem, 6vw, 5.5rem);
+  --nova-text-h2: clamp(2rem, 4vw, 3.25rem);
+  --nova-line-height: 1.65;
+  --nova-radius-sm: 0.35rem;
+  --nova-radius-md: 0.75rem;
+  --nova-radius-lg: 0.875rem;
+  --nova-radius-xl: 1.15rem;
+  --nova-radius-full: 9999px;
+  --nova-container-width: 82.5rem;
+  --nova-icon-stroke: 1.6;
+  --nova-icon-size: 1.1rem;
+
+  --nova-code-bg: #101010;
+  --nova-code-fg: #f4f4f0;
+  --nova-code-muted: #8e8e8a;
+  --nova-code-border: color-mix(in oklch, #fff 10%, transparent);
+  --nova-code-kw: #e0c04a;
+  --nova-code-type: #8ab8d4;
+  --nova-code-fn: #d4af37;
+  --nova-code-str: #8ab889;
+  --nova-code-com: #6b6b66;
+}
+
+[data-nova-univers="atelier-black"] .nova-display,
+[data-nova-univers="atelier-noir"] .nova-display {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+[data-nova-univers="atelier-black"] .nova-btn-primary,
+[data-nova-univers="atelier-noir"] .nova-btn-primary {
+  border-radius: var(--nova-radius-full);
+  background: var(--nova-text);
+  color: var(--nova-background);
+}
+
+[data-nova-univers="atelier-black"] .nova-btn-primary:hover:not(:disabled),
+[data-nova-univers="atelier-noir"] .nova-btn-primary:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--nova-text) 88%, var(--nova-primary));
+}
+
+[data-nova-univers="atelier-black"] .nova-btn-outline,
+[data-nova-univers="atelier-noir"] .nova-btn-outline {
+  border-radius: var(--nova-radius-full);
+}
+
+/* Pas de mode clair — forcer dark si mode light demandé */
+[data-nova-univers="atelier-black"][data-nova-mode="light"],
+[data-nova-univers="atelier-noir"][data-nova-mode="light"] {
+  color-scheme: dark;
+  /* même tokens dark : pas de variante claire */
+}

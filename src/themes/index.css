@@ -5,3 +5,12 @@
 @import url("./palettes/indigo.css");
 @import url("./palettes/orange.css");
 @import url("./palettes/green.css");
+
+/* v1.5 — univers sectoriels (data-nova-univers) */
+@import url("./univers/index.css");
+
+/* Après palettes + univers : surfaces lavées (anti flashy) */
+@import url("./palettes/soft-harmonize.css");
+
+/* Canvas pâle opt-in (thèmes éligibles seulement) */
+@import url("./canvas-pale.css");

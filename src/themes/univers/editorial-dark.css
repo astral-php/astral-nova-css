@@ -1,0 +1,41 @@
+/* Univers editorial-dark — défaut sombre ; mode light = variante claire. */
+[data-nova-univers="editorial-dark"] {
+  color-scheme: dark;
+
+  --nova-background: #0b0b0c;
+  --nova-surface: #141416;
+  --nova-surface-elevated: #1c1c20;
+  --nova-surface-hover: var(--nova-surface-elevated);
+  --nova-text: #f5f5f7;
+  --nova-text-muted: #a1a1aa;
+  --nova-primary: #e5c07b;
+  --nova-primary-contrast: #0b0b0c;
+  --nova-primary-hover: color-mix(in oklch, var(--nova-primary) 88%, white);
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 14%, transparent);
+  --nova-border: color-mix(in oklch, var(--nova-text) 11%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+  --nova-focus-ring: var(--nova-primary);
+  --nova-font-display: "Instrument Serif", Georgia, serif;
+  --nova-shadow-card: 0 1px 0 var(--nova-border), 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+  --nova-icon-stroke: 1.6;
+  --nova-icon-size: 1.1rem;
+}
+
+[data-nova-univers="editorial-dark"][data-nova-mode="light"] {
+  color-scheme: light;
+
+  --nova-background: #f7f6f2;
+  --nova-surface: #ffffff;
+  --nova-surface-elevated: #eeece6;
+  --nova-surface-hover: var(--nova-surface-elevated);
+  --nova-text: #141413;
+  --nova-text-muted: #666560;
+  --nova-primary: #9a7b2c;
+  --nova-primary-contrast: #ffffff;
+  --nova-primary-hover: color-mix(in oklch, var(--nova-primary) 88%, black);
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+  --nova-border: color-mix(in oklch, var(--nova-text) 12%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+  --nova-shadow-card: 0 1px 0 var(--nova-border), 0 14px 28px -18px rgba(20, 20, 19, 0.18);
+  --nova-icon-stroke: 1.7;
+}

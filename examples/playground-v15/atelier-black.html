@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="atelier-black" data-nova-mode="dark" data-nova-surface="raw" data-pg-force-univers>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS v1.5 — univers Atelier Black (studio gold / noir).">
+  <title>Atelier Black — Nova Playground v1.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=15-atelier">
+  <link rel="stylesheet" href="/packages/astral-nova-icons/dist/nova-icons.css">
+  <link rel="stylesheet" href="./playground.css?v=15-atelier">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova Premium</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./dev.html">Dev</a>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black" selected>Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="swiss-minimal-light">Swiss</option>
+          <option value="editorial-dark">Editorial</option>
+          <option value="saas-tech-modern">Tech</option>
+          <option value="warm-atelier-light">Atelier</option>
+        </select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+        <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="dark" selected>Sombre</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nova-hero nova-hero--mark">
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <p class="nova-eyebrow">Univers · atelier-black</p>
+          <h1 class="nova-display">Minimalisme fonctionnel, or sur charbon.</h1>
+          <p class="nova-lead">Direction studio (design-premium-ex1) adaptée Nova : primary gold, surfaces raw, dark-first — bascule clair éditorial via le mode.</p>
+          <div class="nova-hero-actions">
+            <a class="nova-btn nova-btn-primary" href="#studio">Voir le chrome</a>
+            <a class="nova-btn nova-btn-outline" href="./composants.html">Lab</a>
+          </div>
+          <div class="nova-hero-specs">
+            <span>data-nova-univers="atelier-black"</span>
+            <span>primary=#d4af37</span>
+            <span>surface=raw</span>
+          </div>
+        </div>
+        <div class="nova-hero-visual" data-pg-hero-mark="Nova · Atelier"></div>
+      </div>
+    </section>
+
+    <section class="pg-section" id="studio">
+      <div class="pg-container">
+        <p class="pg-eyebrow">Chrome</p>
+        <h2 class="pg-heading">Composants sous Atelier Black</h2>
+        <div class="pg-lab-row" style="margin-top:1.25rem">
+          <button class="nova-btn nova-btn-primary" type="button">Primary gold</button>
+          <button class="nova-btn nova-btn-secondary" type="button">Secondary</button>
+          <button class="nova-btn nova-btn-outline" type="button">Outline</button>
+          <span class="nova-badge">Studio</span>
+          <span class="nova-badge nova-badge-success">OK</span>
+        </div>
+        <div class="pg-lab-grid pg-lab-grid--3" style="margin-top:1.25rem">
+          <article class="nova-card">
+            <div class="nova-card-header"><strong>Étude de cas</strong></div>
+            <p class="nova-text-muted" style="margin:0">Surface élevée sur fond #0c0c0c — contraste calme.</p>
+          </article>
+          <article class="nova-card">
+            <div class="nova-card-header"><strong>Approche</strong></div>
+            <p class="nova-text-muted" style="margin:0">Typo Instrument + Inter · pas de canvas pale.</p>
+          </article>
+          <article class="nova-card">
+            <div class="nova-card-header"><strong>Alias</strong></div>
+            <p class="nova-text-muted" style="margin:0"><code>atelier-noir</code> → <code>atelier-black</code>.</p>
+          </article>
+        </div>
+        <div class="nova-alert nova-alert-info" role="status" style="margin-top:1.25rem">
+          Canvas pâle désactivé ici (identité charbon). Disponible sur palettes / Swiss / Tech / Atelier light / Premium.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nova-footer nova-footer--stacked">
+    <div class="nova-footer-inner">
+      <div class="nova-footer__top">
+        <a class="nova-footer-brand" href="./index.html">Nova · Atelier Black</a>
+        <nav class="nova-footer-nav" aria-label="Pied de page">
+          <a href="./premium.html">Premium</a>
+          <a href="./composants.html">Composants</a>
+        </nav>
+      </div>
+      <div class="nova-footer__bottom">
+        <p class="nova-footer-copy">&copy; 2026 Astral PHP — univers Atelier Black.</p>
+        <span class="nova-footer-note">Gold · charbon · raw</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./playground.js?v=15-atelier"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+/* Hub Astral Nova CSS Premium — chrome site (indépendant du lab historique) */
+
+.hub {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hub-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1.25rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--nova-border);
+  background: color-mix(in oklch, var(--nova-background) 86%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.hub-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hub-brand img,
+.hub-brand svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: block;
+}
+
+.hub-brand span {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.hub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  align-items: center;
+}
+
+.hub-nav a {
+  color: var(--nova-text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.hub-nav a:hover,
+.hub-nav a[aria-current="page"] {
+  color: var(--nova-text);
+}
+
+.hub-main {
+  flex: 1;
+}
+
+.hub-hero {
+  padding: clamp(3.5rem, 10vw, 7rem) clamp(1.25rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem);
+  max-width: 52rem;
+}
+
+.hub-hero .nova-display {
+  margin: 0 0 1rem;
+  max-width: 16ch;
+}
+
+.hub-hero .nova-lead {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--nova-text-muted);
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem) clamp(3rem, 8vw, 5rem);
+  max-width: 56rem;
+}
+
+.hub-grid > .hub-card:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.hub-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem 1.35rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-lg);
+  background: var(--nova-card-bg, var(--nova-surface-elevated));
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hub-card:hover {
+  border-color: var(--nova-border-strong, var(--nova-primary));
+  transform: translateY(-2px);
+}
+
+.hub-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.hub-card p {
+  margin: 0;
+  color: var(--nova-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.hub-card .hub-card__meta {
+  font-family: var(--nova-font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--nova-text-muted);
+}
+
+.hub-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem) clamp(3rem, 8vw, 5rem);
+  max-width: 72rem;
+}
+
+.hub-mini {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem 0.9rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md);
+  background: var(--nova-card-bg, var(--nova-surface));
+  color: inherit;
+  text-decoration: none;
+  min-height: 6.5rem;
+}
+
+.hub-mini:hover {
+  border-color: var(--nova-primary);
+}
+
+.hub-mini__swatch {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: var(--nova-radius-full);
+  background: var(--hub-swatch, var(--nova-primary));
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--nova-text) 12%, transparent);
+}
+
+.hub-mini strong {
+  font-size: 0.95rem;
+}
+
+.hub-mini span {
+  font-size: 0.78rem;
+  color: var(--nova-text-muted);
+}
+
+.hub-labbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  padding: 0.75rem clamp(1rem, 3vw, 1.75rem);
+  border-bottom: 1px solid var(--nova-border);
+  background: color-mix(in oklch, var(--nova-background) 90%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.hub-labbar[hidden] {
+  display: none !important;
+}
+
+body.pg-hub-lab .pg-nav {
+  display: none !important;
+}
+
+.hub-labbar__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hub-labbar__title:hover {
+  color: var(--nova-primary);
+}
+
+.hub-labbar__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+}
+
+.hub-labbar__link {
+  color: var(--nova-text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: var(--nova-radius-sm, 0.35rem);
+}
+
+.hub-labbar__link:hover,
+.hub-labbar__link[aria-current="page"] {
+  color: var(--nova-text);
+  background: color-mix(in oklch, var(--nova-primary) 10%, transparent);
+}
+
+.hub-labbar__pages {
+  position: relative;
+}
+
+.hub-labbar__pages > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--nova-text-muted);
+  padding: 0.25rem 0.4rem;
+  border-radius: var(--nova-radius-sm, 0.35rem);
+}
+
+.hub-labbar__pages > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hub-labbar__pages[open] > summary,
+.hub-labbar__pages > summary:hover {
+  color: var(--nova-text);
+  background: color-mix(in oklch, var(--nova-primary) 10%, transparent);
+}
+
+.hub-labbar__pages-menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 50;
+  min-width: 11rem;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.5rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md);
+  background: var(--nova-surface-elevated, var(--nova-surface));
+  box-shadow: var(--nova-shadow-md, 0 12px 32px rgb(0 0 0 / 18%));
+}
+
+.hub-labbar__pages-menu a {
+  color: var(--nova-text);
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--nova-radius-sm, 0.35rem);
+}
+
+.hub-labbar__pages-menu a:hover,
+.hub-labbar__pages-menu a[aria-current="page"] {
+  background: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+}
+
+.hub-labbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+  align-items: center;
+}
+
+.hub-labbar__na {
+  font-size: 0.85rem;
+}
+
+.hub-footer {
+  margin-top: auto;
+  padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--nova-border);
+  color: var(--nova-text-muted);
+  font-size: 0.85rem;
+}
+
+@media (width <= 40rem) {
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-header {
+    flex-wrap: wrap;
+  }
+}

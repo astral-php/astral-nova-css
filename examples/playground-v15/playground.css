@@ -1,0 +1,1051 @@
+/* Playground v1.5 — chrome minimal.
+   Style = tokens / univers Nova (pas un clone de ORGANISATION-PLAYGROUND-CSS). */
+
+body.pg {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--nova-text);
+  background: var(--nova-background);
+  font-family: var(--nova-font-family);
+  font-size: var(--nova-text-base, 1rem);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Family : liens contenu (playground hors @layer Nova) */
+[data-nova-univers="family"] .nova-link,
+[data-nova-univers="storybook-parchment"] .nova-link {
+  color: var(--nova-accent, #ff3e00);
+}
+
+[data-nova-univers="family"] .nova-link--feature,
+[data-nova-univers="storybook-parchment"] .nova-link--feature {
+  color: var(--nova-link, #0086fc);
+}
+
+.pg-container {
+  width: min(calc(100% - 2 * var(--nova-gutter, 1.5rem)), var(--nova-container-width, 74rem));
+  margin-inline: auto;
+}
+
+.pg-section {
+  padding-block: var(--nova-space-section, clamp(4.5rem, 8vw, 8.5rem));
+  scroll-margin-top: 5rem;
+}
+
+.pg-eyebrow {
+  display: block;
+  margin-bottom: 0.85rem;
+  color: var(--nova-primary);
+  font-size: var(--nova-text-xs, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pg-display {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--nova-font-display);
+  font-size: var(--nova-text-display, clamp(2.35rem, 1.7rem + 2.8vw, 4.25rem));
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.pg-lede {
+  margin: 1.1rem 0 0;
+  max-width: min(100%, 36rem);
+  color: var(--nova-text-muted);
+  font-size: var(--nova-text-lg, 1.1rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.pg-heading {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--nova-font-display);
+  font-size: var(--nova-text-h2, clamp(1.85rem, 1.45rem + 1.6vw, 2.85rem));
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Dans un split, le titre peut rester un peu plus étroit */
+.pg-split > :first-child .pg-heading {
+  max-width: 16ch;
+}
+
+.pg-prose {
+  margin: 0.85rem 0 0;
+  max-width: 58ch;
+  color: var(--nova-text-muted);
+}
+
+/* Nav — glass léger, pas de chrome “UI kit” */
+.pg-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in oklch, var(--nova-background) 78%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--nova-border);
+}
+
+.pg-nav-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding-block: 0.95rem;
+}
+
+.pg-brand {
+  font-family: var(--nova-font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pg-menu-toggle {
+  display: none;
+  margin-inline-start: auto;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md);
+  background: var(--nova-surface);
+  color: var(--nova-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pg-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.15rem;
+  min-width: 0;
+}
+
+.pg-nav-links a {
+  color: var(--nova-text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.pg-nav-links a:hover,
+.pg-nav-links a[aria-current="page"] {
+  color: var(--nova-text);
+}
+
+.pg-nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pg-select {
+  min-height: 2.3rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md);
+  background: var(--nova-surface);
+  color: var(--nova-text);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+/* Hero asymétrique */
+.pg-hero {
+  padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.pg-hero--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(12rem, 0.8fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.pg-hero--split > * {
+  min-width: 0;
+}
+
+.pg-hero-panel {
+  width: 100%;
+  min-height: clamp(14rem, 28vw, 20rem);
+  aspect-ratio: 4 / 5;
+  max-height: 22rem;
+  border-radius: var(--nova-radius-xl);
+  border: 1px solid var(--nova-border);
+  background:
+    radial-gradient(
+      ellipse at 72% 18%,
+      color-mix(in oklch, var(--nova-primary) 22%, transparent),
+      transparent 52%
+    ),
+    var(--nova-surface);
+  box-shadow: var(--nova-shadow-card, var(--nova-shadow-sm));
+}
+
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.pg-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.pg-split > * {
+  min-width: 0;
+}
+
+.pg-rail {
+  display: grid;
+  gap: 1.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.pg-rail li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--nova-border);
+}
+
+.pg-rail h3 {
+  margin: 0;
+  font-family: var(--nova-font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.pg-rail p {
+  margin: 0.45rem 0 0;
+  max-width: 42ch;
+  color: var(--nova-text-muted);
+}
+
+.pg-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  row-gap: 1rem;
+  align-items: center;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--nova-border);
+}
+
+.pg-feature:last-child {
+  border-bottom: 1px solid var(--nova-border);
+}
+
+.pg-feature > :first-child {
+  min-width: 0;
+}
+
+.pg-feature .nova-btn {
+  width: max-content;
+  max-width: 100%;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.pg-feature h3 {
+  margin: 0;
+  font-family: var(--nova-font-display);
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+
+.pg-feature p {
+  margin: 0.55rem 0 0;
+  max-width: 48ch;
+  color: var(--nova-text-muted);
+}
+
+.pg-feature-meta {
+  margin: 0 0 0.35rem;
+  color: var(--nova-text-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  color: var(--nova-text-muted);
+  font-size: 0.85rem;
+}
+
+.pg-crumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pg-crumb a:hover {
+  color: var(--nova-primary);
+}
+
+.pg-quote {
+  margin: 0;
+  max-width: 36ch;
+  font-family: var(--nova-font-display);
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.pg-quote footer {
+  margin-top: 1rem;
+  color: var(--nova-text-muted);
+  font-family: var(--nova-font-family);
+  font-size: 0.9rem;
+}
+
+.pg-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.pg-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  height: 100%;
+  padding: 1.5rem 1.35rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-lg);
+  background: var(--nova-surface);
+}
+
+.pg-plan--spotlight {
+  background: color-mix(in oklch, var(--nova-primary) 9%, var(--nova-surface));
+  border-color: color-mix(in oklch, var(--nova-primary) 35%, var(--nova-border));
+  box-shadow: var(--nova-shadow-card, var(--nova-shadow-md));
+}
+
+.pg-plan h3 {
+  margin: 0;
+  font-family: var(--nova-font-display);
+  font-size: 1.35rem;
+}
+
+.pg-plan .pg-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0.35rem 0;
+  font-family: var(--nova-font-display);
+  font-size: 2.1rem;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.pg-plan .pg-price small {
+  color: var(--nova-text-muted);
+  font-family: var(--nova-font-family);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.pg-plan ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  flex: 1;
+  color: var(--nova-text-muted);
+  font-size: 0.92rem;
+}
+
+.pg-plan .nova-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+.pg-faq details {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--nova-border);
+}
+
+.pg-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.pg-faq p {
+  margin: 0.65rem 0 0;
+  max-width: 58ch;
+  color: var(--nova-text-muted);
+}
+
+.pg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+}
+
+.pg-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: min(100%, 14rem);
+}
+
+.pg-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--nova-text-muted);
+}
+
+.pg-results {
+  display: grid;
+  gap: 0;
+}
+
+.pg-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--nova-border);
+}
+
+.pg-result .nova-badge {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.pg-result h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+}
+
+.pg-result p {
+  margin: 0.3rem 0 0;
+  color: var(--nova-text-muted);
+  font-size: 0.92rem;
+}
+
+.pg-table-wrap {
+  overflow: auto;
+  border-top: 1px solid var(--nova-border);
+  border-bottom: 1px solid var(--nova-border);
+}
+
+.pg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  background: var(--nova-table-bg, #ffffff);
+}
+
+.pg-table th,
+.pg-table td {
+  padding: 0.85rem 0.35rem;
+  text-align: left;
+  border-bottom: 1px solid var(--nova-border);
+}
+
+.pg-table th {
+  color: var(--nova-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: color-mix(in oklch, var(--nova-primary) 8%, var(--nova-table-bg, #ffffff));
+}
+
+.pg-table tbody tr:nth-child(odd) {
+  background: var(--nova-table-bg, #ffffff);
+}
+
+.pg-table tbody tr:nth-child(even) {
+  background: var(--nova-table-stripe, var(--nova-opacity-06));
+}
+
+.pg-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.15rem;
+}
+
+.pg-footer {
+  margin-top: auto;
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid var(--nova-border);
+  color: var(--nova-text-muted);
+  font-size: 0.9rem;
+}
+
+.pg-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.pg-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.pg-link {
+  color: var(--nova-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pg-link:hover {
+  text-decoration: underline;
+}
+
+.pg-footer a {
+  color: var(--nova-text-muted);
+  text-decoration: none;
+}
+
+.pg-footer a:hover {
+  color: var(--nova-primary);
+}
+
+.pg-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 80;
+  max-width: 22rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--nova-radius-md);
+  border: 1px solid var(--nova-border);
+  background: var(--nova-surface-elevated, var(--nova-surface));
+  box-shadow: var(--nova-shadow-md);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity var(--nova-duration-fast, 180ms) var(--nova-ease-out-expo, ease),
+    transform var(--nova-duration-fast, 180ms) var(--nova-ease-out-expo, ease);
+}
+
+.pg-toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Admin — shell Nova + surfaces univers */
+.pg-admin {
+  min-height: 100vh;
+  background: var(--nova-background);
+}
+
+.pg-admin .nova-sidebar {
+  background: var(--nova-surface);
+  border-right: 1px solid var(--nova-border);
+}
+
+.pg-admin .nova-sidebar-brand {
+  font-family: var(--nova-font-display);
+  letter-spacing: -0.02em;
+}
+
+.pg-admin .nova-topbar {
+  background: color-mix(in oklch, var(--nova-background) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--nova-border);
+}
+
+.pg-admin .nova-page {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.pg-admin .nova-page-title {
+  font-family: var(--nova-font-display);
+  letter-spacing: -0.03em;
+}
+
+.pg-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1.35rem 0 1.75rem;
+}
+
+.pg-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  min-width: 0;
+  min-height: 6.5rem;
+  padding: 1rem 1.05rem;
+  border-top: 2px solid var(--nova-primary);
+  background: var(--nova-surface);
+  border-inline: 1px solid var(--nova-border);
+  border-bottom: 1px solid var(--nova-border);
+}
+
+.pg-metric strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--nova-font-display);
+  font-size: 1.7rem;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-metric span {
+  color: var(--nova-text-muted);
+  font-size: 0.82rem;
+}
+
+.pg-panel {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--nova-border);
+}
+
+.pg-panel h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--nova-font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.pg-admin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+/* CTA dans un container : pas de double max-width / gouttière */
+.pg-container > .nova-cta-band {
+  max-width: none;
+  width: 100%;
+  margin-inline: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 960px) {
+  .pg-hero--split,
+  .pg-split,
+  .pg-plans {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-hero-panel {
+    aspect-ratio: 16 / 9;
+    max-height: 14rem;
+  }
+
+  .pg-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pg-feature .nova-btn {
+    justify-self: start;
+  }
+
+  .pg-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pg-nav-inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .pg-menu-toggle {
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .pg-nav-links {
+    display: none;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pg-nav-links.is-open {
+    display: flex;
+  }
+
+  .pg-nav-actions {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .pg-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-toast { transition: none; }
+}
+
+/* —— Lab composants (menu latéral) —— */
+body.pg-lab {
+  display: block;
+}
+
+.pg-lab-shell {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  min-height: calc(100vh - 4rem);
+  max-width: var(--nova-container-width, 74rem);
+  margin-inline: auto;
+  padding-inline: var(--nova-gutter, 1.5rem);
+}
+
+.pg-lab-side {
+  position: sticky;
+  top: 4.25rem;
+  align-self: start;
+  max-height: calc(100vh - 4.5rem);
+  overflow: auto;
+  padding: 1.25rem 0.75rem 2rem 0;
+  border-right: 1px solid var(--nova-border);
+}
+
+.pg-lab-side__title {
+  margin: 0 0.5rem 0.65rem;
+  color: var(--nova-text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pg-lab-nav {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.pg-lab-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.35rem;
+  padding: 0.4rem 0.65rem;
+  color: var(--nova-text-muted);
+  text-decoration: none;
+  border-radius: var(--nova-radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.pg-lab-nav a:hover,
+.pg-lab-nav a:focus-visible {
+  color: var(--nova-primary);
+  background: var(--nova-primary-soft);
+}
+
+.pg-lab-nav a[aria-current="true"] {
+  color: var(--nova-text);
+  background: color-mix(in oklch, var(--nova-primary) 10%, var(--nova-surface));
+  font-weight: 650;
+}
+
+.pg-lab-main {
+  min-width: 0;
+  padding: 1.25rem 0 3rem 1.5rem;
+}
+
+.pg-lab-section {
+  scroll-margin-top: 5.5rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--nova-border);
+}
+
+.pg-lab-section:first-of-type {
+  border-top: 0;
+  padding-top: 0.5rem;
+}
+
+.pg-lab-head {
+  margin-bottom: 1.15rem;
+}
+
+.pg-lab-head h2 {
+  margin: 0.25rem 0 0;
+  font-family: var(--nova-font-display);
+  font-size: 1.45rem;
+  letter-spacing: -0.025em;
+}
+
+.pg-lab-head p {
+  margin: 0.4rem 0 0;
+  max-width: 52ch;
+  color: var(--nova-text-muted);
+  font-size: 0.95rem;
+}
+
+.pg-lab-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.pg-lab-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pg-lab-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pg-lab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.pg-lab-demo {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-lg);
+  background: var(--nova-surface);
+}
+
+.pg-lab-demo h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.pg-lab-note {
+  margin: 0;
+  color: var(--nova-text-muted);
+  font-size: 0.85rem;
+}
+
+.pg-lab-nav-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-lg);
+  background: var(--nova-background);
+}
+
+.pg-lab-nav-demo a {
+  color: var(--nova-text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.pg-lab-nav-demo a[aria-current="page"],
+.pg-lab-nav-demo a:hover {
+  color: var(--nova-primary);
+}
+
+.nova-segment {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 0.2rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-full);
+  background: var(--nova-surface);
+  gap: 0.15rem;
+}
+
+.nova-segment button,
+.nova-segment a {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--nova-text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-height: 2rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--nova-radius-full);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nova-segment [aria-pressed="true"],
+.nova-segment [aria-current="page"],
+.nova-segment button.is-active {
+  color: var(--nova-primary-contrast);
+  background: var(--nova-primary);
+}
+
+/* —— Pages types (blog / shop / cms) —— */
+.pg-post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pg-post-card {
+  display: grid;
+  gap: 0.85rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pg-post-card__media {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--nova-radius-md);
+  background:
+    linear-gradient(135deg, color-mix(in oklch, var(--nova-primary) 35%, var(--nova-surface)), var(--nova-surface-elevated, var(--nova-surface)));
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--nova-border);
+}
+
+.pg-post-card h3 {
+  margin: 0;
+  font-family: var(--nova-font-display);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.pg-post-card p {
+  margin: 0;
+  color: var(--nova-text-muted);
+  font-size: 0.92rem;
+}
+
+.pg-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pg-product {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md);
+  background: var(--nova-surface);
+}
+
+.pg-product__media {
+  aspect-ratio: 1;
+  border-radius: var(--nova-radius-sm, 0.4rem);
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in oklch, var(--nova-primary) 40%, transparent), transparent 55%),
+    var(--nova-background);
+  border: 1px solid var(--nova-border);
+}
+
+.pg-product__price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-cms-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  gap: 2rem;
+  align-items: start;
+}
+
+.pg-cms-aside {
+  position: sticky;
+  top: 5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 960px) {
+  .pg-post-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pg-cms-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-cms-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .pg-lab-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-lab-side {
+    position: static;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--nova-border);
+    padding: 0.75rem 0;
+  }
+
+  .pg-lab-nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.25rem;
+  }
+
+  .pg-lab-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .pg-lab-side__title {
+    display: none;
+  }
+
+  .pg-lab-main {
+    padding-inline: 0;
+  }
+
+  .pg-lab-grid--2,
+  .pg-lab-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}

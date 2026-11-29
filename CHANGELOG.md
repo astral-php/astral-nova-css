@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.5.0 — Baseline gelée (2026-11-29)
+
+Contrat playground-v15 figé pour adoption apps (feuille Astral **2.2**). Voir `docs/v1.5/FREEZE.md`.
+
+### Gel / surface
+
+### Gel
+
+- Contrat playground-v15 figé pour adoption apps — voir `docs/v1.5/FREEZE.md`
+- Évolutions reportées (contraste WCAG, skill migration, smoke apps, tag 1.5.0, Shop 2.2c…) listées dans FREEZE
+- **Atelier Black** (`atelier-black` / `atelier-noir`) — studio gold/charbon · page `atelier-black.html`
+- **Canvas pâle** `data-nova-canvas="pale"` — fond blanc pour thèmes éligibles seulement (`supportsCanvasPale`)
+
+### Harmonisé
+
+- Contrat unique **`--nova-*`** : `--bg` → **`--nova-background`** (pas `--nova-bg`) ; `--accent` → `--nova-primary`
+- Attributs : `data-nova-theme` (palette) · `data-nova-univers` (thème sectoriel) · `data-nova-mode`
+- Univers ×4 + **clair/sombre** + alias (`swiss-light`, `tech`, `saas-atelier-light`)
+- Palettes ×7 : `color-mix` soft / `border-strong` / `surface-elevated`
+- Composants : cards `@container`, `nova-cta-band`, focus forms
+- Icons : `dist/nova-icons.css` lit `--nova-icon-*`
+- Playground pilote : `examples/playground-v15/` — lab **`composants.html`** + pages **Blog / Shop / CMS** + **`dev.html`** / **`admin-dev.html`**
+- Univers **`dev`** (`data-nova-univers="dev"`) — direction docs/site (tokens maquette astral-php-website, pas clone UI) + shell admin dédié
+- Univers **`premium`** — typo / rythme seuls × palettes `data-nova-theme` (indigo, orange, green…) · page `premium.html`
+- Composants : `nova-count` · listes · icons · `nova-hero--cover` / **`nova-hero--code`** · `nova-code-window` tokenisé (`--nova-code-*`) · `nova-cli` · footer copyright · empty / kbd
+- Media utils : `nova-img` / `nova-thumb` / `nova-media` · breadcrumb slash/chevron/pills
+- **Anti-flashy** : `--nova-opacity-{100,75,50,25}` (+ 12/06) · cards `--nova-card-bg` blanc · tables zèbre blanc / stripe soft · `soft-harmonize.css` sur toutes palettes + univers
+- Hero **`nova-hero--mark`** (SVG Premium tokenisé) · **`nova-hero--code`** réservé à Dev · split 50/50 texte / visuel
+- Logo package : `assets/astral-nova-css-logo.svg` (même marque que le hero Premium)
+- Univers **`family`** (alias `storybook-parchment`) — parchment cream · ink CTA · accent ember · surface raw
+- Tokens `--nova-accent` / `--nova-link` / `--nova-illu-*` · `data-nova-surface` · `data-nova-density`
+- Forms : `nova-check` / `nova-radio` / `nova-switch` / `nova-file` / `nova-range`
+- Feedback : `nova-skeleton` / `nova-progress` / `nova-spinner` · util `print.css`
+- DX : `palettes/_template.css` · `npm run check:theme` · assets dans `package.files`
+- Doc : `docs/v1.5/NAMING.md` · `THEME-CREATE.md`
+
 ## 1.2.0 — Bundle JS CDN (2026-11-20)
 
 ### Ajouté

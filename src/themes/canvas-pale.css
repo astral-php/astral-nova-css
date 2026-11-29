@@ -1,0 +1,17 @@
+/* Canvas pâle — background de page blanc pur.
+   Fond teinté = soft-harmonize (léger mix primary + #fafafa), hors [data-nova-canvas="pale"].
+   Spécificité volontairement élevée pour Premium × palette (soft avait gagné avant). */
+
+[data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-theme],
+[data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="premium"][data-nova-theme],
+[data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="swiss-minimal-light"],
+[data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="swiss-light"],
+[data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="saas-tech-modern"],
+[data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="tech"],
+[data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="warm-atelier-light"],
+[data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="saas-atelier-light"] {
+  --nova-background: #ffffff;
+}
+
+[data-nova-canvas="brand"] {
+}

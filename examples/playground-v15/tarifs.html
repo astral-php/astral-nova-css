@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="swiss-minimal-light" data-nova-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarifs — Nova Playground v1.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=15-atelier">
+  <link rel="stylesheet" href="./playground.css">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./accueil.html">Nova</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./cms.html">CMS</a>
+        <a href="./tarifs.html" aria-current="page">Tarifs</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="swiss-minimal-light">Swiss</option><option value="editorial-dark">Editorial</option><option value="saas-tech-modern">Tech</option><option value="warm-atelier-light">Atelier</option></select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode"><option value="light">Clair</option><option value="dark">Sombre</option><option value="system">Système</option></select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nova-hero nova-hero--mark">
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <p class="nova-eyebrow">Licences (démo)</p>
+          <h1 class="nova-display">Trois niveaux, une palette.</h1>
+          <p class="nova-lead">Les montants sont fictifs. L’objectif est de lire prix, hiérarchie et CTA sous chaque univers.</p>
+        </div>
+        <div class="nova-hero-visual" data-pg-hero-mark></div>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container">
+        <div class="pg-plans">
+          <article class="pg-plan">
+            <h3>Core</h3>
+            <p class="pg-prose" style="margin-top:.5rem">Tokens + composants. CDN ou Composer.</p>
+            <p class="pg-price">0 € <small>open</small></p>
+            <ul>
+              <li>7 palettes couleur</li>
+              <li>Mode clair / sombre</li>
+              <li>IIFE CDN</li>
+            </ul>
+            <a class="nova-btn nova-btn-outline" href="./contact.html">Documentation</a>
+          </article>
+          <article class="pg-plan pg-plan--spotlight">
+            <h3>Premium</h3>
+            <p class="pg-prose" style="margin-top:.5rem">Univers sectoriels + playground thématique.</p>
+            <p class="pg-price">v1.5 <small>opt-in</small></p>
+            <ul>
+              <li>4 univers + alias</li>
+              <li>Cards @container</li>
+              <li>Icons stroke thématiques</li>
+            </ul>
+            <a class="nova-btn nova-btn-primary" href="./accueil.html">Explorer</a>
+          </article>
+          <article class="pg-plan">
+            <h3>Sur mesure</h3>
+            <p class="pg-prose" style="margin-top:.5rem">Nouveau thème nommé (couleur ou métier).</p>
+            <p class="pg-price">—</p>
+            <ul>
+              <li>Guide THEME-CREATE</li>
+              <li>Smoke contraste</li>
+              <li>Adoption app</li>
+            </ul>
+            <a class="nova-btn nova-btn-outline" href="./contact.html">Demander</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container pg-split">
+        <div>
+          <p class="pg-eyebrow">FAQ</p>
+          <h2 class="pg-heading">Précisions utiles.</h2>
+        </div>
+        <div class="pg-faq">
+          <details open>
+            <summary>Univers ou palette ?</summary>
+            <p>`data-nova-theme` = couleur produit. `data-nova-univers` = direction éditoriale optionnelle.</p>
+          </details>
+          <details>
+            <summary>Les apps actuelles cassent-elles ?</summary>
+            <p>Non. Sans univers, le comportement 1.x reste intact.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pg-footer">
+    <div class="pg-container pg-footer-row">
+      <a class="pg-brand" href="./accueil.html">Nova</a>
+      <a href="./contact.html">Contact</a>
+    </div>
+  </footer>
+  <script type="module" src="./playground.js?v=15-atelier"></script>
+</body>
+</html>

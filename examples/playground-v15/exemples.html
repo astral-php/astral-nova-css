@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="swiss-minimal-light" data-nova-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova Playground v1.5 — Exemples pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=15-atelier">
+  <link rel="stylesheet" href="./playground.css?v=15-atelier">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation">
+        <a href="./index.html">Hub Premium</a>
+        <a href="#map">Carte</a>
+        <a href="./composants.html?hub=1">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./cms.html">CMS</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="swiss-minimal-light">Swiss</option><option value="editorial-dark">Editorial</option><option value="saas-tech-modern">Tech</option><option value="warm-atelier-light">Atelier</option></select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode"><option value="light">Clair</option><option value="dark">Sombre</option><option value="system">Système</option></select>
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="/">Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nova-hero nova-hero--mark">
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <p class="nova-eyebrow">Environnement de maquette</p>
+          <h1 class="nova-display">Tout le thème, au même endroit.</h1>
+          <p class="nova-lead">Carte des pages exemples. Pour les thèmes Premium, préférez le <a class="nova-link" href="./index.html">hub Premium</a>.</p>
+          <div class="nova-hero-actions">
+            <a class="nova-btn nova-btn-primary" href="./index.html">Hub Premium</a>
+            <a class="nova-btn nova-btn-outline" href="#map">Voir la carte</a>
+          </div>
+        </div>
+        <div class="nova-hero-visual" data-pg-hero-mark></div>
+      </div>
+    </section>
+
+    <section class="pg-section" id="map">
+      <div class="pg-container">
+        <p class="pg-eyebrow">Où aller</p>
+        <h2 class="pg-heading">Carte du playground</h2>
+        <div class="pg-results" style="margin-top:1.5rem">
+          <a class="pg-result" href="./index.html" style="color:inherit;text-decoration:none"><div><h3>Hub Premium</h3><p>Porte d’entrée thèmes — couleurs &amp; univers.</p></div><span class="nova-badge">Hub</span></a>
+          <a class="pg-result" href="./composants.html?hub=1&amp;univers=premium&amp;theme=indigo" style="color:inherit;text-decoration:none"><div><h3>Composants</h3><p>Lab sous le thème actif (barre Premium · couleur · page).</p></div><span class="nova-badge">Lab</span></a>
+          <a class="pg-result" href="./accueil.html?hub=1&amp;univers=premium&amp;theme=indigo" style="color:inherit;text-decoration:none"><div><h3>Accueil</h3><p>Landing marketing asymétrique.</p></div><span class="nova-badge">Page</span></a>
+          <a class="pg-result" href="./blog.html" style="color:inherit;text-decoration:none"><div><h3>Blog</h3><p>Hero image + prose + archives listées.</p></div><span class="nova-badge">Page</span></a>
+          <a class="pg-result" href="./shop.html" style="color:inherit;text-decoration:none"><div><h3>Shop</h3><p>Vitrine, panier counter, empty wishlist.</p></div><span class="nova-badge">Page</span></a>
+          <a class="pg-result" href="./cms.html" style="color:inherit;text-decoration:none"><div><h3>CMS / Docs</h3><p>Prose, sommaire, icon-cards.</p></div><span class="nova-badge">Page</span></a>
+          <a class="pg-result" href="./tarifs.html" style="color:inherit;text-decoration:none"><div><h3>Tarifs</h3><p>Plans + FAQ.</p></div><span class="nova-badge">Pricing</span></a>
+          <a class="pg-result" href="./catalogue.html" style="color:inherit;text-decoration:none"><div><h3>Catalogue</h3><p>Liste filtrable + table.</p></div><span class="nova-badge">Data</span></a>
+          <a class="pg-result" href="./contact.html" style="color:inherit;text-decoration:none"><div><h3>Contact</h3><p>Formulaire token-driven.</p></div><span class="nova-badge">Form</span></a>
+          <a class="pg-result" href="./admin.html" style="color:inherit;text-decoration:none"><div><h3>Admin</h3><p>Shell applicatif + métriques.</p></div><span class="nova-badge">App</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container pg-split">
+        <div>
+          <p class="pg-eyebrow">Mode d’emploi</p>
+          <h2 class="pg-heading">Pour une maquette</h2>
+        </div>
+        <ul class="pg-rail">
+          <li><h3>1 · Univers</h3><p>Choisir Swiss / Editorial / Tech / Atelier (+ clair/sombre).</p></li>
+          <li><h3>2 · Lab</h3><p>Repérer le composant (counter, liste, icon-btn, hero cover…).</p></li>
+          <li><h3>3 · Page type</h3><p>Blog, Shop ou CMS comme composition de référence.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nova-footer nova-footer--stacked">
+    <div class="nova-footer-inner">
+      <div class="nova-footer__top">
+        <a class="nova-footer-brand" href="./index.html">Nova CSS v1.5</a>
+        <nav class="nova-footer-nav" aria-label="Pied de page">
+          <a href="./composants.html">Composants</a>
+          <a href="/packages/astral-nova-css/docs/v1.5/NAMING.md">NAMING</a>
+          <a href="/packages/astral-nova-icons/examples/gallery/">Icons</a>
+        </nav>
+      </div>
+      <div class="nova-footer__bottom">
+        <p class="nova-footer-copy">&copy; 2026 Astral PHP — Nova Design. Tous droits réservés.</p>
+        <span class="nova-footer-note">Environnement de maquette · pas un kit illustration à cloner</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./playground.js?v=15-atelier"></script>
+</body>
+</html>

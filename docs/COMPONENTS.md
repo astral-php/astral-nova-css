@@ -15,6 +15,11 @@ Components use semantic classes and CSS variables. They must remain usable witho
 | Feature card | `nova-feature-card`, `nova-feature-grid` | Navigable marketing cards with soft icon surface |
 | Code window | `nova-code-window` | Neutral dark IDE preview (usable on every palette) |
 | Typography | `nova-display`, `nova-lead`, `nova-eyebrow` | Marketing scale helpers |
+| Hero mark / code / cover | `nova-hero--mark`, `nova-hero--code`, `nova-hero--cover` | Mark = logo SVG ; code = Dev only ; cover = image |
+| Check / radio / switch | `nova-check`, `nova-radio`, `nova-switch` | Native input + box/track |
+| File / range | `nova-file`, `nova-range` | Progressive enhancement |
+| Skeleton / progress / spinner | `nova-skeleton`, `nova-progress`, `nova-spinner` | Soft tokens / reduced-motion |
+| Opacity scale | `nova-opacity-100` … `25` | Primary wash anti-flashy |
 
 ### Soft feedback rule (DEV-3)
 Alert soft surfaces (`.nova-alert-*`) must use the semantic hue (`--nova-danger`, `--nova-warning`, …) for text color.  

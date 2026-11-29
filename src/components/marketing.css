@@ -4,7 +4,8 @@
   margin: 0;
   max-width: min(100%, 11.25em);
   color: var(--nova-text);
-  font-size: clamp(2.35rem, 4.2vw, 3.35rem);
+  font-family: var(--nova-font-display);
+  font-size: var(--nova-text-display, clamp(2.35rem, 4.2vw, 3.35rem));
   font-weight: var(--nova-font-weight-bold);
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -19,7 +20,7 @@
   margin: 0;
   max-width: 28rem;
   color: var(--nova-text-muted);
-  font-size: 1.1rem;
+  font-size: var(--nova-text-lg, 1.1rem);
   line-height: 1.55;
 }
 
@@ -41,25 +42,109 @@
   background:
     radial-gradient(
       ellipse at 82% 22%,
-      color-mix(in srgb, var(--nova-primary) 22%, transparent) 0,
+      color-mix(in oklch, var(--nova-primary) 8%, transparent) 0,
       transparent 48%
     ),
     radial-gradient(
       ellipse at 12% 88%,
-      color-mix(in srgb, var(--nova-primary) 10%, transparent) 0,
+      color-mix(in oklch, var(--nova-primary) 5%, transparent) 0,
       transparent 40%
     ),
     linear-gradient(
       180deg,
       var(--nova-surface) 0%,
-      color-mix(in srgb, var(--nova-surface) 72%, var(--nova-background)) 58%,
+      color-mix(in oklch, var(--nova-surface) 72%, var(--nova-background)) 58%,
       var(--nova-background) 100%
     );
 }
 
+/* Hero with photographic / illustration background
+   Usage: style="--nova-hero-image: url('…')" on .nova-hero--cover */
+.nova-hero--cover {
+  color: var(--nova-hero-fg, #fff);
+  background-color: var(--nova-hero-fallback, #1a1a1a);
+  background-image:
+    linear-gradient(
+      var(--nova-hero-overlay, 180deg),
+      color-mix(in srgb, var(--nova-hero-scrim, #0a0a0a) 72%, transparent) 0%,
+      color-mix(in srgb, var(--nova-hero-scrim, #0a0a0a) 45%, transparent) 45%,
+      color-mix(in srgb, var(--nova-hero-scrim, #0a0a0a) 70%, transparent) 100%
+    ),
+    var(--nova-hero-image, none);
+  background-size: cover;
+  background-position: var(--nova-hero-position, center);
+  background-repeat: no-repeat;
+}
+
+.nova-hero--cover .nova-display,
+.nova-hero--cover .nova-lead,
+.nova-hero--cover .nova-eyebrow {
+  color: inherit;
+}
+
+.nova-hero--cover .nova-lead {
+  opacity: 0.9;
+}
+
+.nova-hero--cover .nova-eyebrow {
+  background: color-mix(in srgb, #fff 16%, transparent);
+  color: inherit;
+}
+
+.nova-hero--cover .nova-btn-outline {
+  color: inherit;
+  border-color: color-mix(in srgb, #fff 55%, transparent);
+}
+
+.nova-hero--cover .nova-btn-outline:hover:not(:disabled) {
+  background: color-mix(in srgb, #fff 12%, transparent);
+}
+
+.nova-hero--cover .nova-hero-inner {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(18rem, 48vw, 28rem);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+}
+
+.nova-prose {
+  max-width: 42rem;
+  color: var(--nova-text);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.nova-prose > :first-child {
+  margin-top: 0;
+}
+
+.nova-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.nova-prose h2,
+.nova-prose h3 {
+  margin: 1.6em 0 0.55em;
+  font-family: var(--nova-font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.nova-prose p,
+.nova-prose ul,
+.nova-prose ol {
+  margin: 0 0 1em;
+}
+
+.nova-prose a {
+  color: var(--nova-primary);
+  font-weight: 600;
+}
+
 .nova-hero-inner {
   display: grid;
-  grid-template-columns: minmax(18rem, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(var(--nova-space-8), 4vw, var(--nova-space-12));
   align-items: center;
   max-width: var(--nova-container-width);
@@ -71,6 +156,7 @@
   display: grid;
   gap: var(--nova-space-5);
   align-content: center;
+  min-width: 0;
 }
 
 .nova-hero-actions {
@@ -82,7 +168,169 @@
 
 .nova-hero-visual {
   position: relative;
-  min-height: 18rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Hero split : copy + visuel (code Dev OU mark Premium) — 50 / 50 */
+.nova-hero--code .nova-hero-inner,
+.nova-hero--mark .nova-hero-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.nova-hero--code .nova-hero-copy,
+.nova-hero--mark .nova-hero-copy {
+  align-content: center;
+  gap: var(--nova-space-4);
+}
+
+.nova-hero--code .nova-display,
+.nova-hero--mark .nova-display {
+  max-width: none;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 1.12;
+}
+
+.nova-hero--code .nova-lead,
+.nova-hero--mark .nova-lead {
+  max-width: 42ch;
+}
+
+.nova-hero--code .nova-hero-visual,
+.nova-hero--mark .nova-hero-visual {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dev uniquement : fenêtre code — même hauteur visuelle que le copy */
+.nova-hero--code .nova-code-window {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 17.5rem;
+  margin: 0;
+}
+
+.nova-hero--code .nova-code-window__body {
+  flex: 1;
+  min-height: 0;
+}
+
+.nova-hero--code .nova-code-window__pre {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Premium : marque SVG tokenisée (pas de code) — logo astral-nova-css */
+.nova-hero-mark {
+  width: 100%;
+  max-width: min(100%, 30rem);
+  margin-inline: auto;
+  color: var(--nova-primary);
+}
+
+.nova-hero-mark svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1 / 1;
+}
+
+.nova-hero-mark__glow {
+  fill: var(--nova-opacity-12, color-mix(in oklch, var(--nova-primary) 12%, transparent));
+}
+
+.nova-hero-mark__ring {
+  fill: none;
+  stroke: var(--nova-opacity-25, color-mix(in oklch, var(--nova-primary) 25%, transparent));
+  stroke-width: 1.25;
+}
+
+.nova-hero-mark__ring--soft {
+  stroke: var(--nova-opacity-12, color-mix(in oklch, var(--nova-primary) 12%, transparent));
+  stroke-dasharray: 3 5;
+}
+
+.nova-hero-mark__frame {
+  fill: var(--nova-card-bg, #fff);
+  stroke: var(--nova-border);
+  stroke-width: 1;
+  filter: drop-shadow(0 16px 32px color-mix(in oklch, var(--nova-text) 10%, transparent));
+}
+
+.nova-hero-mark__rule {
+  stroke: var(--nova-opacity-25, color-mix(in oklch, var(--nova-primary) 25%, transparent));
+  stroke-width: 1;
+}
+
+.nova-hero-mark__star {
+  fill: var(--nova-opacity-50, color-mix(in oklch, var(--nova-primary) 50%, transparent));
+}
+
+.nova-hero-mark__star-core {
+  fill: var(--nova-opacity-100, var(--nova-primary));
+}
+
+.nova-hero-mark__letter {
+  fill: var(--nova-text);
+  font-family: var(--nova-font-display, Georgia, serif);
+  font-size: 72px;
+  font-weight: 400;
+}
+
+.nova-hero-mark__label {
+  fill: var(--nova-text-muted);
+  font-family: var(--nova-font-family, system-ui, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nova-hero-mark__mono {
+  fill: var(--nova-opacity-50, color-mix(in oklch, var(--nova-primary) 50%, transparent));
+  font-family: var(--nova-font-mono, ui-monospace, monospace);
+  font-size: 10px;
+}
+
+.nova-hero-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  padding-top: 1.25rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--nova-border);
+  color: var(--nova-text-secondary, var(--nova-text-muted));
+  font-family: var(--nova-font-mono);
+  font-size: 0.78rem;
+}
+
+@media (width <= 64rem) {
+  .nova-hero-inner,
+  .nova-hero--code .nova-hero-inner,
+  .nova-hero--mark .nova-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .nova-hero--code .nova-code-window {
+    min-height: 14rem;
+  }
+
+  .nova-hero-mark {
+    max-width: min(100%, 24rem);
+  }
+
+  .nova-hero--mark .nova-hero-visual {
+    order: -1;
+  }
 }
 
 .nova-watermark {
@@ -250,3 +498,49 @@
     padding: 0 var(--nova-space-4);
   }
 }
+
+/* v1.5 — bandeau CTA « Prochaine étape » */
+.nova-cta-band {
+  display: grid;
+  gap: var(--nova-space-4);
+  align-items: center;
+  max-width: var(--nova-container-width);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2rem) var(--nova-gutter, var(--nova-space-6));
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-xl);
+  background:
+    linear-gradient(
+      120deg,
+      color-mix(in oklch, var(--nova-primary) 12%, var(--nova-surface)) 0%,
+      var(--nova-surface-elevated, var(--nova-surface)) 100%
+    );
+  box-shadow: var(--nova-shadow-card, var(--nova-shadow-sm));
+}
+
+.nova-cta-band__title {
+  margin: 0;
+  font-family: var(--nova-font-display);
+  font-size: var(--nova-text-lg, 1.25rem);
+  letter-spacing: -0.02em;
+}
+
+.nova-cta-band__text {
+  margin: 0.35rem 0 0;
+  color: var(--nova-text-muted);
+  font-size: var(--nova-text-sm, 0.95rem);
+  max-width: 40rem;
+}
+
+.nova-cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nova-space-3);
+}
+
+@media (width >= 720px) {
+  .nova-cta-band {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+

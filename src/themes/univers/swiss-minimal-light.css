@@ -1,0 +1,46 @@
+/* Alias : swiss-light → swiss-minimal-light */
+[data-nova-univers="swiss-light"],
+[data-nova-univers="swiss-minimal-light"] {
+  color-scheme: light;
+
+  --nova-background: #f8f8f6;
+  --nova-surface: #ffffff;
+  --nova-surface-elevated: #f1f1ee;
+  --nova-surface-hover: var(--nova-surface-elevated);
+  --nova-text: #111111;
+  --nova-text-muted: #52525b;
+  --nova-primary: #d9381e;
+  --nova-primary-contrast: #ffffff;
+  --nova-primary-hover: color-mix(in oklch, var(--nova-primary) 88%, black);
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+  --nova-border: color-mix(in oklch, var(--nova-text) 10%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 20%, transparent);
+  --nova-focus-ring: var(--nova-primary);
+  --nova-font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --nova-radius-sm: 0.125rem;
+  --nova-radius-md: 0.25rem;
+  --nova-radius-lg: 0.5rem;
+  --nova-shadow-card: 0 1px 2px rgba(17, 17, 17, 0.05);
+  --nova-icon-stroke: 2;
+  --nova-icon-size: 1.05rem;
+}
+
+[data-nova-univers="swiss-light"][data-nova-mode="dark"],
+[data-nova-univers="swiss-minimal-light"][data-nova-mode="dark"] {
+  color-scheme: dark;
+
+  --nova-background: #0f0f10;
+  --nova-surface: #18181b;
+  --nova-surface-elevated: #222226;
+  --nova-surface-hover: var(--nova-surface-elevated);
+  --nova-text: #f4f4f5;
+  --nova-text-muted: #a1a1aa;
+  --nova-primary: #fb7185;
+  --nova-primary-contrast: #0f0f10;
+  --nova-primary-hover: color-mix(in oklch, var(--nova-primary) 88%, white);
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 14%, transparent);
+  --nova-border: color-mix(in oklch, var(--nova-text) 12%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+  --nova-shadow-card: 0 1px 0 var(--nova-border);
+  --nova-icon-stroke: 1.8;
+}

@@ -1,0 +1,32 @@
+/* Print minimal — chrome calme, pas de nav sticky / shadows lourdes */
+@media print {
+  :root {
+    --nova-shadow-sm: none;
+    --nova-shadow-md: none;
+    --nova-shadow-lg: none;
+    --nova-shadow-card: none;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .nova-skip-link,
+  .nova-shell-toggle,
+  .nova-nav-toggle,
+  .pg-menu-toggle,
+  .pg-nav-actions,
+  .nova-spinner {
+    display: none !important;
+  }
+
+  a[href]::after {
+    content: none;
+  }
+
+  .nova-card,
+  .nova-table-wrap {
+    break-inside: avoid;
+  }
+}

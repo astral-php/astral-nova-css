@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="saas-tech-modern" data-nova-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS v1.5 — page CMS (contenu + navigation secondaire).">
+  <title>CMS — Nova Playground v1.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=15-atelier">
+  <link rel="stylesheet" href="/packages/astral-nova-icons/dist/nova-icons.css">
+  <link rel="stylesheet" href="./playground.css?v=15-atelier">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./cms.html" aria-current="page">CMS</a>
+        <a href="./tarifs.html">Tarifs</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="saas-tech-modern" selected>Tech</option>
+          <option value="swiss-minimal-light">Swiss</option>
+          <option value="editorial-dark">Editorial</option>
+          <option value="warm-atelier-light">Atelier</option>
+        </select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="light" selected>Clair</option>
+          <option value="dark">Sombre</option>
+          <option value="system">Système</option>
+        </select>
+        <button class="nova-icon-btn" type="button" aria-label="Notifications">
+          <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-bell"></use></svg>
+          <span class="nova-count nova-count--dot">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nova-hero nova-hero--mark">
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <nav class="nova-breadcrumb nova-breadcrumb--chevron" aria-label="Fil d’Ariane">
+            <a href="./index.html">Playground</a>
+            <span class="nova-breadcrumb__sep" aria-hidden="true"></span>
+            <a href="./cms.html">CMS</a>
+            <span class="nova-breadcrumb__sep" aria-hidden="true"></span>
+            <span aria-current="page">Documentation</span>
+          </nav>
+          <p class="nova-eyebrow">Page · CMS</p>
+          <h1 class="nova-display">Documentation produit tokenisée.</h1>
+          <p class="nova-lead">Structure type page CMS : breadcrumb, sommaire listes, prose, icon cards — prêt pour une maquette contenu / help center.</p>
+        </div>
+        <div class="nova-hero-visual" data-pg-hero-mark></div>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container pg-cms-layout">
+        <article class="nova-prose">
+          <h2 style="margin-top:0">Installer Nova CSS</h2>
+          <p>Cette page illustre un contenu éditorial long sous univers Tech. Reprenez <code>nova-prose</code>, les listes latérales et les icon-cards pour une doc ou un CMS marketing.</p>
+          <h3>Étapes</h3>
+          <ol>
+            <li>Composer / npm : package <code>@astral-php/nova-css</code></li>
+            <li>Choisir un univers via <code>data-nova-univers</code></li>
+            <li>Composer la maquette depuis le lab Composants</li>
+          </ol>
+          <hr class="nova-divider">
+          <p>Raccourci lab : <kbd class="nova-kbd">Ctrl</kbd> + <kbd class="nova-kbd">K</kbd> (motif kbd uniquement — pas de palette ici).</p>
+          <div class="pg-lab-grid pg-lab-grid--3" style="margin-top:1.5rem">
+            <a class="nova-icon-card" href="./composants.html#icons">
+              <div class="nova-icon-card__glyph"><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-palette"></use></svg></div>
+              <p class="nova-icon-card__title">Icons</p>
+              <p class="nova-icon-card__text">Bouton, lien, carte.</p>
+            </a>
+            <a class="nova-icon-card" href="./composants.html#listes">
+              <div class="nova-icon-card__glyph"><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-layers"></use></svg></div>
+              <p class="nova-icon-card__title">Listes</p>
+              <p class="nova-icon-card__text">Item · link · counter.</p>
+            </a>
+            <a class="nova-icon-card" href="./admin.html">
+              <div class="nova-icon-card__glyph"><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-layout"></use></svg></div>
+              <p class="nova-icon-card__title">Admin</p>
+              <p class="nova-icon-card__text">Shell applicatif.</p>
+            </a>
+          </div>
+        </article>
+
+        <aside class="pg-cms-aside" aria-label="Sommaire">
+          <div>
+            <p class="pg-eyebrow">Sommaire</p>
+            <ul class="nova-list">
+              <li class="nova-list-item nova-list-item--link"><a href="#main">Installer</a></li>
+              <li class="nova-list-item nova-list-item--link"><a href="./composants.html">Composants</a></li>
+              <li class="nova-list-item nova-list-item--link">
+                <a href="./blog.html">
+                  <span class="nova-list-item__label">Blog</span>
+                  <span class="nova-list-item__count">3</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="nova-alert nova-alert-info" role="status">Astuce : basculez Tech → Swiss pour juger la densité CMS.</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nova-footer nova-footer--stacked">
+    <div class="nova-footer-inner">
+      <div class="nova-footer__top">
+        <a class="nova-footer-brand" href="./index.html">Nova Docs</a>
+        <nav class="nova-footer-nav" aria-label="Pied de page">
+          <a href="./cms.html">CMS</a>
+          <a href="./composants.html">Composants</a>
+          <a href="/packages/astral-nova-css/docs/v1.5/THEME-CREATE.md">THEME-CREATE</a>
+        </nav>
+      </div>
+      <div class="nova-footer__bottom">
+        <p class="nova-footer-copy">&copy; 2026 Astral PHP — Nova CSS. Tous droits réservés.</p>
+        <span class="nova-footer-note">Playground v1.5 · environnement de maquette</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./playground.js?v=15-atelier"></script>
+</body>
+</html>

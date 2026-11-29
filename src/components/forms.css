@@ -16,8 +16,8 @@
 .nova-textarea {
   display: block;
   width: 100%;
-  min-height: 2.65rem;
-  padding: 0.6rem 0.75rem;
+  min-height: var(--nova-control-height, 2.65rem);
+  padding: var(--nova-control-pad-y, 0.6rem) var(--nova-control-pad-x, 0.75rem);
   color: var(--nova-text);
   background: var(--nova-background);
   border: 1px solid var(--nova-border);
@@ -60,5 +60,162 @@
 .nova-select:focus-visible,
 .nova-textarea:focus-visible {
   outline: var(--nova-focus-width, 3px) solid var(--nova-focus-ring);
-  outline-offset: 1px;
+  outline-offset: var(--nova-focus-offset, 2px);
+  border-color: color-mix(in oklch, var(--nova-primary) 45%, var(--nova-border));
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--nova-primary) 25%, transparent);
+}
+
+.nova-input:hover:not(:disabled):not(:focus-visible),
+.nova-select:hover:not(:disabled):not(:focus-visible),
+.nova-textarea:hover:not(:disabled):not(:focus-visible) {
+  border-color: var(--nova-border-strong, var(--nova-border));
+}
+
+/* Check / radio / switch */
+.nova-check,
+.nova-radio,
+.nova-switch {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--nova-text);
+  font-size: var(--nova-text-sm, 0.9rem);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.nova-check input,
+.nova-radio input,
+.nova-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.nova-check__box,
+.nova-radio__box,
+.nova-switch__track {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--nova-border-strong, var(--nova-border));
+  background: var(--nova-card-bg, var(--nova-background));
+  transition:
+    background var(--nova-transition-fast, 140ms ease),
+    border-color var(--nova-transition-fast, 140ms ease),
+    box-shadow var(--nova-transition-fast, 140ms ease);
+}
+
+.nova-check__box {
+  position: relative;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  border-radius: var(--nova-radius-sm);
+}
+
+.nova-radio__box {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  border-radius: var(--nova-radius-full);
+}
+
+.nova-switch__track {
+  position: relative;
+  width: 2.35rem;
+  height: 1.35rem;
+  margin-top: 0.05rem;
+  border-radius: var(--nova-radius-full);
+}
+
+.nova-switch__track::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.15rem;
+  inset-inline-start: 0.15rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: var(--nova-radius-full);
+  background: var(--nova-text-muted);
+  transition: transform var(--nova-transition-fast, 140ms ease), background var(--nova-transition-fast, 140ms ease);
+}
+
+.nova-check:has(input:checked) .nova-check__box,
+.nova-radio:has(input:checked) .nova-radio__box,
+.nova-switch:has(input:checked) .nova-switch__track {
+  border-color: var(--nova-primary);
+  background: var(--nova-primary);
+}
+
+.nova-check:has(input:checked) .nova-check__box::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.12rem;
+  inset-inline-start: 0.32rem;
+  width: 0.28rem;
+  height: 0.55rem;
+  border: solid var(--nova-primary-contrast);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.nova-radio:has(input:checked) .nova-radio__box {
+  box-shadow: inset 0 0 0 0.28rem var(--nova-primary-contrast);
+}
+
+.nova-switch:has(input:checked) .nova-switch__track::after {
+  transform: translateX(1rem);
+  background: var(--nova-primary-contrast);
+}
+
+.nova-check:has(input:focus-visible) .nova-check__box,
+.nova-radio:has(input:focus-visible) .nova-radio__box,
+.nova-switch:has(input:focus-visible) .nova-switch__track {
+  outline: var(--nova-focus-width, 3px) solid var(--nova-focus-ring);
+  outline-offset: var(--nova-focus-offset, 2px);
+}
+
+.nova-check:has(input:disabled),
+.nova-radio:has(input:disabled),
+.nova-switch:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* File */
+.nova-file {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.nova-file__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nova-file input[type="file"] {
+  max-width: 100%;
+  font: inherit;
+  color: var(--nova-text-muted);
+}
+
+.nova-file__hint {
+  color: var(--nova-text-muted);
+  font-size: var(--nova-text-xs, 0.8rem);
+}
+
+/* Range */
+.nova-range {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.nova-range input[type="range"] {
+  width: 100%;
+  accent-color: var(--nova-primary);
 }

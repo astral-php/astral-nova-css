@@ -1,6 +1,6 @@
 {
   "name": "@astral-php/nova-css",
-  "version": "1.2.0",
+  "version": "1.5.0",
   "description": "Framework-agnostic CSS design system, semantic themes and optional native JavaScript behaviors for Astral applications.",
   "license": "MIT",
   "type": "module",
@@ -8,6 +8,7 @@
     "dist",
     "src",
     "docs",
+    "assets",
     "README.md"
   ],
   "exports": {
@@ -38,6 +39,7 @@
     "build": "node scripts/build.mjs",
     "lint:css": "stylelint \"src/**/*.css\" --config .stylelintrc.json",
     "test": "node --test tests/**/*.test.js",
+    "check:theme": "node scripts/check-theme.mjs",
     "check": "npm run test && npm run build"
   },
   "devDependencies": {

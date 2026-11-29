@@ -30,8 +30,84 @@
   --nova-shadow-md: 0 8px 20px rgb(0 0 0 / 8%), 0 2px 6px rgb(0 0 0 / 4%);
   --nova-shadow-lg: 0 18px 48px rgb(0 0 0 / 12%), 0 4px 12px rgb(0 0 0 / 5%);
   --nova-container-width: 74rem;
+  --nova-gutter: clamp(1.25rem, 4vw, 3rem);
   --nova-transition-fast: 140ms ease;
   --nova-transition-normal: 220ms ease;
   --nova-focus-width: 3px;
   --nova-focus-offset: 2px;
+
+  /* v1.5 — typo fluide, rythme section, motion premium, icons */
+  --nova-font-display: var(--nova-font-family);
+  --nova-text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+  --nova-text-sm: clamp(0.875rem, 0.84rem + 0.2vw, 0.975rem);
+  --nova-text-base: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+  --nova-text-lg: clamp(1.15rem, 1.08rem + 0.4vw, 1.4rem);
+  --nova-text-h2: clamp(1.85rem, 1.45rem + 1.8vw, 3rem);
+  --nova-text-display: clamp(2.65rem, 1.9rem + 3.6vw, 5.25rem);
+
+  --nova-space-xs: var(--nova-space-2);
+  --nova-space-sm: 0.875rem;
+  --nova-space-md: var(--nova-space-6);
+  --nova-space-lg: 2.5rem;
+  --nova-space-xl: var(--nova-space-12);
+  --nova-space-section: clamp(4.5rem, 8vw, 8.5rem);
+
+  --nova-surface-elevated: var(--nova-surface-hover, var(--nova-surface));
+  --nova-border-strong: color-mix(in oklch, var(--nova-text, currentColor) 22%, transparent);
+  --nova-shadow-card: var(--nova-shadow-md);
+
+  --nova-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --nova-duration-fast: 180ms;
+  --nova-duration-smooth: 420ms;
+
+  --nova-icon-size: 1.15rem;
+  --nova-icon-stroke: 1.8;
+  --nova-icon-color: currentColor;
+
+  /* Code window defaults (overridden by univers, esp. `dev`) */
+  --nova-code-bg: #15241d;
+  --nova-code-fg: #d7ebe0;
+  --nova-code-muted: #9bb5a8;
+  --nova-code-border: #2a4035;
+  --nova-code-kw: #7ee0a8;
+  --nova-code-type: #9fd4ff;
+  --nova-code-fn: #ffe08a;
+  --nova-code-str: #9ae6b4;
+  --nova-code-com: #6b7280;
+
+  /* Surfaces calmes — cards blanches, zèbre table soft */
+  --nova-card-bg: #ffffff;
+  --nova-table-bg: #ffffff;
+  --nova-table-stripe: color-mix(in oklch, var(--nova-primary, currentColor) 6%, #ffffff);
+
+  /* Accent secondaire (liens démo, callouts) — défaut = primary */
+  --nova-accent: var(--nova-primary, currentColor);
+  --nova-accent-soft: color-mix(in oklch, var(--nova-accent) 12%, transparent);
+  --nova-link: var(--nova-accent);
+
+  /* Densité UI */
+  --nova-density: 1;
+  --nova-control-height: calc(2.65rem * var(--nova-density));
+  --nova-control-pad-y: calc(0.6rem * var(--nova-density));
+  --nova-control-pad-x: calc(0.75rem * var(--nova-density));
+}
+
+[data-nova-density="compact"] {
+  --nova-density: 0.88;
+  --nova-space-section: clamp(3rem, 5vw, 5rem);
+}
+
+[data-nova-density="comfortable"] {
+  --nova-density: 1;
+}
+
+/* Soft-harmonize opt-out explicite */
+[data-nova-surface="raw"] {
+  --nova-surface-mode: raw;
+}
+
+[data-nova-mode="dark"] {
+  --nova-card-bg: var(--nova-surface-elevated, var(--nova-surface));
+  --nova-table-bg: var(--nova-surface, #16182a);
+  --nova-table-stripe: color-mix(in oklch, var(--nova-primary, currentColor) 10%, var(--nova-surface, #16182a));
 }

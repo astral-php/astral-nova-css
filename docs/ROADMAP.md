@@ -1,5 +1,10 @@
 # Roadmap
 
+## v1.5 — Baseline gelée (2026-11-27)
+
+- Contrat + playground-v15 **figés** pour adoption apps — [`docs/v1.5/FREEZE.md`](./v1.5/FREEZE.md)
+- Suite : smoke apps → tag **1.5.0** → évolutions notées (contraste, skill migration, Shop 2.2c…) **après**
+
 ## 0.1.0-dev — Foundation
 - Initial repository structure, seven palettes, foundational components and standalone Playground.
 

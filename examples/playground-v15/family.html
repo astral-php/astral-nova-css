@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="family" data-nova-mode="light" data-nova-surface="raw" data-pg-force-univers>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS v1.5 — univers Family (parchment storybook).">
+  <title>Family — Nova Playground v1.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=15-atelier">
+  <link rel="stylesheet" href="/packages/astral-nova-icons/dist/nova-icons.css">
+  <link rel="stylesheet" href="./playground.css?v=15-atelier">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./dev.html">Dev</a>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family" selected>Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="swiss-minimal-light">Swiss</option>
+          <option value="editorial-dark">Editorial</option>
+          <option value="saas-tech-modern">Tech</option>
+          <option value="warm-atelier-light">Atelier</option>
+        </select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="light" selected>Clair</option>
+          <option value="dark">Sombre</option>
+          <option value="system">Système</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nova-hero nova-hero--mark">
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <p class="nova-eyebrow">Univers · parchment storybook</p>
+          <h1 class="nova-display">Cream canvas, ink CTA, accents illustration.</h1>
+          <p class="nova-lead">Chrome calme : inset hairlines, pills near-black, Inter utilitaire. Les mascots restent du contenu — Nova porte le papier.</p>
+          <div class="nova-hero-actions">
+            <a class="nova-btn nova-btn-primary" href="#cards">Explorer</a>
+            <a class="nova-btn nova-btn-outline" href="./composants.html">Lab</a>
+          </div>
+          <div class="nova-hero-specs">
+            <span>data-nova-univers="family"</span>
+            <span>surface=raw</span>
+            <span>accent=#ff3e00</span>
+          </div>
+        </div>
+        <div class="nova-hero-visual" data-pg-hero-mark="Nova · Family"></div>
+      </div>
+    </section>
+
+    <section class="pg-section" id="cards">
+      <div class="pg-container">
+        <p class="pg-eyebrow">Surfaces</p>
+        <h2 class="pg-heading">Cards inset, pas d’ombre lourde</h2>
+        <div class="pg-lab-grid pg-lab-grid--3" style="margin-top:1.25rem">
+          <article class="nova-card">
+            <div class="nova-card-header"><strong>Easy</strong></div>
+            <p class="nova-text-muted" style="margin:0">Hairline inset #f2f0ed — pressed into paper.</p>
+            <p style="margin:.75rem 0 0"><a class="nova-link" href="#cards">Watch the demo</a></p>
+          </article>
+          <article class="nova-card">
+            <div class="nova-card-header"><strong>Secure</strong></div>
+            <p class="nova-text-muted" style="margin:0">Primary CTA = ink #121212, jamais le bleu lien.</p>
+            <p style="margin:.75rem 0 0"><a class="nova-link" href="#cards">Watch the demo</a></p>
+          </article>
+          <article class="nova-card">
+            <div class="nova-card-header"><strong>Fun</strong></div>
+            <p class="nova-text-muted" style="margin:0">Accents illustration via --nova-illu-* (hors chrome).</p>
+            <p style="margin:.75rem 0 0"><a class="nova-link nova-link--feature" href="#cards">Feature link blue</a></p>
+          </article>
+        </div>
+
+        <div class="pg-lab-demo" style="margin-top:1.5rem">
+          <h3 style="margin:0 0 .75rem;font-size:1rem">Contrôles + états</h3>
+          <div class="pg-lab-row" style="flex-direction:column;align-items:flex-start;gap:1rem">
+            <label class="nova-check"><input type="checkbox" checked><span class="nova-check__box" aria-hidden="true"></span><span>Remember device</span></label>
+            <label class="nova-radio"><input type="radio" name="f-plan" checked><span class="nova-radio__box" aria-hidden="true"></span><span>Core plan</span></label>
+            <label class="nova-switch"><input type="checkbox"><span class="nova-switch__track" aria-hidden="true"></span><span>Notify me</span></label>
+            <div class="nova-progress" style="max-width:16rem" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><span class="nova-progress__bar" style="width:64%"></span></div>
+            <span class="nova-spinner" role="status" aria-label="Chargement"></span>
+            <div class="nova-skeleton nova-skeleton--title" aria-hidden="true"></div>
+            <div class="nova-skeleton nova-skeleton--text" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="nova-alert nova-alert-info" role="status" style="margin-top:1.25rem">
+          Alias <code>storybook-parchment</code> → <code>family</code>. Soft-harmonize désactivé (<code>raw</code>).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nova-footer nova-footer--stacked">
+    <div class="nova-footer-inner">
+      <div class="nova-footer__top">
+        <a class="nova-footer-brand" href="./index.html">Nova · Family</a>
+        <nav class="nova-footer-nav" aria-label="Pied de page">
+        <a href="./premium.html">Premium</a>
+          <a href="./composants.html">Composants</a>
+        </nav>
+      </div>
+      <div class="nova-footer__bottom">
+        <p class="nova-footer-copy">&copy; 2026 Astral PHP — univers Family (parchment).</p>
+        <span class="nova-footer-note">Ink CTA · inset cards</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./playground.js?v=15-atelier"></script>
+</body>
+</html>

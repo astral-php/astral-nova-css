@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="swiss-minimal-light" data-nova-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS v1.5 — catalogue de composants par univers premium.">
+  <title>Composants — Nova Playground v1.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=15-hub">
+  <link rel="stylesheet" href="/packages/astral-nova-icons/dist/nova-icons.css">
+  <link rel="stylesheet" href="./playground.css?v=15-hub">
+  <link rel="stylesheet" href="./hub.css?v=15-hub">
+</head>
+<body class="pg pg-lab">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <div class="hub-labbar" data-pg-hub-labbar hidden></div>
+  <header class="pg-nav" hidden>
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova Premium</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html" aria-current="page">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./cms.html">CMS</a>
+        <a href="./tarifs.html">Tarifs</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="swiss-minimal-light">Swiss</option>
+          <option value="editorial-dark">Editorial</option>
+          <option value="saas-tech-modern">Tech</option>
+          <option value="warm-atelier-light">Atelier</option>
+        </select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="light">Clair</option>
+          <option value="dark">Sombre</option>
+          <option value="system">Système</option>
+        </select>
+        <a class="nova-btn nova-btn-outline nova-btn-sm" href="./index.html">Hub Premium</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="pg-lab-shell">
+    <aside class="pg-lab-side" aria-label="Menu composants">
+      <p class="pg-lab-side__title">Composants</p>
+      <nav class="pg-lab-nav">
+        <a href="#boutons" aria-current="true">Boutons &amp; badges</a>
+        <a href="#compteurs">Compteurs</a>
+        <a href="#formulaires">Formulaires</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#cartes">Cartes &amp; tableaux</a>
+        <a href="#listes">Listes</a>
+        <a href="#icons">Icons</a>
+        <a href="#navigation">Navigation</a>
+        <a href="#breadcrumb">Breadcrumb</a>
+        <a href="#media">Images &amp; thumbs</a>
+        <a href="#hero">Hero image</a>
+        <a href="#interactions">Interactions JS</a>
+        <a href="#marketing">Marketing</a>
+        <a href="#footer">Footer</a>
+        <a href="#empty">Empty / kbd</a>
+        <a href="#pagination">Pagination</a>
+      </nav>
+      <p class="pg-lab-side__title" style="margin-top:1.5rem">Pages</p>
+      <nav class="pg-lab-nav" data-pg-side-pages>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./cms.html">CMS</a>
+        <a href="./tarifs.html">Tarifs</a>
+        <a href="./catalogue.html">Catalogue</a>
+        <a href="./contact.html">Contact</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+    </aside>
+
+    <main class="pg-lab-main" id="main">
+      <header class="pg-lab-head" style="margin-bottom:1.5rem">
+        <p class="pg-eyebrow">Lab composants</p>
+        <h1 class="pg-heading">Composants utilisables</h1>
+        <p>Le thème actif vient du hub Premium. Fond teinté / fond pâle et mode se règlent dans la barre du haut — les pages exemples gardent le même thème.</p>
+      </header>
+
+      <!-- Boutons & badges -->
+      <section class="pg-lab-section" id="boutons">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Actions</p>
+          <h2>Boutons &amp; badges</h2>
+          <p>Variantes, tailles, états désactivés, badges sémantiques.</p>
+        </div>
+        <div class="pg-lab-demo">
+          <h3>Boutons</h3>
+          <div class="pg-lab-row">
+            <button class="nova-btn nova-btn-primary" type="button">Primary</button>
+            <button class="nova-btn nova-btn-secondary" type="button">Secondary</button>
+            <button class="nova-btn nova-btn-outline" type="button">Outline</button>
+            <button class="nova-btn nova-btn-danger" type="button">Danger</button>
+            <button class="nova-btn nova-btn-primary" type="button" disabled>Disabled</button>
+          </div>
+          <div class="pg-lab-row">
+            <button class="nova-btn nova-btn-primary nova-btn-sm" type="button">Small</button>
+            <button class="nova-btn nova-btn-primary" type="button">Default</button>
+            <button class="nova-btn nova-btn-primary nova-btn-lg" type="button">Large</button>
+            <button class="nova-btn nova-btn-primary nova-btn-block" type="button" style="max-width:14rem">Block</button>
+          </div>
+          <h3>Badges</h3>
+          <div class="pg-lab-row">
+            <span class="nova-badge">Default</span>
+            <span class="nova-badge nova-badge-success">Success</span>
+            <span class="nova-badge nova-badge-warning">Warning</span>
+            <span class="nova-badge nova-badge-danger">Danger</span>
+            <span class="nova-badge nova-badge-info">Info</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compteurs -->
+      <section class="pg-lab-section" id="compteurs">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Numeric</p>
+          <h2>Button &amp; badge counters</h2>
+          <p><code>nova-count</code> / <code>nova-badge--count</code> — panier, notifications, filtres.</p>
+        </div>
+        <div class="pg-lab-demo">
+          <div class="pg-lab-row">
+            <button class="nova-btn nova-btn-primary" type="button">
+              Panier <span class="nova-count" aria-label="3 articles">3</span>
+            </button>
+            <button class="nova-btn nova-btn-secondary" type="button">
+              Inbox <span class="nova-count nova-count--soft">12</span>
+            </button>
+            <button class="nova-btn nova-btn-outline" type="button">
+              Alertes <span class="nova-count nova-count--danger">1</span>
+            </button>
+            <span class="nova-badge nova-badge--count">9</span>
+            <span class="nova-badge">Messages <span class="nova-count" style="margin-inline-start:.35rem">4</span></span>
+          </div>
+          <div class="pg-lab-row">
+            <button class="nova-icon-btn" type="button" aria-label="Notifications">
+              <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-bell"></use></svg>
+              <span class="nova-count nova-count--dot">3</span>
+            </button>
+            <button class="nova-icon-btn nova-icon-btn--primary" type="button" aria-label="Ajouter">
+              <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-plus"></use></svg>
+            </button>
+            <button class="nova-btn nova-btn-secondary nova-btn-icon" type="button" aria-label="Rechercher">
+              <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-search"></use></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulaires -->
+      <section class="pg-lab-section" id="formulaires">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Inputs</p>
+          <h2>Formulaires</h2>
+          <p>Champs, aide, erreur, disabled — focus ring v1.5.</p>
+        </div>
+        <form class="pg-lab-demo" onsubmit="event.preventDefault(); window.Nova?.showToast('Formulaire démo OK', {variant:'success'});">
+          <div class="pg-lab-grid pg-lab-grid--2">
+            <div class="nova-form-group">
+              <label class="nova-label" for="f-name">Nom</label>
+              <input class="nova-input" id="f-name" name="name" placeholder="Ada Lovelace" autocomplete="name">
+              <span class="nova-help">Texte d’aide.</span>
+            </div>
+            <div class="nova-form-group">
+              <label class="nova-label" for="f-email">E-mail</label>
+              <input class="nova-input" id="f-email" type="email" placeholder="ada@astral-php.dev" aria-invalid="true" aria-describedby="f-email-err">
+              <span class="nova-error" id="f-email-err">Exemple d’erreur.</span>
+            </div>
+            <div class="nova-form-group">
+              <label class="nova-label" for="f-select">Catégorie</label>
+              <select class="nova-select" id="f-select">
+                <option>Choisir…</option>
+                <option>Design system</option>
+                <option>Icons</option>
+              </select>
+            </div>
+            <div class="nova-form-group">
+              <label class="nova-label" for="f-off">Désactivé</label>
+              <input class="nova-input" id="f-off" value="Lecture seule" disabled>
+            </div>
+          </div>
+          <div class="nova-form-group">
+            <label class="nova-label" for="f-msg">Message</label>
+            <textarea class="nova-textarea" id="f-msg" rows="3" placeholder="Votre message…"></textarea>
+          </div>
+          <div class="pg-lab-row" style="flex-direction:column;align-items:flex-start;gap:.75rem;margin-top:1rem">
+            <label class="nova-check"><input type="checkbox" checked><span class="nova-check__box" aria-hidden="true"></span><span>Newsletter</span></label>
+            <label class="nova-radio"><input type="radio" name="f-plan" checked><span class="nova-radio__box" aria-hidden="true"></span><span>Plan Core</span></label>
+            <label class="nova-switch"><input type="checkbox"><span class="nova-switch__track" aria-hidden="true"></span><span>Notifications</span></label>
+          </div>
+          <div class="pg-lab-row" style="margin-top:1rem;align-items:center;gap:1rem">
+            <div class="nova-progress" style="flex:1;max-width:12rem" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><span class="nova-progress__bar" style="width:40%"></span></div>
+            <span class="nova-spinner" role="status" aria-label="Chargement"></span>
+            <div class="nova-skeleton nova-skeleton--text" style="max-width:8rem" aria-hidden="true"></div>
+          </div>
+          <div class="pg-lab-row">
+            <button class="nova-btn nova-btn-primary" type="submit">Envoyer</button>
+            <button class="nova-btn nova-btn-outline" type="reset">Réinitialiser</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Feedback -->
+      <section class="pg-lab-section" id="feedback">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">États</p>
+          <h2>Feedback</h2>
+          <p>Alertes soft + toasts JS.</p>
+        </div>
+        <div class="pg-lab-demo">
+          <div class="nova-alert nova-alert-info" role="status">Info — message informatif.</div>
+          <div class="nova-alert nova-alert-success" role="status">Succès — modifications enregistrées.</div>
+          <div class="nova-alert nova-alert-warning" role="status">Attention — vérifiez les données.</div>
+          <div class="nova-alert nova-alert-danger" role="alert">Erreur — action requise.</div>
+          <div class="pg-lab-row">
+            <button class="nova-btn nova-btn-secondary" type="button" data-nova-toast="Notification info" data-nova-toast-variant="info">Toast info</button>
+            <button class="nova-btn nova-btn-secondary" type="button" data-nova-toast="Enregistrement réussi" data-nova-toast-variant="success">Toast succès</button>
+            <button class="nova-btn nova-btn-secondary" type="button" data-nova-toast="Vérification nécessaire" data-nova-toast-variant="warning">Toast warning</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cartes & tableaux -->
+      <section class="pg-lab-section" id="cartes">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Surfaces</p>
+          <h2>Cartes &amp; tableaux</h2>
+          <p>Card simple / tinted / elevated / product (@container) + table.</p>
+        </div>
+        <div class="pg-lab-grid pg-lab-grid--3">
+          <article class="nova-card">
+            <div class="nova-card-header"><strong>Card simple</strong></div>
+            <p class="nova-text-muted" style="margin:0">Surface + hover bordure.</p>
+            <div class="nova-card-footer"><span class="nova-badge">Base</span></div>
+          </article>
+          <article class="nova-card nova-card--tinted">
+            <div class="nova-card-header"><strong>Card tinted</strong></div>
+            <p class="nova-text-muted" style="margin:0">Teinte primary soft.</p>
+          </article>
+          <article class="nova-card nova-card--elevated">
+            <div class="nova-card-header"><strong>Card elevated</strong></div>
+            <p class="nova-text-muted" style="margin:0">Surface élevée + ombre.</p>
+          </article>
+        </div>
+        <article class="nova-card nova-card--product" style="margin-top:1rem;max-width:36rem">
+          <div class="nova-card__media" role="img" aria-label="Visuel produit"></div>
+          <div class="nova-card__body">
+            <div>
+              <div class="nova-card__meta">Product</div>
+              <strong>Card product</strong>
+              <p class="nova-text-muted" style="margin:.35rem 0 0;font-size:.9rem">Layout 2 colonnes dès 28rem de conteneur.</p>
+            </div>
+            <a class="nova-btn nova-btn-sm" href="#cartes">Ouvrir</a>
+          </div>
+        </article>
+        <div class="nova-table-wrap" style="margin-top:1rem" tabindex="0" role="region" aria-label="Tableau démo">
+          <table class="nova-table">
+            <caption>Opérations récentes</caption>
+            <thead>
+              <tr><th scope="col">Réf.</th><th scope="col">Projet</th><th scope="col">Statut</th><th scope="col">Date</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>#NV-1042</td><td>Forum</td><td><span class="nova-badge nova-badge-info">En cours</span></td><td>02/11/2026</td></tr>
+              <tr><td>#NV-1041</td><td>Shop</td><td><span class="nova-badge nova-badge-success">Validé</span></td><td>01/11/2026</td></tr>
+              <tr><td>#NV-1040</td><td>Blog</td><td><span class="nova-badge nova-badge-warning">Attente</span></td><td>31/10/2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Listes -->
+      <section class="pg-lab-section" id="listes">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Collections</p>
+          <h2>Listes</h2>
+          <p><code>nova-list-item</code> · <code>nova-list-item--link</code> · compteur <code>nova-list-item__count</code>.</p>
+        </div>
+        <div class="pg-lab-grid pg-lab-grid--2">
+          <div class="pg-lab-demo">
+            <h3>Items + counters</h3>
+            <ul class="nova-list">
+              <li class="nova-list-item"><span class="nova-list-item__label">Brouillons</span><span class="nova-list-item__count">4</span></li>
+              <li class="nova-list-item"><span class="nova-list-item__label">Publiés</span><span class="nova-list-item__count">28</span></li>
+              <li class="nova-list-item"><span class="nova-list-item__label">Archivés</span><span class="nova-list-item__meta">hier</span></li>
+            </ul>
+          </div>
+          <div class="pg-lab-demo">
+            <h3>Items link</h3>
+            <ul class="nova-list">
+              <li class="nova-list-item nova-list-item--link"><a href="#listes"><span class="nova-list-item__label">Ouvrir la section</span><span class="nova-list-item__count">1</span></a></li>
+              <li class="nova-list-item nova-list-item--link"><a href="./blog.html"><span class="nova-list-item__label">Page Blog</span><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-arrow-right"></use></svg></a></li>
+              <li class="nova-list-item nova-list-item--link"><a href="./shop.html"><span class="nova-list-item__label">Page Shop</span><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-arrow-right"></use></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Icons -->
+      <section class="pg-lab-section" id="icons">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Sprite Nova</p>
+          <h2>Icons</h2>
+          <p>Patterns <code>nova-icon-btn</code> · <code>nova-icon-link</code> · <code>nova-icon-card</code> + grille du thème (stroke via <code>--nova-icon-*</code>).</p>
+        </div>
+        <div class="pg-lab-demo">
+          <h3>Icon button · link · card</h3>
+          <div class="pg-lab-row">
+            <button class="nova-icon-btn" type="button" aria-label="Réglages"><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-settings"></use></svg></button>
+            <button class="nova-icon-btn nova-icon-btn--ghost" type="button" aria-label="Recherche"><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-search"></use></svg></button>
+            <a class="nova-icon-link" href="#icons">Documentation <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-external-link"></use></svg></a>
+          </div>
+          <div class="pg-lab-grid pg-lab-grid--3" style="margin-top:1rem">
+            <div class="nova-icon-card">
+              <div class="nova-icon-card__glyph"><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-shield"></use></svg></div>
+              <p class="nova-icon-card__title">Sécurité</p>
+              <p class="nova-icon-card__text">Icon card informative.</p>
+            </div>
+            <a class="nova-icon-card" href="./cms.html">
+              <div class="nova-icon-card__glyph"><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-book-open"></use></svg></div>
+              <p class="nova-icon-card__title">CMS</p>
+              <p class="nova-icon-card__text">Carte cliquable.</p>
+            </a>
+            <div class="nova-icon-card">
+              <div class="nova-icon-card__glyph"><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-rocket"></use></svg></div>
+              <p class="nova-icon-card__title">Ship</p>
+              <p class="nova-icon-card__text">Accent primary soft.</p>
+            </div>
+          </div>
+        </div>
+        <div class="pg-lab-demo" style="margin-top:1rem">
+          <h3>Inventaire (extrait)</h3>
+          <div class="nova-icon-grid" id="pg-icon-grid" aria-live="polite"></div>
+          <p class="pg-lab-note" style="margin-top:.75rem">Galerie complète : <a class="pg-link" href="/packages/astral-nova-icons/examples/gallery/">astral-nova-icons</a>.</p>
+        </div>
+      </section>
+
+      <!-- Navigation -->
+      <section class="pg-lab-section" id="navigation">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Systèmes</p>
+          <h2>Navigation</h2>
+          <p>Plusieurs patterns proposés selon le contexte (marketing, app, filtres).</p>
+        </div>
+        <div class="pg-lab-grid pg-lab-grid--2">
+          <div class="pg-lab-demo">
+            <h3>1 · Header marketing (liens)</h3>
+            <nav class="pg-lab-nav-demo" aria-label="Démo marketing">
+              <a href="#navigation" aria-current="page">Produit</a>
+              <a href="#navigation">Docs</a>
+              <a href="#navigation">Tarifs</a>
+              <a href="#navigation">Blog</a>
+            </nav>
+            <p class="pg-lab-note">Même logique que le chrome site / `nova-header-nav`.</p>
+          </div>
+          <div class="pg-lab-demo">
+            <h3>2 · Segment / pills</h3>
+            <div class="nova-segment" role="group" aria-label="Période">
+              <button type="button" aria-pressed="true">Jour</button>
+              <button type="button" aria-pressed="false">Semaine</button>
+              <button type="button" aria-pressed="false">Mois</button>
+            </div>
+            <p class="pg-lab-note">Filtres ou bascules compactes.</p>
+          </div>
+          <div class="pg-lab-demo">
+            <h3>3 · Onglets</h3>
+            <div class="nova-tabs">
+              <div class="nova-tab-list" role="tablist" aria-label="Onglets démo">
+                <button class="nova-tab" id="tab-a" role="tab" aria-selected="true" aria-controls="panel-a" data-nova-tab>Vue</button>
+                <button class="nova-tab" id="tab-b" role="tab" aria-selected="false" aria-controls="panel-b" data-nova-tab tabindex="-1">Détails</button>
+                <button class="nova-tab" id="tab-c" role="tab" aria-selected="false" aria-controls="panel-c" data-nova-tab tabindex="-1">API</button>
+              </div>
+              <section class="nova-tab-panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a">Contenu — vue générale.</section>
+              <section class="nova-tab-panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" hidden>Contenu — détails.</section>
+              <section class="nova-tab-panel" id="panel-c" role="tabpanel" aria-labelledby="tab-c" hidden>Contenu — API.</section>
+            </div>
+          </div>
+          <div class="pg-lab-demo">
+            <h3>4 · Sidebar admin (extrait)</h3>
+            <nav class="nova-nav" style="border:1px solid var(--nova-border);border-radius:var(--nova-radius-md);padding:.75rem;background:var(--nova-background)">
+              <span class="nova-nav-section">Espace</span>
+              <a class="nova-nav-link" href="#navigation" aria-current="page">Tableau de bord</a>
+              <a class="nova-nav-link" href="#navigation">Activité</a>
+              <span class="nova-nav-section">Admin</span>
+              <a class="nova-nav-link" href="#navigation">Utilisateurs</a>
+              <a class="nova-nav-link" href="#navigation">Réglages</a>
+            </nav>
+            <p class="pg-lab-note">Shell admin : <a class="pg-link" href="./admin.html">Admin</a> (même thème via la barre).</p>
+          </div>
+          <div class="pg-lab-demo">
+            <h3>5 · Dropdown</h3>
+            <div class="nova-dropdown" data-nova-dropdown>
+              <button class="nova-btn nova-btn-secondary" type="button" data-nova-dropdown-toggle aria-expanded="false">Actions ▾</button>
+              <div class="nova-dropdown-menu">
+                <a class="nova-dropdown-item" href="#navigation">Modifier</a>
+                <a class="nova-dropdown-item" href="#navigation">Dupliquer</a>
+                <a class="nova-dropdown-item" href="#navigation">Archiver</a>
+              </div>
+            </div>
+          </div>
+          <div class="pg-lab-demo">
+            <h3>6 · Accordéon</h3>
+            <button class="nova-btn nova-btn-outline" type="button" data-nova-accordion aria-expanded="false" aria-controls="acc-demo">Afficher les détails</button>
+            <div class="nova-accordion-panel" id="acc-demo" hidden>Panneau contrôlé par ARIA + module JS Nova.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Breadcrumb -->
+      <section class="pg-lab-section" id="breadcrumb">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Fil d’Ariane</p>
+          <h2>Breadcrumb</h2>
+          <p>Trois solutions selon densité et tonalité du thème.</p>
+        </div>
+        <div class="pg-lab-grid pg-lab-grid--2">
+          <div class="pg-lab-demo">
+            <h3>Slash (classique)</h3>
+            <nav class="nova-breadcrumb nova-breadcrumb--slash" aria-label="Fil d’Ariane slash">
+              <a href="./index.html">Nova</a>
+              <span class="nova-breadcrumb__sep" aria-hidden="true"></span>
+              <a href="./composants.html">Composants</a>
+              <span class="nova-breadcrumb__sep" aria-hidden="true"></span>
+              <span aria-current="page">Breadcrumb</span>
+            </nav>
+          </div>
+          <div class="pg-lab-demo">
+            <h3>Chevron</h3>
+            <nav class="nova-breadcrumb nova-breadcrumb--chevron" aria-label="Fil d’Ariane chevron">
+              <a href="./accueil.html">Accueil</a>
+              <span class="nova-breadcrumb__sep" aria-hidden="true"></span>
+              <a href="./catalogue.html">Catalogue</a>
+              <span class="nova-breadcrumb__sep" aria-hidden="true"></span>
+              <span aria-current="page">Fiche</span>
+            </nav>
+          </div>
+          <div class="pg-lab-demo">
+            <h3>Pills</h3>
+            <nav class="nova-breadcrumb nova-breadcrumb--pills" aria-label="Fil d’Ariane pills">
+              <a href="./index.html">Lab</a>
+              <a href="./composants.html">Composants</a>
+              <span aria-current="page">Pills</span>
+            </nav>
+          </div>
+          <div class="pg-lab-demo">
+            <h3>Historique (nova-breadcrumbs)</h3>
+            <div class="nova-breadcrumbs" aria-label="Fil d’Ariane admin">
+              <a href="./accueil.html">Site</a>
+              <span>/</span>
+              <span aria-current="page">Admin</span>
+            </div>
+            <p class="pg-lab-note">Compat shell admin existant.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Media -->
+      <section class="pg-lab-section" id="media">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Media</p>
+          <h2>Images &amp; thumbnails</h2>
+          <p>`nova-img` responsive · thumbs · rounded / circle · cadres ratio.</p>
+        </div>
+        <div class="pg-lab-demo">
+          <h3>Responsive + rounded</h3>
+          <img
+            class="nova-img nova-img--rounded"
+            style="max-width:28rem"
+            alt="Illustration dégradée Nova"
+            width="640"
+            height="400"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%231e293b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='400' fill='url(%23g)'/%3E%3Ctext x='36' y='360' fill='white' font-family='system-ui' font-size='26' font-weight='600'%3Enova-img--rounded%3C/text%3E%3C/svg%3E"
+          >
+        </div>
+        <div class="pg-lab-row" style="margin-top:1rem">
+          <div class="nova-thumb nova-thumb--sm" aria-hidden="true" style="background:linear-gradient(135deg,var(--nova-primary),var(--nova-surface))"></div>
+          <div class="nova-thumb" aria-hidden="true" style="background:linear-gradient(135deg,var(--nova-primary),var(--nova-surface))"></div>
+          <div class="nova-thumb nova-thumb--lg nova-thumb--rounded" aria-hidden="true" style="background:linear-gradient(135deg,var(--nova-primary),var(--nova-surface))"></div>
+          <div class="nova-thumb nova-thumb--lg nova-thumb--circle" aria-hidden="true" style="background:linear-gradient(135deg,var(--nova-primary),var(--nova-surface))"></div>
+          <div class="nova-thumb nova-thumb--wide nova-thumb--rounded" aria-hidden="true" style="background:linear-gradient(120deg,color-mix(in oklch,var(--nova-primary) 35%,transparent),var(--nova-surface-elevated,var(--nova-surface)))"></div>
+        </div>
+        <div class="pg-lab-grid pg-lab-grid--3" style="margin-top:1rem">
+          <div class="nova-media nova-media--16x9" role="img" aria-label="Cadre 16:9" style="background:linear-gradient(145deg,color-mix(in oklch,var(--nova-primary) 28%,transparent),var(--nova-surface))"></div>
+          <div class="nova-media nova-media--4x3" role="img" aria-label="Cadre 4:3" style="background:linear-gradient(145deg,color-mix(in oklch,var(--nova-primary) 18%,transparent),var(--nova-surface))"></div>
+          <div class="nova-media nova-media--square" role="img" aria-label="Cadre carré" style="background:linear-gradient(145deg,color-mix(in oklch,var(--nova-primary) 40%,transparent),var(--nova-surface))"></div>
+        </div>
+        <p class="pg-lab-note" style="margin-top:.75rem">Classes package : `src/utilities/media.css`.</p>
+      </section>
+
+      <!-- Hero cover -->
+      <section class="pg-lab-section" id="hero">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Marketing</p>
+          <h2>Hero avec image de fond</h2>
+          <p><code>nova-hero nova-hero--cover</code> + <code>--nova-hero-image</code>. Voir pages Blog / Shop.</p>
+        </div>
+        <section
+          class="nova-hero nova-hero--cover"
+          style="--nova-hero-image: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&amp;fit=crop&amp;w=1400&amp;q=80'); border-radius: var(--nova-radius-md); margin-inline: 0"
+        >
+          <div class="nova-hero-inner" style="padding-block: 3rem">
+            <div class="nova-hero-copy">
+              <p class="nova-eyebrow">Cover</p>
+              <h3 class="nova-display" style="font-size:clamp(1.6rem,3vw,2.2rem)">Overlay + image</h3>
+              <p class="nova-lead">Contraste géré par le dégradé scrim — texte lisible sur photo.</p>
+              <div class="nova-hero-actions">
+                <a class="nova-btn nova-btn-primary" href="./blog.html">Exemple Blog</a>
+                <a class="nova-btn nova-btn-outline" href="./shop.html">Exemple Shop</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Interactions JS -->
+      <section class="pg-lab-section" id="interactions">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">JavaScript</p>
+          <h2>Interactions JS</h2>
+          <p>Module optionnel `createInteractions()` — modal, drawer, toast, tooltip.</p>
+        </div>
+        <div class="pg-lab-demo">
+          <div class="pg-lab-row">
+            <button class="nova-btn nova-btn-primary" type="button" data-nova-modal-open="lab-modal">Ouvrir modale</button>
+            <button class="nova-btn nova-btn-secondary" type="button" data-nova-drawer-open="lab-drawer" aria-expanded="false">Ouvrir drawer</button>
+            <button class="nova-btn nova-btn-secondary" type="button" data-nova-toast="Le module Nova fonctionne." data-nova-toast-variant="success">Toast</button>
+            <button class="nova-btn nova-btn-outline nova-tooltip" type="button" data-nova-tooltip="Infobulle accessible">Tooltip</button>
+          </div>
+          <p class="pg-lab-note">Sans JS, le HTML reste présent (progressive enhancement).</p>
+        </div>
+        <dialog class="nova-modal" id="lab-modal" aria-labelledby="lab-modal-title">
+          <div class="nova-modal-header">
+            <h3 id="lab-modal-title">Modale Nova</h3>
+            <button class="nova-btn nova-btn-secondary nova-btn-sm" type="button" data-nova-modal-close aria-label="Fermer">✕</button>
+          </div>
+          <div class="nova-modal-body">
+            <p style="margin:0">Basée sur l’élément natif <code>dialog</code>.</p>
+          </div>
+          <div class="nova-modal-footer">
+            <button class="nova-btn nova-btn-primary" type="button" data-nova-modal-close>Compris</button>
+          </div>
+        </dialog>
+        <aside class="nova-drawer" id="lab-drawer" data-nova-drawer aria-label="Drawer démo" aria-hidden="true">
+          <div class="pg-lab-row" style="justify-content:space-between">
+            <h3 style="margin:0">Drawer</h3>
+            <button class="nova-btn nova-btn-secondary nova-btn-sm" type="button" data-nova-drawer-close>Fermer</button>
+          </div>
+          <p class="nova-text-muted">Panneau latéral pour admin / mobile.</p>
+        </aside>
+      </section>
+
+      <!-- Marketing extras -->
+      <section class="pg-lab-section" id="marketing">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Extra</p>
+          <h2>Marketing</h2>
+          <p>Motifs landing utiles sous chaque univers.</p>
+        </div>
+        <div class="nova-cta-band">
+          <div>
+            <h3 class="nova-cta-band__title">CTA band</h3>
+            <p class="nova-cta-band__text">Bandeau « prochaine étape » — tokens surface / primary.</p>
+          </div>
+          <div class="nova-cta-band__actions">
+            <a class="nova-btn nova-btn-primary" href="./accueil.html">Voir l’accueil</a>
+            <a class="nova-btn nova-btn-outline" href="#boutons">Remonter</a>
+          </div>
+        </div>
+        <p class="nova-eyebrow" style="margin-top:1.25rem">Eyebrow</p>
+        <p class="nova-lead" style="margin:0">Lead marketing tokenisé.</p>
+      </section>
+
+      <!-- Footer -->
+      <section class="pg-lab-section" id="footer">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Chrome</p>
+          <h2>Footer &amp; copyright</h2>
+          <p><code>nova-footer</code> · <code>nova-footer-copy</code> — à réutiliser en bas de chaque page type.</p>
+        </div>
+        <footer class="nova-footer nova-footer--stacked" style="border:1px solid var(--nova-border);border-radius:var(--nova-radius-md)">
+          <div class="nova-footer-inner">
+            <div class="nova-footer__top">
+              <a class="nova-footer-brand" href="./index.html">Nova CSS</a>
+              <nav class="nova-footer-nav" aria-label="Démo footer">
+                <a href="./blog.html">Blog</a>
+                <a href="./shop.html">Shop</a>
+                <a href="./cms.html">CMS</a>
+              </nav>
+            </div>
+            <div class="nova-footer__bottom">
+              <p class="nova-footer-copy">&copy; 2026 Astral PHP — Nova Design. Tous droits réservés.</p>
+              <span class="nova-footer-note">Playground v1.5</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Empty / kbd / avatars -->
+      <section class="pg-lab-section" id="empty">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">États</p>
+          <h2>Empty · kbd · avatars</h2>
+          <p>Extras utiles pour maquettes (panier vide, raccourcis, acteurs).</p>
+        </div>
+        <div class="pg-lab-grid pg-lab-grid--2">
+          <div class="nova-empty">
+            <div class="nova-empty__icon" aria-hidden="true">
+              <svg class="nova-icon nova-icon--lg"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-search"></use></svg>
+            </div>
+            <p class="nova-empty__title">Aucun résultat</p>
+            <p class="nova-empty__text">Motif empty-state pour recherche / inbox / wishlist.</p>
+            <button class="nova-btn nova-btn-outline nova-btn-sm" type="button">Réessayer</button>
+          </div>
+          <div class="pg-lab-demo">
+            <h3>Clavier &amp; avatars</h3>
+            <p style="margin:0 0 1rem">Raccourci <kbd class="nova-kbd">Ctrl</kbd> + <kbd class="nova-kbd">K</kbd></p>
+            <div class="pg-lab-row">
+              <span class="nova-avatar nova-avatar--sm" aria-hidden="true">A</span>
+              <span class="nova-avatar nova-avatar--md" aria-hidden="true">B</span>
+              <span class="nova-avatar nova-avatar--lg" aria-hidden="true">C</span>
+              <span class="nova-avatar nova-avatar--xl" aria-hidden="true">D</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pagination -->
+      <section class="pg-lab-section" id="pagination">
+        <div class="pg-lab-head">
+          <p class="pg-eyebrow">Listes</p>
+          <h2>Pagination</h2>
+          <p>Contrôles de liste pour tables / catalogues.</p>
+        </div>
+        <div class="pg-lab-demo">
+          <nav class="nova-pagination" aria-label="Pagination démo">
+            <span class="nova-text-muted">1–10 sur 48</span>
+            <ul class="nova-pagination-list">
+              <li><a class="nova-pagination-link" href="#pagination" aria-disabled="true" aria-label="Précédent">‹</a></li>
+              <li><a class="nova-pagination-link" href="#pagination" aria-current="page">1</a></li>
+              <li><a class="nova-pagination-link" href="#pagination">2</a></li>
+              <li><a class="nova-pagination-link" href="#pagination">3</a></li>
+              <li><a class="nova-pagination-link" href="#pagination" aria-label="Suivant">›</a></li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import './playground.js';
+
+    document.querySelectorAll('.nova-segment button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+
+    const links = [...document.querySelectorAll('.pg-lab-side .pg-lab-nav a[href^="#"]')];
+    const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const syncLabNav = () => {
+      if (!sections.length) return;
+      const y = window.scrollY + 120;
+      let current = sections[0];
+      for (const s of sections) {
+        if (s.offsetTop <= y) current = s;
+      }
+      links.forEach((a) => {
+        if (a.getAttribute('href') === `#${current.id}`) {
+          a.setAttribute('aria-current', 'true');
+        } else {
+          a.removeAttribute('aria-current');
+        }
+      });
+    };
+    window.addEventListener('scroll', syncLabNav, { passive: true });
+    syncLabNav();
+
+    const iconGrid = document.getElementById('pg-icon-grid');
+    if (iconGrid) {
+      const sprite = '/packages/astral-nova-icons/dist/icons.svg';
+      const sample = [
+        'home', 'search', 'user', 'settings', 'bell', 'mail', 'file-text', 'folder',
+        'image', 'tag', 'shopping-bag', 'heart', 'star', 'check', 'plus', 'menu',
+        'layout', 'palette', 'rocket', 'globe', 'calendar', 'shield', 'code', 'layers',
+      ];
+      iconGrid.innerHTML = sample.map((name) => `
+        <div class="nova-icon-cell">
+          <svg class="nova-icon nova-icon--lg" aria-hidden="true"><use href="${sprite}#nova-icon-${name}"></use></svg>
+          <code>${name}</code>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

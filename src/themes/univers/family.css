@@ -1,0 +1,143 @@
+/* Univers « family » — parchment storybook (cream + ink CTA + accents illustration).
+   Surfaces RAW (pas de soft-harmonize). Illustrations = contenu / --nova-illu-*.
+   Alias : storybook-parchment */
+
+[data-nova-univers="family"],
+[data-nova-univers="storybook-parchment"] {
+  color-scheme: light;
+  --nova-surface-mode: raw;
+
+  --nova-background: #fbfaf9;
+  --nova-surface: #f2f0ed;
+  --nova-surface-elevated: #ffffff;
+  --nova-surface-hover: #f6f4ef;
+  --nova-text: #343433;
+  --nova-text-secondary: #474645;
+  --nova-text-muted: #7e7e7d;
+  --nova-primary: #121212;
+  --nova-primary-contrast: #fbfaf9;
+  --nova-primary-hover: #000000;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 8%, transparent);
+  --nova-accent: #ff3e00;
+  --nova-accent-soft: color-mix(in oklch, var(--nova-accent) 12%, transparent);
+  --nova-link: #0086fc;
+  --nova-border: #f2f0ed;
+  --nova-border-strong: #e5d5c3;
+  --nova-focus-ring: #121212;
+  --nova-success: #00ca48;
+  --nova-success-soft: color-mix(in oklch, var(--nova-success) 14%, transparent);
+  --nova-success-contrast: #14532d;
+  --nova-warning: #d48f00;
+  --nova-warning-soft: color-mix(in oklch, #ffbb26 22%, transparent);
+  --nova-warning-contrast: #713f12;
+  --nova-danger: #ff2b3a;
+  --nova-danger-soft: color-mix(in oklch, var(--nova-danger) 14%, transparent);
+  --nova-danger-contrast: #fff;
+  --nova-info: #0086fc;
+  --nova-info-soft: color-mix(in oklch, var(--nova-info) 12%, transparent);
+  --nova-info-contrast: #0c4a6e;
+
+  --nova-card-bg: #ffffff;
+  --nova-table-bg: #ffffff;
+  --nova-table-stripe: color-mix(in oklch, var(--nova-primary) 4%, #fbfaf9);
+  --nova-shadow-card: inset 0 0 0 1px #f2f0ed;
+  --nova-shadow-sm: 0 1px 6px rgb(0 0 0 / 4%);
+  --nova-shadow-md: 0 0 24px rgb(0 0 0 / 5%);
+  --nova-shadow-lg: 0 0 24px rgb(0 0 0 / 15%);
+
+  --nova-font-display: "Family", "Druk Wide", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --nova-font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  --nova-text-display: clamp(2.75rem, 2rem + 3vw, 4.25rem);
+  --nova-text-h2: clamp(1.65rem, 1.35rem + 1.2vw, 2.75rem);
+  --nova-text-base: 1.0625rem;
+  --nova-line-height: 1.48;
+  --nova-radius-sm: 0.125rem;
+  --nova-radius-md: 0.625rem;
+  --nova-radius-lg: 0.625rem;
+  --nova-radius-xl: 1.5rem;
+  --nova-radius-full: 9999px;
+  --nova-container-width: 75rem;
+  --nova-space-section: clamp(5rem, 8vw, 7.5rem);
+  --nova-icon-stroke: 1.6;
+  --nova-icon-size: 1.1rem;
+
+  /* Accents illustration (hors chrome — usage mascots / confetti) */
+  --nova-illu-sky: #64c6ff;
+  --nova-illu-alt-blue: #00b2ff;
+  --nova-illu-grass: #00c978;
+  --nova-illu-sun: #ffcd6c;
+  --nova-illu-honey: #ffbb26;
+  --nova-illu-coral: #ff58ae;
+  --nova-illu-plum: #9f4fff;
+  --nova-illu-stroke: #343433;
+}
+
+/* Family light-first : dark = dérivé charbon (hors brief source) */
+[data-nova-univers="family"][data-nova-mode="dark"],
+[data-nova-univers="storybook-parchment"][data-nova-mode="dark"] {
+  color-scheme: dark;
+  --nova-surface-mode: raw;
+
+  --nova-background: #141312;
+  --nova-surface: #1e1c1a;
+  --nova-surface-elevated: #2a2724;
+  --nova-surface-hover: #322e2a;
+  --nova-text: #fbfaf9;
+  --nova-text-secondary: #d4d0cb;
+  --nova-text-muted: #9a9690;
+  --nova-primary: #fbfaf9;
+  --nova-primary-contrast: #121212;
+  --nova-primary-hover: #ffffff;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 14%, transparent);
+  --nova-accent: #ff6a33;
+  --nova-accent-soft: color-mix(in oklch, var(--nova-accent) 16%, transparent);
+  --nova-link: #64c6ff;
+  --nova-border: color-mix(in oklch, var(--nova-text) 12%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+  --nova-focus-ring: #fbfaf9;
+  --nova-card-bg: var(--nova-surface-elevated);
+  --nova-table-bg: var(--nova-surface);
+  --nova-table-stripe: color-mix(in oklch, var(--nova-primary) 8%, var(--nova-surface));
+  --nova-shadow-card: inset 0 0 0 1px color-mix(in oklch, var(--nova-text) 10%, transparent);
+}
+
+/* Chrome Family : pills ink / sand, cards inset */
+[data-nova-univers="family"] .nova-btn-primary,
+[data-nova-univers="storybook-parchment"] .nova-btn-primary {
+  border-radius: 2rem;
+  padding-inline: 0.9rem;
+}
+
+[data-nova-univers="family"] .nova-btn-secondary,
+[data-nova-univers="family"] .nova-btn-outline,
+[data-nova-univers="storybook-parchment"] .nova-btn-secondary,
+[data-nova-univers="storybook-parchment"] .nova-btn-outline {
+  border-radius: 2rem;
+  background: #f6f4ef;
+  border-color: transparent;
+  color: #121212;
+}
+
+[data-nova-univers="family"] .nova-btn-outline:hover:not(:disabled),
+[data-nova-univers="storybook-parchment"] .nova-btn-outline:hover:not(:disabled) {
+  background: #f2f0ed;
+}
+
+[data-nova-univers="family"] .nova-card,
+[data-nova-univers="storybook-parchment"] .nova-card {
+  box-shadow: var(--nova-shadow-card);
+  border-color: transparent;
+}
+
+/* Liens contenu : utiliser .nova-link (évite d’écraser la nav playground) */
+[data-nova-univers="family"] .nova-link,
+[data-nova-univers="storybook-parchment"] .nova-link {
+  color: var(--nova-accent, #ff3e00);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+[data-nova-univers="family"] .nova-link--feature,
+[data-nova-univers="storybook-parchment"] .nova-link--feature {
+  color: var(--nova-link, #0086fc);
+}

@@ -3,7 +3,7 @@
   overflow-x: auto;
   border: 1px solid var(--nova-border);
   border-radius: var(--nova-radius-lg);
-  background: var(--nova-surface);
+  background: var(--nova-table-bg, var(--nova-card-bg));
 }
 
 .nova-table {
@@ -12,6 +12,7 @@
   color: var(--nova-text);
   text-align: left;
   font-size: 0.925rem;
+  background: var(--nova-table-bg, var(--nova-card-bg));
 }
 
 .nova-table th,
@@ -23,7 +24,7 @@
 
 .nova-table thead th {
   color: var(--nova-text-muted);
-  background: var(--nova-surface-hover);
+  background: color-mix(in oklch, var(--nova-primary) 8%, var(--nova-table-bg, var(--nova-card-bg)));
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -31,12 +32,21 @@
   white-space: nowrap;
 }
 
+/* Zèbre : blanc / teinte thème très soft (opacity ~6 %) */
+.nova-table tbody tr:nth-child(odd) {
+  background: var(--nova-table-bg, var(--nova-card-bg));
+}
+
+.nova-table tbody tr:nth-child(even) {
+  background: var(--nova-table-stripe, var(--nova-opacity-06, var(--nova-primary-soft)));
+}
+
 .nova-table tbody tr:last-child td {
   border-bottom: 0;
 }
 
 .nova-table tbody tr:hover {
-  background: var(--nova-surface-hover);
+  background: color-mix(in oklch, var(--nova-primary) 10%, var(--nova-table-bg, var(--nova-card-bg)));
 }
 
 .nova-table caption {

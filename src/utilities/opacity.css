@@ -1,0 +1,74 @@
+/* Échelle d’opacité de la couleur thème (--nova-primary).
+   Même contrat pour toutes les palettes : 100 / 75 / 50 / 25. */
+
+:root,
+[data-nova-theme],
+[data-nova-univers] {
+  --nova-opacity-100: var(--nova-primary);
+  --nova-opacity-75: color-mix(in oklch, var(--nova-primary) 75%, transparent);
+  --nova-opacity-50: color-mix(in oklch, var(--nova-primary) 50%, transparent);
+  --nova-opacity-25: color-mix(in oklch, var(--nova-primary) 25%, transparent);
+
+  /* Lavages très doux (surfaces, zèbres) — anti « bling » */
+  --nova-opacity-12: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+  --nova-opacity-06: color-mix(in oklch, var(--nova-primary) 6%, transparent);
+}
+
+/* Fonds */
+.nova-opacity-100,
+.nova-bg-opacity-100 {
+  background-color: var(--nova-opacity-100);
+  color: var(--nova-primary-contrast, #fff);
+}
+
+.nova-opacity-75,
+.nova-bg-opacity-75 {
+  background-color: var(--nova-opacity-75);
+  color: var(--nova-primary-contrast, #fff);
+}
+
+.nova-opacity-50,
+.nova-bg-opacity-50 {
+  background-color: var(--nova-opacity-50);
+  color: var(--nova-text);
+}
+
+.nova-opacity-25,
+.nova-bg-opacity-25 {
+  background-color: var(--nova-opacity-25);
+  color: var(--nova-text);
+}
+
+/* Texte */
+.nova-text-opacity-100 {
+  color: var(--nova-opacity-100);
+}
+
+.nova-text-opacity-75 {
+  color: var(--nova-opacity-75);
+}
+
+.nova-text-opacity-50 {
+  color: var(--nova-opacity-50);
+}
+
+.nova-text-opacity-25 {
+  color: var(--nova-opacity-25);
+}
+
+/* Bordures */
+.nova-border-opacity-100 {
+  border-color: var(--nova-opacity-100);
+}
+
+.nova-border-opacity-75 {
+  border-color: var(--nova-opacity-75);
+}
+
+.nova-border-opacity-50 {
+  border-color: var(--nova-opacity-50);
+}
+
+.nova-border-opacity-25 {
+  border-color: var(--nova-opacity-25);
+}

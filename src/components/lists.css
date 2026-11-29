@@ -1,0 +1,103 @@
+/* List patterns — item / link / counter */
+
+.nova-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md);
+  background: var(--nova-surface);
+  overflow: hidden;
+}
+
+.nova-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nova-space-3);
+  min-height: 2.85rem;
+  padding: 0.7rem 1rem;
+  color: var(--nova-text);
+  border-bottom: 1px solid var(--nova-border);
+  font-size: 0.95rem;
+}
+
+.nova-list-item:last-child {
+  border-bottom: 0;
+}
+
+.nova-list-item__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.nova-list-item__meta {
+  color: var(--nova-text-muted);
+  font-size: 0.85rem;
+}
+
+.nova-list-item__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55rem;
+  height: 1.55rem;
+  padding: 0 0.4rem;
+  border-radius: var(--nova-radius-full);
+  color: var(--nova-primary);
+  background: var(--nova-primary-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  flex: none;
+}
+
+/* Interactive row (whole item is the hit target via child <a>) */
+.nova-list-item--link {
+  padding: 0;
+}
+
+.nova-list-item--link > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nova-space-3);
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0.7rem 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nova-list-item--link > a:hover,
+.nova-list-item--link > a:focus-visible {
+  color: var(--nova-primary);
+  background: color-mix(in oklch, var(--nova-primary) 8%, var(--nova-surface));
+}
+
+.nova-list-item--link > a:focus-visible {
+  outline: 2px solid var(--nova-focus-ring);
+  outline-offset: -2px;
+}
+
+.nova-list--flush {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.nova-list--flush .nova-list-item {
+  padding-inline: 0;
+}
+
+.nova-list--flush .nova-list-item--link > a {
+  padding-inline: 0;
+}
+
+.nova-list--divided .nova-list-item {
+  border-bottom-style: dashed;
+}

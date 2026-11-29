@@ -33,3 +33,18 @@
   width: 1.1em;
   height: 1.1em;
 }
+
+/* Liens accent (Family ember, ou --nova-accent / --nova-link) */
+.nova-link {
+  color: var(--nova-accent, var(--nova-primary));
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.nova-link:hover {
+  color: color-mix(in oklch, var(--nova-accent, var(--nova-primary)) 80%, var(--nova-text));
+}
+
+.nova-link--feature {
+  color: var(--nova-link, var(--nova-accent, var(--nova-primary)));
+}

@@ -177,22 +177,79 @@
   font-weight: 750;
 }
 
-.nova-breadcrumbs {
+.nova-breadcrumbs,
+.nova-breadcrumb {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--nova-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--nova-text-muted);
   font-size: 0.875rem;
 }
 
-.nova-breadcrumbs a {
+.nova-breadcrumbs a,
+.nova-breadcrumb a {
   color: inherit;
   text-decoration: none;
 }
 
-.nova-breadcrumbs a:hover {
+.nova-breadcrumbs a:hover,
+.nova-breadcrumb a:hover {
   color: var(--nova-primary);
   text-decoration: underline;
+}
+
+.nova-breadcrumb__sep {
+  color: color-mix(in oklch, var(--nova-text-muted) 70%, transparent);
+  user-select: none;
+}
+
+/* Séparateur slash (défaut / historique) */
+.nova-breadcrumb--slash .nova-breadcrumb__sep::before {
+  content: "/";
+}
+
+/* Séparateur chevron */
+.nova-breadcrumb--chevron .nova-breadcrumb__sep::before {
+  content: "›";
+  font-size: 1.05em;
+}
+
+/* Pastilles compactes */
+.nova-breadcrumb--pills {
+  gap: var(--nova-space-1);
+}
+
+.nova-breadcrumb--pills a,
+.nova-breadcrumb--pills [aria-current="page"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--nova-radius-full);
+  background: var(--nova-surface);
+  border: 1px solid var(--nova-border);
+  text-decoration: none;
+}
+
+.nova-breadcrumb--pills a:hover {
+  border-color: color-mix(in oklch, var(--nova-primary) 40%, var(--nova-border));
+  text-decoration: none;
+}
+
+.nova-breadcrumb--pills [aria-current="page"] {
+  color: var(--nova-primary-contrast);
+  background: var(--nova-primary);
+  border-color: var(--nova-primary);
+  font-weight: 600;
+}
+
+.nova-breadcrumb [aria-current="page"] {
+  color: var(--nova-text);
+  font-weight: 600;
 }
 
 .nova-sidebar-footer {
