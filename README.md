@@ -1,7 +1,9 @@
 # Astral Nova CSS
 
+[![Node](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Version](https://img.shields.io/badge/version-1.5.0-blue)](./CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Tests](https://img.shields.io/badge/tests-npm%20test-9933CC)](./package.json)
 
 **Nova est le moteur CSS et le système visuel partagé des applications Astral.** Il fournit tokens de design, thèmes de couleur, composants réutilisables, utilitaires de mise en page et comportements JavaScript optionnels. Ce n’est **pas** un remplacement de Tailwind CSS, Bootstrap ou d’un autre framework CSS.
 
