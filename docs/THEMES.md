@@ -1,51 +1,51 @@
-# Nova Themes — 0.2
+# Thèmes Nova — 0.2
 
-## Theme identifiers
+## Identifiants de thèmes
 
 `white`, `blue`, `maroon-light`, `red`, `indigo`, `orange`, `green`.
 
-## Independent dimensions
+## Dimensions indépendantes
 
 ```html
 <html data-nova-theme="indigo" data-nova-mode="light">
 ```
 
-- `data-nova-theme` selects the brand palette.
-- `data-nova-mode` selects the resolved color mode (`light` or `dark`).
-- `data-nova-mode-preference="system"` records an optional system preference selected through the JavaScript API.
+- `data-nova-theme` sélectionne la palette de marque.
+- `data-nova-mode` sélectionne le mode de couleur résolu (`light` ou `dark`).
+- `data-nova-mode-preference="system"` enregistre une préférence système optionnelle choisie via l’API JavaScript.
 
-Theme and mode are independent. Do not create separate theme identifiers for dark variants.
+Thème et mode sont indépendants. Ne pas créer d’identifiants de thèmes séparés pour les variantes sombres.
 
-## Semantic token contract
+## Contrat de tokens sémantiques
 
-Every palette must define the following tokens in both light and dark modes:
+Chaque palette doit définir les tokens suivants en modes clair et sombre :
 
-- Brand: `--nova-primary`, `--nova-primary-hover`, `--nova-primary-contrast`, `--nova-primary-soft`, `--nova-focus-ring`.
-- Surfaces: `--nova-background`, `--nova-surface`, `--nova-surface-hover`, `--nova-border`.
-- Text: `--nova-text`, `--nova-text-muted`.
-- Status: `--nova-success`, `--nova-success-soft`, `--nova-success-contrast`, `--nova-warning`, `--nova-warning-soft`, `--nova-warning-contrast`, `--nova-danger`, `--nova-danger-soft`, `--nova-danger-contrast`, `--nova-info`, `--nova-info-soft`, `--nova-info-contrast`.
+- Marque : `--nova-primary`, `--nova-primary-hover`, `--nova-primary-contrast`, `--nova-primary-soft`, `--nova-focus-ring`.
+- Surfaces : `--nova-background`, `--nova-surface`, `--nova-surface-hover`, `--nova-border`.
+- Texte : `--nova-text`, `--nova-text-muted`.
+- Statut : `--nova-success`, `--nova-success-soft`, `--nova-success-contrast`, `--nova-warning`, `--nova-warning-soft`, `--nova-warning-contrast`, `--nova-danger`, `--nova-danger-soft`, `--nova-danger-contrast`, `--nova-info`, `--nova-info-soft`, `--nova-info-contrast`.
 
-Each light selector explicitly declares `color-scheme: light`; each dark selector declares `color-scheme: dark`.
+Chaque sélecteur clair déclare explicitement `color-scheme: light` ; chaque sélecteur sombre déclare `color-scheme: dark`.
 
-## JavaScript API
+## API JavaScript
 
 ```js
 Nova.theme.set('indigo');
-Nova.theme.setMode('dark');   // explicit mode
-Nova.theme.setMode('system'); // resolve from prefers-color-scheme
+Nova.theme.setMode('dark');   // mode explicite
+Nova.theme.setMode('system'); // résolution depuis prefers-color-scheme
 Nova.theme.get();
 Nova.theme.getMode();
 Nova.theme.getModePreference();
 ```
 
-The API does not persist preferences automatically. Applications remain responsible for storage, consent and user-account synchronization.
+L’API ne persiste pas automatiquement les préférences. Les applications restent responsables du stockage, du consentement et de la synchronisation avec le compte utilisateur.
 
-## Custom application overrides
+## Surcharges applicatives personnalisées
 
-Applications may override documented semantic variables in a scoped selector. Do not fork component styles merely to change an application's brand color.
+Les applications peuvent surcharger les variables sémantiques documentées dans un sélecteur scopé. Ne pas forker les styles de composants uniquement pour changer la couleur de marque d’une application.
 
-## Accessibility and contrast
+## Accessibilité et contraste
 
-Every theme/mode pair must be measured for normal text (4.5:1), large text (3:1), meaningful UI boundaries and focus indicators. Status colors must not be communicated by color alone. Automated checks are required, but visual and assistive-technology review remains necessary.
+Chaque paire thème/mode doit être mesurée pour le texte normal (4,5:1), le grand texte (3:1), les frontières UI significatives et les indicateurs de focus. Les couleurs de statut ne doivent pas être communiquées par la couleur seule. Les contrôles automatisés sont requis, mais une revue visuelle et avec technologies d’assistance reste nécessaire.
 
-Palette values are design candidates until the full contrast matrix is measured and signed off.
+Les valeurs de palette sont des candidats design tant que la matrice de contraste complète n’est pas mesurée et validée.

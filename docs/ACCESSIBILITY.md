@@ -1,27 +1,27 @@
-# Nova accessibility guidance
+# Accessibilité Nova
 
-Nova provides accessibility-oriented defaults and helpers. They are implementation aids, not a guarantee of WCAG conformance. Each application remains responsible for semantic HTML, meaningful labels, correct names/roles/states, content order, contrast, and end-to-end testing.
+Nova fournit des valeurs par défaut et des aides orientées accessibilité. Ce sont des aides à l’implémentation, pas une garantie de conformité WCAG. Chaque application reste responsable du HTML sémantique, des libellés significatifs, des noms/rôles/états corrects, de l’ordre du contenu, du contraste et des tests de bout en bout.
 
-## Available helpers
+## Aides disponibles
 
-- `.nova-skip-link`: place first in the body and point it to the page's main content (for example `href="#main-content"`).
-- `.nova-sr-only`: visually hide text while keeping it available to assistive technology.
-- `:focus-visible`: shared focus indicator uses `--nova-focus-ring`, `--nova-focus-width` and `--nova-focus-offset`.
-- Forced-colors and reduced-motion media queries are respected by the core accessibility layer.
-- Drawers opened through `createInteractions()` trap Tab focus, close on Escape and restore focus to their opener.
-- Tabs support arrow-key movement when implemented with `role="tablist"`, `data-nova-tab`, `aria-controls` and associated `role="tabpanel"` elements.
+- `.nova-skip-link` : placer en premier dans le `body` et le pointer vers le contenu principal de la page (par exemple `href="#main-content"`).
+- `.nova-sr-only` : masquer visuellement un texte tout en le laissant disponible pour les technologies d’assistance.
+- `:focus-visible` : l’indicateur de focus partagé utilise `--nova-focus-ring`, `--nova-focus-width` et `--nova-focus-offset`.
+- Les media queries `forced-colors` et `prefers-reduced-motion` sont respectées par la couche d’accessibilité du core.
+- Les tiroirs ouverts via `createInteractions()` piègent le focus Tab, se ferment sur Escape et restaurent le focus sur l’élément déclencheur.
+- Les onglets gèrent le déplacement au clavier (flèches) lorsqu’ils sont implémentés avec `role="tablist"`, `data-nova-tab`, `aria-controls` et les éléments `role="tabpanel"` associés.
 
-## Required application markup
+## Balisage requis côté application
 
-- Set a unique page title and a single clear main landmark (`<main id="main-content">`).
-- Associate every form control with a visible `<label>`; use `aria-describedby` for help and error text.
-- Set `aria-invalid="true"` only when a control has an error, and expose the error text in the accessibility tree.
-- Give icon-only buttons an accessible name.
-- Use table captions and proper header cells (`<th scope="col">` / `<th scope="row">`).
-- Do not communicate status by color alone.
+- Définir un titre de page unique et un unique landmark principal clair (`<main id="main-content">`).
+- Associer chaque contrôle de formulaire à un `<label>` visible ; utiliser `aria-describedby` pour l’aide et les messages d’erreur.
+- Poser `aria-invalid="true"` uniquement lorsqu’un contrôle a une erreur, et exposer le texte d’erreur dans l’arbre d’accessibilité.
+- Donner un nom accessible aux boutons icône seule.
+- Utiliser des légendes de tableau et des cellules d’en-tête correctes (`<th scope="col">` / `<th scope="row">`).
+- Ne pas communiquer un statut par la couleur seule.
 
-## Validation before claiming WCAG 2.2 AA
+## Validation avant de revendiquer WCAG 2.2 AA
 
-Run automated checks (for example axe-core) and manual keyboard testing. Verify all seven themes in both modes for text, non-text UI, focus indicators and component states. Test at 200% and 400% zoom, narrow viewports, Windows High Contrast / forced-colors, and at least one desktop and one mobile screen reader. Check modal and drawer focus order, announcements, error recovery and touch target sizing. Record exceptions and retest every theme/mode pair.
+Exécuter des contrôles automatisés (par exemple axe-core) et des tests manuels au clavier. Vérifier les sept thèmes dans les deux modes pour le texte, l’UI non textuelle, les indicateurs de focus et les états des composants. Tester aux zooms 200 % et 400 %, sur viewports étroits, sous Windows High Contrast / `forced-colors`, et avec au moins un lecteur d’écran bureau et un mobile. Contrôler l’ordre de focus des modales et tiroirs, les annonces, la récupération d’erreurs et la taille des cibles tactiles. Documenter les exceptions et retester chaque paire thème/mode.
 
-The 0.6 development release has not undergone this full audit and must not be described as WCAG 2.2 AA compliant.
+La release de développement 0.6 n’a pas subi cet audit complet et ne doit pas être présentée comme conforme WCAG 2.2 AA.

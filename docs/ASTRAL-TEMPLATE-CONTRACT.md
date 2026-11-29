@@ -1,15 +1,15 @@
-# Contract with astral-template
+# Contrat avec astral-template
 
-`astral-template` owns page structures, layouts, PHP partials and view composition. Nova owns visual primitives, themes and reusable CSS/JS components.
+`astral-template` possède les structures de pages, les layouts, les partials PHP et la composition des vues. Nova possède les primitives visuelles, les thèmes et les composants CSS/JS réutilisables.
 
-`astral-template` may provide a default Nova integration, but must not require Astral Core. It should support: (1) Nova assets enabled, (2) another CSS system supplied by the consuming application, and (3) custom asset paths. A non-Astral PHP application must be able to use `astral-template` without adopting Astral Core.
+`astral-template` peut fournir une intégration Nova par défaut, mais ne doit pas exiger Astral Core. Il doit supporter : (1) assets Nova activés, (2) un autre système CSS fourni par l’application consommatrice, et (3) des chemins d’assets personnalisés. Une application PHP hors Astral doit pouvoir utiliser `astral-template` sans adopter Astral Core.
 
-Avoid duplicating Nova button/card/form CSS in template packages. Template-specific layout composition belongs in `astral-template`; visual component rules belong in Nova.
+Éviter de dupliquer le CSS boutons/cartes/formulaires de Nova dans les packages template. La composition de layout spécifique au template appartient à `astral-template` ; les règles des composants visuels appartiennent à Nova.
 
-## Starter Nova additions (0.7 integration work)
+## Ajouts Starter Nova (travail d’intégration 0.7)
 
-The Starter Nova layouts also consume `.nova-auth-layout`, `.nova-page-footer`,
-`.nova-user-menu`, `.nova-sidebar-footer`, and `.nova-topbar-title`.
-These selectors are defined in the source layout/component styles and included in
-`dist/nova.css` and `dist/nova.min.css`. Rebuild the distribution bundles with
-`npm run build` after installing the declared development dependencies.
+Les layouts Starter Nova consomment également `.nova-auth-layout`, `.nova-page-footer`,
+`.nova-user-menu`, `.nova-sidebar-footer` et `.nova-topbar-title`.
+Ces sélecteurs sont définis dans les styles source de layout/composants et inclus dans
+`dist/nova.css` et `dist/nova.min.css`. Reconstruire les bundles de distribution avec
+`npm run build` après installation des dépendances de développement déclarées.

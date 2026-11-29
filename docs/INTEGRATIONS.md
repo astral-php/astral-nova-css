@@ -1,38 +1,38 @@
-# Integrations and adapters
+# Intégrations et adaptateurs
 
-## Adapter philosophy
-Adapters are optional compatibility layers. They expose Nova tokens or map an ecosystem's conventions to Nova. They must not duplicate the full component library or introduce a runtime dependency into Nova core.
+## Philosophie des adaptateurs
+Les adaptateurs sont des couches de compatibilité optionnelles. Ils exposent les tokens Nova ou font correspondre les conventions d’un écosystème à Nova. Ils ne doivent pas dupliquer toute la bibliothèque de composants ni introduire une dépendance runtime dans le core Nova.
 
-## Available adapters (1.1)
+## Adaptateurs disponibles (1.1)
 
 ### Tailwind CSS v4
-CSS-first token bridge : `src/integrations/tailwind-v4/theme.css` (`@theme`). Tailwind utilities remain optional layout helpers; Nova component classes remain the canonical component API.
+Pont de tokens CSS-first : `src/integrations/tailwind-v4/theme.css` (`@theme`). Les utilitaires Tailwind restent des aides de layout optionnelles ; les classes de composants Nova restent l’API de composants canonique.
 
 ### Tailwind CSS v3
-Preset bridge : `src/integrations/tailwind-v3/preset.cjs`. Do not assume v3 and v4 share the same configuration model.
+Pont preset : `src/integrations/tailwind-v3/preset.cjs`. Ne pas présumer que v3 et v4 partagent le même modèle de configuration.
 
-### Bootstrap — later release
-Bootstrap is explicitly part of the adapter roadmap, not the initial core. Start by targeting the stable Bootstrap 5.3 line and test CSS namespace/cascade interactions. Evaluate Bootstrap 6 only after its stable release and browser-support requirements are understood. Do not load Bootstrap and Nova component CSS indiscriminately: document which system owns each component to prevent collisions and duplicate styles.
+### Bootstrap — release ultérieure
+Bootstrap fait explicitement partie de la feuille de route des adaptateurs, pas du core initial. Cibler d’abord la ligne stable Bootstrap 5.3 et tester les interactions d’espaces de noms CSS / cascade. N’évaluer Bootstrap 6 qu’après sa release stable et une fois les exigences de support navigateurs comprises. Ne pas charger Bootstrap et le CSS des composants Nova de façon indiscriminée : documenter quel système possède chaque composant pour éviter collisions et styles dupliqués.
 
-### Future candidates
-Bulma, Foundation and other widely used systems may be evaluated based on community demand, maintenance cost and the quality of their theming APIs.
+### Candidats futurs
+Bulma, Foundation et d’autres systèmes largement utilisés pourront être évalués selon la demande communautaire, le coût de maintenance et la qualité de leurs API de theming.
 
-## Adapter acceptance criteria
-- Separate package or clearly isolated entry point.
-- Explicit supported upstream versions.
-- No dependency from Nova core to the upstream framework.
-- Documented conflict/cascade strategy.
-- Automated integration smoke tests.
-- Clear deprecation policy when upstream versions reach end of support.
+## Critères d’acceptation des adaptateurs
+- Package séparé ou point d’entrée clairement isolé.
+- Versions upstream supportées explicites.
+- Aucune dépendance du core Nova vers le framework upstream.
+- Stratégie de conflit / cascade documentée.
+- Tests smoke d’intégration automatisés.
+- Politique de dépréciation claire lorsque les versions upstream atteignent la fin de support.
 
-## Adapter roadmap policy
+## Politique de feuille de route des adaptateurs
 
-Adapters are optional compatibility layers. They must not be imported by the Nova core bundle and must not silently replace the application's existing framework styles.
+Les adaptateurs sont des couches de compatibilité optionnelles. Ils ne doivent pas être importés par le bundle core Nova et ne doivent pas remplacer silencieusement les styles du framework déjà présents dans l’application.
 
-Planned order:
-1. Tailwind CSS v4 token bridge.
-2. Tailwind CSS v3 preset/configuration bridge.
-3. Bootstrap adapter in a later release, initially targeting stable Bootstrap 5.x.
-4. Evaluate other systems (for example Bulma or Foundation) only when there is a concrete integration need.
+Ordre prévu :
+1. Pont de tokens Tailwind CSS v4.
+2. Pont preset / configuration Tailwind CSS v3.
+3. Adaptateur Bootstrap dans une release ultérieure, ciblant d’abord Bootstrap 5.x stable.
+4. Évaluer d’autres systèmes (par exemple Bulma ou Foundation) uniquement lorsqu’il existe un besoin d’intégration concret.
 
-A Bootstrap adapter will map Nova semantic tokens to Bootstrap-compatible variables and document coexistence. It will not bundle Bootstrap or turn Nova into a Bootstrap theme package.
+Un adaptateur Bootstrap fera correspondre les tokens sémantiques Nova aux variables compatibles Bootstrap et documentera la coexistence. Il ne bundlera pas Bootstrap et ne transformera pas Nova en package de thème Bootstrap.

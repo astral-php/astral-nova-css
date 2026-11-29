@@ -1,5 +1,5 @@
-# Bootstrap adapter (future release)
+# Adaptateur Bootstrap (release future)
 
-Bootstrap support is planned for a later release. Initial target: stable Bootstrap 5.3.x. Bootstrap 6 should be evaluated only after stable release.
+Le support Bootstrap est prévu pour une release ultérieure. Cible initiale : Bootstrap 5.3.x stable. Bootstrap 6 ne doit être évalué qu’après sa release stable.
 
-The adapter must define clear ownership boundaries (Bootstrap grid/utilities versus Nova components, or the reverse), avoid duplicate component styling, document CSS cascade order, and provide integration smoke tests. No Bootstrap code is included in the Nova core bundle.
+L’adaptateur doit définir des frontières de responsabilité claires (grille/utilitaires Bootstrap versus composants Nova, ou l’inverse), éviter le style de composants en double, documenter l’ordre de cascade CSS, et fournir des tests smoke d’intégration. Aucun code Bootstrap n’est inclus dans le bundle core Nova.

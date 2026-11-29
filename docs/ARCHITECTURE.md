@@ -1,30 +1,30 @@
 # Architecture
 
-## Purpose
-Nova is the shared CSS engine of the Astral ecosystem. It standardizes visual primitives and reusable UI components while leaving application structure and business logic to consuming projects.
+## Objectif
+Nova est le moteur CSS partagé de l’écosystème Astral. Il standardise les primitives visuelles et les composants UI réutilisables, tout en laissant la structure applicative et la logique métier aux projets consommateurs.
 
-## Layers
-1. **Core** — reset, tokens, typography, accessibility defaults.
-2. **Themes** — palette selection and independent light/dark modes.
-3. **Components** — semantic, reusable UI patterns.
-4. **Utilities** — small layout and spacing helpers; not a utility-framework clone.
-5. **JavaScript** — optional progressive enhancement for interactive components.
-6. **Integrations** — optional bridges to Tailwind, Bootstrap and other ecosystems.
+## Couches
+1. **Core** — reset, tokens, typographie, valeurs d’accessibilité par défaut.
+2. **Thèmes** — sélection de palette et modes clair/sombre indépendants.
+3. **Composants** — motifs UI sémantiques et réutilisables.
+4. **Utilitaires** — petits aides de mise en page et d’espacement ; ce n’est pas un clone de framework utilitaire.
+5. **JavaScript** — enrichissement progressif optionnel pour les composants interactifs.
+6. **Intégrations** — ponts optionnels vers Tailwind, Bootstrap et d’autres écosystèmes.
 
-## Dependency direction
-- `astral-nova-css` has no dependency on Astral Core or `astral-template`.
-- `astral-template` may depend on Nova assets for its default Astral presentation, but remains installable and usable without Astral Core.
-- Applications may consume Nova directly or through `astral-template`.
-- Adapters depend on Nova tokens; Nova core never depends on an adapter.
+## Sens des dépendances
+- `astral-nova-css` n’a aucune dépendance envers Astral Core ni `astral-template`.
+- `astral-template` peut dépendre des assets Nova pour sa présentation Astral par défaut, mais reste installable et utilisable sans Astral Core.
+- Les applications peuvent consommer Nova directement ou via `astral-template`.
+- Les adaptateurs dépendent des tokens Nova ; le core Nova ne dépend jamais d’un adaptateur.
 
-## Naming contract
-- CSS classes: `nova-*`
-- CSS custom properties: `--nova-*`
-- HTML data attributes: `data-nova-*`
-- JavaScript global/module namespace: `Nova`
+## Contrat de nommage
+- Classes CSS : `nova-*`
+- Propriétés CSS personnalisées : `--nova-*`
+- Attributs HTML data : `data-nova-*`
+- Espace de noms JavaScript global/module : `Nova`
 
-## Theme contract
-The root element declares `data-nova-theme="indigo"` and `data-nova-mode="light"`. Themes provide semantic variables such as `--nova-primary`, `--nova-surface`, `--nova-text` and `--nova-border`. Components consume semantic variables only.
+## Contrat de thème
+L’élément racine déclare `data-nova-theme="indigo"` et `data-nova-mode="light"`. Les thèmes exposent des variables sémantiques telles que `--nova-primary`, `--nova-surface`, `--nova-text` et `--nova-border`. Les composants ne consomment que des variables sémantiques.
 
-## Build strategy
-Source CSS is modular. The release build compiles/minifies with Lightning CSS into distributable bundles. The runtime CSS has no JavaScript dependency.
+## Stratégie de build
+Le CSS source est modulaire. Le build de release compile/minifie avec Lightning CSS vers des bundles distribuables. Le CSS runtime n’a aucune dépendance JavaScript.

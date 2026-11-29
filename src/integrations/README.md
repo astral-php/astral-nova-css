@@ -1,4 +1,4 @@
-# Integrations
+# Intégrations
 
 Adaptateurs optionnels — **non** importés par `dist/nova.css`.
 
