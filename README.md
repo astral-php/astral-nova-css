@@ -1,8 +1,11 @@
 # Astral Nova CSS
 
+[![Version](https://img.shields.io/badge/version-1.5.0-blue)](./CHANGELOG.md)
+[![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+
 **Nova is the CSS engine and shared visual system for Astral applications.** It provides design tokens, color themes, reusable components, layout utilities and optional JavaScript behaviors. It is not a replacement for Tailwind CSS, Bootstrap or another CSS framework.
 
-> Status: **stable `1.0.0`** — suite Nova Design (CSS + Template + Icons). Adapters Tailwind/Bootstrap remain optional / post-1.0.
+> Status: **stable `1.5.0`** — baseline Premium gelée (`docs/v1.5/FREEZE.md`) · univers / canvas pale · playground-v15. Adapters Tailwind restent opt-in.
 
 ## Principles
 
@@ -64,7 +67,8 @@ The Nova Playground is the interactive component reference at `examples/playgrou
 
 ## Release 0.9 DEV-3 marketing motifs
 
-`1.0.0` stabilise marketing (`nova-hero`, `nova-feature-card`, `nova-code-window`), soft alerts, Theme Gallery (7 palettes), shell responsive, et le contrat consommé à 100 % par Astral Starter Nova.
+`1.0.0` a stabilisé marketing (`nova-hero`, `nova-feature-card`, `nova-code-window`), soft alerts, Theme Gallery (7 palettes) et le shell responsive.  
+**`1.5.0`** fige le contrat Premium (univers, canvas pale, anti-flashy, forms/feedback) — voir `CHANGELOG.md` et `docs/v1.5/FREEZE.md`.
 
 ## Release 0.8 Astral integration contracts
 
@@ -79,8 +83,8 @@ Version 0.6 adds shared accessibility helpers, visible keyboard focus, skip-navi
 ## CDN (single JS file)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.2.0/dist/nova.min.css">
-<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.2.0/dist/nova.iife.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.5.0/dist/nova.min.css">
+<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.5.0/dist/nova.iife.min.js"></script>
 <script>
   Nova.createInteractions();
   Nova.theme.set('green');
