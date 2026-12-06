@@ -47,8 +47,10 @@ Priorisées pour **après** branchement apps + tag :
 9. Phase 3 feuille : doc site + 1er tuto (porte FTP) — hors package CSS
 10. ~~Canvas pale~~ / ~~atelier-black~~ / hub playground Premium — **livrés** (2026-11-29) dans la baseline étendue
 11. **Starter sobre** (moins float-chips / watermark / bling) + canvas pale — alignement apps sur soft Premium
+12. **Motion Premium (JS natif)** — animations subtiles opt-in (révélation scroll, micro-feedback, hero) · module type `Nova.createMotion()` / `data-nova-motion` · respect `prefers-reduced-motion` · **prototyper en phase test dans `examples/playground-v15/`** avant toute surface API packagée  
+    → **Chantier 1.6 ouvert (2026-12-06)** : ADR accepté [`docs/v1.6/ADR-001-nova-css-1-6.md`](../v1.6/ADR-001-nova-css-1-6.md) · playground cible **`playground-v16`** · direction sur thèmes actuels · Vite = package **`astral-vite-nova` 1.0** à part · nouveaux thèmes → **1.7**
 
-**Non-objectifs immédiats :** nouveaux univers marketing supplémentaires, gradients lourds, elevation flashy, double DS, « 3 nouvelles palettes » avant maquettes + audit contraste.
+**Non-objectifs immédiats (toujours valides hors ADR 1.6) :** nouveaux univers marketing **dans 1.6.0**, gradients lourds, elevation flashy, double DS, libs d’animation tierces. Les **+2/+3 thèmes** sont reportés en **1.7** après gel 1.6.
 
 ## Adoption apps (rappel feuille 2.2)
 
@@ -70,5 +72,5 @@ Univers = opt-in direction éditoriale (Website / Starter démo / docs Dev).
 - [x] Playground-v15 représentatif (composants + pages + univers)
 - [x] Soft / opacity / Family / Premium / Dev documentés
 - [x] Tests contrats verts (`npm test`)
-- [ ] Tag **1.5.0** + Packagist / jsDelivr (porte propriétaire)
+- [x] Tag **1.5.0** GitHub (2026-11-29) · Packagist / jsDelivr à confirmer
 - [ ] Smoke apps sur la baseline gelée

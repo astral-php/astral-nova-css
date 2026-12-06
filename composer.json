@@ -29,10 +29,12 @@
       "utilities": "src/utilities/",
       "build": "dist/nova.css",
       "javascript_iife": "dist/nova.iife.min.js",
+      "motion_css": "dist/nova-motion.min.css",
+      "motion_javascript_iife": "dist/nova-motion.iife.min.js",
       "accessibility": "src/core/accessibility.css"
     }
   },
   "minimum-stability": "stable",
   "prefer-stable": true,
-  "version": "1.5.0"
+  "version": "1.6.0"
 }

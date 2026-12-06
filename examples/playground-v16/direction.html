@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="premium" data-nova-theme="indigo" data-nova-mode="light" data-nova-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS v1.6 — aperçu directionnel : géométrie, typo, 4 couleurs sémantiques par thème.">
+  <title>Direction — Nova playground v1.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=16-hero-pad">
+  <link rel="stylesheet" href="../../dist/nova-motion.css?v=16-hero-pad">
+  <link rel="stylesheet" href="./playground.css?v=16-hero-pad">
+  <link rel="stylesheet" href="./hub.css?v=16-hero-pad">
+</head>
+<body class="pg pg-lab">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <div class="hub-labbar" data-pg-hub-labbar hidden></div>
+
+  <header class="nova-hero nova-motion-reveal">
+    <div class="nova-hero-inner nova-hero-inner--solo">
+      <div class="nova-hero-copy">
+        <p class="nova-hero-eyebrow nova-eyebrow">Playground v1.6 · Aperçu directionnel</p>
+        <h1 class="nova-hero-title nova-display">Chaque univers porte une architecture visuelle singulière</h1>
+        <p class="nova-hero-subtitle nova-lead">
+          Géométrie, typo, profondeur et rythme suivent <code>direction-signatures.css</code>.
+          Les 4 pastilles = contrat sémantique : fond · surface · accent · texte.
+          Change d’univers / palette via le chrome lab.
+        </p>
+        <div class="nova-hero-actions nova-actions">
+          <button type="button" class="nova-btn nova-btn-primary nova-motion-press" data-pg-motion-toggle aria-pressed="true">Motion on</button>
+          <a class="nova-btn nova-btn-outline" href="./motion.html?motion=on">Lab motion</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="pg-container pg-stack" style="padding-block: 2.5rem 4rem;">
+    <section aria-label="Caractéristiques du thème actif">
+      <div class="nova-motion-stagger pg-dir-grid">
+        <article class="nova-card nova-motion-lift pg-dir-panel">
+          <h2 class="nova-heading">Géométrie &amp; Relief</h2>
+          <p class="nova-text-muted">Rayons et ombres changent de nature selon l’univers : arêtes franches (Swiss), galbes accueillants (Family).</p>
+          <div class="pg-swatch-bar" aria-label="Quatre couleurs sémantiques">
+            <span class="pg-swatch" style="background: var(--nova-background)" title="Fond — --nova-background"></span>
+            <span class="pg-swatch" style="background: var(--nova-surface)" title="Surface — --nova-surface"></span>
+            <span class="pg-swatch" style="background: var(--nova-primary)" title="Accent — --nova-primary"></span>
+            <span class="pg-swatch" style="background: var(--nova-text)" title="Texte — --nova-text"></span>
+          </div>
+          <p class="pg-swatch-legend nova-text-muted"><span>Fond</span><span>Surface</span><span>Accent</span><span>Texte</span></p>
+        </article>
+
+        <article class="nova-card nova-motion-lift pg-dir-panel">
+          <h2 class="nova-heading">Voix typographique</h2>
+          <p class="nova-text-muted">Measure, interlignage et tracking des titres évoluent pour l’éditorial ou la densité technique.</p>
+          <div class="pg-swatch-bar" aria-hidden="true">
+            <span class="pg-swatch" style="background: var(--nova-background)"></span>
+            <span class="pg-swatch" style="background: var(--nova-surface)"></span>
+            <span class="pg-swatch" style="background: var(--nova-primary)"></span>
+            <span class="pg-swatch" style="background: var(--nova-text)"></span>
+          </div>
+          <p class="pg-swatch-legend nova-text-muted"><span>Fond</span><span>Surface</span><span>Accent</span><span>Texte</span></p>
+        </article>
+
+        <article class="nova-card nova-motion-lift pg-dir-panel">
+          <h2 class="nova-heading">Standard livrable</h2>
+          <p class="nova-text-muted">Pas de sur-titre décoratif générique : chaque composant répond à une intention fonctionnelle. Motion = opt-in sur les cards (<code>.nova-motion-lift</code>).</p>
+          <div class="pg-swatch-bar" aria-hidden="true">
+            <span class="pg-swatch" style="background: var(--nova-background)"></span>
+            <span class="pg-swatch" style="background: var(--nova-surface)"></span>
+            <span class="pg-swatch" style="background: var(--nova-primary)"></span>
+            <span class="pg-swatch" style="background: var(--nova-text)"></span>
+          </div>
+          <p class="pg-swatch-legend nova-text-muted"><span>Fond</span><span>Surface</span><span>Accent</span><span>Texte</span></p>
+        </article>
+      </div>
+    </section>
+
+    <p class="nova-note" style="margin-top:2rem;">
+      Tokens canon : <code>--nova-background</code> · <code>--nova-surface</code> · <code>--nova-primary</code> · <code>--nova-text</code>
+      (le bac démo utilisait <code>--nova-bg</code> / <code>--nova-accent</code> — alias / hors NAMING).
+      Docs : <code>docs/v1.6/DIRECTION.md</code>.
+    </p>
+  </main>
+
+  <script type="module" src="./playground.js?v=16-hero-pad"></script>
+</body>
+</html>

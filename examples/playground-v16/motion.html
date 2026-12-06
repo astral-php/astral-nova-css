@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="premium" data-nova-theme="indigo" data-nova-mode="light" data-nova-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS v1.6 — laboratoire Motion Opt-In et signatures directionnelles.">
+  <title>Motion — Nova playground v1.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=16-hero-pad">
+  <link rel="stylesheet" href="../../dist/nova-motion.css?v=16-hero-pad">
+  <link rel="stylesheet" href="./playground.css?v=16-hero-pad">
+  <link rel="stylesheet" href="./hub.css?v=16-hero-pad">
+</head>
+<body class="pg pg-lab">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <div class="hub-labbar" data-pg-hub-labbar hidden></div>
+
+  <header class="nova-hero nova-motion-reveal">
+    <div class="nova-hero-inner nova-hero-inner--solo">
+      <div class="nova-hero-copy">
+        <p class="nova-hero-eyebrow nova-eyebrow">Playground v1.6 · Motion Opt-In</p>
+        <h1 class="nova-hero-title nova-display">Motion &amp; direction</h1>
+        <p class="nova-hero-subtitle nova-lead">Active <code>data-nova-motion="on"</code>, charge <code>nova-motion.css</code>, puis les signatures d’univers pilotent rythme et distances. Toggle « Motion » dans la barre.</p>
+        <div class="nova-hero-actions nova-actions">
+          <button type="button" class="nova-btn nova-btn-primary nova-motion-press" data-pg-motion-toggle aria-pressed="true">Motion on</button>
+          <a class="nova-btn nova-btn-outline" href="./composants.html">Catalogue composants</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="pg-container pg-stack" style="padding-block: 2.5rem 4rem;">
+    <section class="nova-stack" aria-labelledby="dir-title">
+      <h2 id="dir-title">Signatures directionnelles</h2>
+      <p class="nova-text-muted">
+        Change d’univers via le lab : tracking, measure et durées suivent <code>direction-signatures.css</code>.
+        Pastilles = 4 couleurs sémantiques du thème actif.
+        Cards : lift hover seulement avec <code>.nova-motion-lift</code> + Motion on
+        (pas d’effet automatique sur tous les <code>.nova-card</code>).
+        Aperçu complet : <a class="nova-link" href="./direction.html?motion=on">direction.html</a>.
+      </p>
+      <div class="nova-motion-stagger pg-dir-grid">
+        <article class="nova-card nova-motion-lift pg-dir-panel">
+          <h3 class="nova-heading">Géométrie &amp; Relief</h3>
+          <p class="nova-text-muted">Rayons / ombres selon l’univers (Swiss vs Family).</p>
+          <div class="pg-swatch-bar" aria-label="Quatre couleurs sémantiques">
+            <span class="pg-swatch" style="background: var(--nova-background)" title="Fond"></span>
+            <span class="pg-swatch" style="background: var(--nova-surface)" title="Surface"></span>
+            <span class="pg-swatch" style="background: var(--nova-primary)" title="Accent"></span>
+            <span class="pg-swatch" style="background: var(--nova-text)" title="Texte"></span>
+          </div>
+          <p class="pg-swatch-legend nova-text-muted"><span>Fond</span><span>Surface</span><span>Accent</span><span>Texte</span></p>
+        </article>
+        <article class="nova-card nova-motion-lift pg-dir-panel">
+          <h3 class="nova-heading">Voix typographique</h3>
+          <p class="nova-text-muted">--nova-display-tracking · --nova-measure</p>
+          <div class="pg-swatch-bar" aria-hidden="true">
+            <span class="pg-swatch" style="background: var(--nova-background)"></span>
+            <span class="pg-swatch" style="background: var(--nova-surface)"></span>
+            <span class="pg-swatch" style="background: var(--nova-primary)"></span>
+            <span class="pg-swatch" style="background: var(--nova-text)"></span>
+          </div>
+          <p class="pg-swatch-legend nova-text-muted"><span>Fond</span><span>Surface</span><span>Accent</span><span>Texte</span></p>
+        </article>
+        <article class="nova-card nova-motion-lift pg-dir-panel">
+          <h3 class="nova-heading">Physique motion</h3>
+          <p class="nova-text-muted">--nova-motion-duration-* · ease · distance</p>
+          <div class="pg-swatch-bar" aria-hidden="true">
+            <span class="pg-swatch" style="background: var(--nova-background)"></span>
+            <span class="pg-swatch" style="background: var(--nova-surface)"></span>
+            <span class="pg-swatch" style="background: var(--nova-primary)"></span>
+            <span class="pg-swatch" style="background: var(--nova-text)"></span>
+          </div>
+          <p class="pg-swatch-legend nova-text-muted"><span>Fond</span><span>Surface</span><span>Accent</span><span>Texte</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="nova-stack" aria-labelledby="reveal-title" style="margin-top:2.5rem;">
+      <h2 id="reveal-title">Révélation au scroll</h2>
+      <div class="nova-stack" style="gap:1.25rem;">
+        <p class="nova-motion-reveal nova-card">Bloc .nova-motion-reveal — apparaît au scroll.</p>
+        <p class="nova-motion-reveal nova-motion-reveal--scale nova-card">Variante --scale.</p>
+        <div class="nova-motion-mask nova-display" style="font-size:clamp(1.75rem,3vw,2.5rem);">
+          <span>Masque typographique éditorial</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="nova-stack" aria-labelledby="pointer-title" style="margin-top:2.5rem;">
+      <h2 id="pointer-title">Pointeur</h2>
+      <div style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));">
+        <div class="nova-card nova-motion-spotlight" style="min-height:8rem;display:grid;place-items:center;">
+          <span>.nova-motion-spotlight</span>
+        </div>
+        <button type="button" class="nova-btn nova-btn-primary nova-motion-magnetic nova-motion-press">
+          Magnétique + press
+        </button>
+      </div>
+    </section>
+
+    <section class="nova-stack" aria-labelledby="tabs-title" style="margin-top:2.5rem;">
+      <h2 id="tabs-title">Onglets (indicateur)</h2>
+      <div class="nova-tabs">
+        <div class="nova-tabs-list" role="tablist" aria-label="Démo motion tabs">
+          <button type="button" class="nova-tab is-active" role="tab" aria-selected="true">Révélation</button>
+          <button type="button" class="nova-tab" role="tab" aria-selected="false">Direction</button>
+          <button type="button" class="nova-tab" role="tab" aria-selected="false">A11y</button>
+        </div>
+        <div class="nova-tab-panel" role="tabpanel">
+          <p class="nova-text-muted" style="margin-top:1rem;">L’indicateur glisse sous l’onglet actif quand motion est on.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="nova-note" style="margin-top:2rem;">
+      Docs : <code>docs/v1.6/MOTION.md</code> · <code>docs/v1.6/DIRECTION.md</code> · ADR-001.
+      Reduced-motion OS : animations neutralisées automatiquement.
+    </p>
+  </main>
+
+  <div class="nova-motion-progress" aria-hidden="true"></div>
+  <script type="module" src="./playground.js?v=16-hero-pad"></script>
+</body>
+</html>

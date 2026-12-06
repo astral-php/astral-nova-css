@@ -14,3 +14,6 @@
 
 /* Canvas pâle opt-in (thèmes éligibles seulement) */
 @import url("./canvas-pale.css");
+
+/* v1.6 — signatures directionnelles (typo / rythme / motion) sur thèmes & univers actuels */
+@import url("./direction-signatures.css");

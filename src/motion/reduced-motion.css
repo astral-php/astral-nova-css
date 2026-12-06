@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Astral Nova CSS — Accessibilité : prefers-reduced-motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-nova-motion="on"] *,
+  [data-nova-motion="on"] *::before,
+  [data-nova-motion="on"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-nova-motion="on"] .nova-motion-reveal,
+  [data-nova-motion="on"] .nova-motion-mask > *,
+  [data-nova-motion="on"] .nova-hero .nova-hero-eyebrow,
+  [data-nova-motion="on"] .nova-hero .nova-hero-title,
+  [data-nova-motion="on"] .nova-hero .nova-hero-subtitle,
+  [data-nova-motion="on"] .nova-hero .nova-hero-actions {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

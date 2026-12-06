@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="saas-tech-modern" data-nova-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Nova playground v1.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=16-hero-gutter">
+  <link rel="stylesheet" href="./playground.css">
+</head>
+<body class="pg pg-admin">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <div class="nova-app-shell" data-nova-shell>
+    <aside class="nova-sidebar" aria-label="Navigation admin">
+      <a class="nova-sidebar-brand" href="./accueil.html">Nova</a>
+      <nav class="nova-nav">
+        <span class="nova-nav-section">Produit</span>
+        <a class="nova-nav-link" href="./admin.html" aria-current="page">Vue d’ensemble</a>
+        <a class="nova-nav-link" href="./catalogue.html">Catalogue</a>
+        <span class="nova-nav-section">Site</span>
+        <a class="nova-nav-link" href="./accueil.html">Accueil</a>
+        <a class="nova-nav-link" href="./contact.html">Contact</a>
+        <span class="nova-nav-section">Kit</span>
+        <a class="nova-nav-link" href="./composants.html">Composants</a>
+        <a class="nova-nav-link" href="./premium.html">Premium</a>
+        <a class="nova-nav-link" href="./dev.html">Univers Dev</a>
+        <a class="nova-nav-link" href="./admin-dev.html">Admin Dev</a>
+        <a class="nova-nav-link" href="./blog.html">Blog</a>
+        <a class="nova-nav-link" href="./shop.html">Shop</a>
+        <a class="nova-nav-link" href="./cms.html">CMS</a>
+        <a class="nova-nav-link" href="./index.html">Index</a>
+      </nav>
+    </aside>
+    <button type="button" class="nova-shell-backdrop" data-nova-shell-backdrop aria-label="Fermer" hidden></button>
+
+    <main class="nova-main" id="main">
+      <header class="nova-topbar">
+        <button class="nova-shell-toggle" type="button" data-nova-shell-toggle aria-expanded="false" aria-label="Menu">☰</button>
+        <div class="nova-breadcrumbs">
+          <a href="./accueil.html">Site</a><span>/</span><span aria-current="page">Admin</span>
+        </div>
+        <div class="pg-admin-controls">
+          <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="saas-tech-modern" selected>Tech</option>
+            <option value="swiss-minimal-light">Swiss</option>
+            <option value="editorial-dark">Editorial</option>
+            <option value="warm-atelier-light">Atelier</option>
+          </select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+            <option value="dark" selected>Sombre</option>
+            <option value="light">Clair</option>
+            <option value="system">Système</option>
+          </select>
+        </div>
+      </header>
+
+      <div class="nova-page">
+        <p class="pg-eyebrow">Admin · shell Nova</p>
+        <h1 class="nova-page-title">Vue d’ensemble</h1>
+        <p class="nova-text-muted" style="max-width:48ch;margin:.5rem 0 0">Même contrat tokens que le site marketing. Changez d’univers : sidebar, métriques et formulaires suivent.</p>
+
+        <section class="pg-metrics" aria-label="Indicateurs">
+          <article class="pg-metric"><span>Builds</span><strong>128</strong></article>
+          <article class="pg-metric"><span>Univers</span><strong>4</strong></article>
+          <article class="pg-metric"><span>Palettes</span><strong>7</strong></article>
+          <article class="pg-metric"><span>Incidents</span><strong>0</strong></article>
+        </section>
+
+        <section class="pg-panel">
+          <h2>Activité</h2>
+          <p class="nova-text-muted" style="margin:0 0 1rem">Table tabulaire — pas de cards KPI clones du kit illustration.</p>
+          <div class="pg-table-wrap">
+            <table class="pg-table">
+              <thead>
+                <tr><th>Événement</th><th>Acteur</th><th>Quand</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>setUnivers(tech)</td><td>playground</td><td>aujourd’hui</td></tr>
+                <tr><td>rebuild IIFE</td><td>ci local</td><td>aujourd’hui</td></tr>
+                <tr><td>NAMING.md</td><td>docs</td><td>hier</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="pg-panel">
+          <h2>Entrée rapide</h2>
+          <form style="display:grid;gap:1rem;max-width:28rem;margin-top:1rem" data-pg-form data-pg-success="Enregistré (démo).">
+            <div class="nova-form-group">
+              <label class="nova-label" for="title">Titre</label>
+              <input class="nova-input" id="title" name="title" required>
+            </div>
+            <div class="nova-form-group">
+              <label class="nova-label" for="status">Statut</label>
+              <select class="nova-select" id="status" name="status">
+                <option>Brouillon</option>
+                <option>Publié</option>
+              </select>
+            </div>
+            <button class="nova-btn nova-btn-primary" type="submit">Enregistrer</button>
+          </form>
+        </section>
+
+        <section class="pg-panel">
+          <div class="nova-cta-band">
+            <div>
+              <h3 class="nova-cta-band__title">Retour site</h3>
+              <p class="nova-cta-band__text">Vérifier que marketing et admin partagent la même voix visuelle.</p>
+            </div>
+            <a class="nova-btn nova-btn-primary" href="./accueil.html">Accueil</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="pg-toast" data-pg-toast role="status" aria-live="polite"></div>
+  <script type="module" src="./playground.js?v=16-atelier"></script>
+</body>
+</html>

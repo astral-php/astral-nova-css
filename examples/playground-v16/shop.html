@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="warm-atelier-light" data-nova-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS v1.6 — page shop (catalogue produits).">
+  <title>Shop — Nova playground v1.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=16-hero-gutter">
+  <link rel="stylesheet" href="/packages/astral-nova-icons/dist/nova-icons.css">
+  <link rel="stylesheet" href="./playground.css?v=16-hero-gutter">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./shop.html" aria-current="page">Shop</a>
+        <a href="./cms.html">CMS</a>
+        <a href="./tarifs.html">Tarifs</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="warm-atelier-light" selected>Atelier</option>
+          <option value="swiss-minimal-light">Swiss</option>
+          <option value="editorial-dark">Editorial</option>
+          <option value="saas-tech-modern">Tech</option>
+        </select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="light" selected>Clair</option>
+          <option value="dark">Sombre</option>
+          <option value="system">Système</option>
+        </select>
+        <button class="nova-btn nova-btn-primary nova-btn-sm" type="button">
+          <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-shopping-bag"></use></svg>
+          Panier
+          <span class="nova-count" aria-label="3 articles">3</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section
+      class="nova-hero nova-hero--cover"
+      style="--nova-hero-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=1600&amp;q=80')"
+    >
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <p class="nova-eyebrow">Page · Shop</p>
+          <h1 class="nova-display">Vitrine produit sous Atelier.</h1>
+          <p class="nova-lead">Compteurs panier, grilles produits, badges stock — le thème porte la chaleur ; les composants restent réutilisables.</p>
+          <div class="nova-hero-actions">
+            <a class="nova-btn nova-btn-primary" href="#catalogue">Parcourir</a>
+            <a class="nova-icon-link" href="./composants.html#compteurs" style="color:inherit">Compteurs bouton / badge</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container">
+        <div class="pg-toolbar" style="margin-bottom:1.25rem">
+          <div class="pg-field">
+            <label for="shop-q">Recherche</label>
+            <input class="nova-input" id="shop-q" type="search" placeholder="Produit, SKU…">
+          </div>
+          <div class="nova-segment" role="group" aria-label="Rayon">
+            <button type="button" aria-pressed="true">Tout</button>
+            <button type="button" aria-pressed="false">Nouveautés</button>
+            <button type="button" aria-pressed="false">Promo <span class="nova-count nova-count--soft">4</span></button>
+          </div>
+        </div>
+
+        <div class="pg-shop-grid" id="catalogue">
+          <article class="pg-product">
+            <div class="pg-product__media" role="img" aria-label="Produit 1"></div>
+            <div class="pg-cluster" style="justify-content:space-between">
+              <strong>Carnet lin</strong>
+              <span class="nova-badge">Nouveau</span>
+            </div>
+            <p class="nova-text-muted" style="margin:0;font-size:.88rem">Papier crème · 120 pages</p>
+            <div class="pg-cluster" style="justify-content:space-between">
+              <span class="pg-product__price">24 €</span>
+              <button class="nova-icon-btn nova-icon-btn--primary" type="button" aria-label="Ajouter au panier">
+                <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-plus"></use></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pg-product">
+            <div class="pg-product__media" role="img" aria-label="Produit 2"></div>
+            <strong>Encre sépia</strong>
+            <p class="nova-text-muted" style="margin:0;font-size:.88rem">Flacon 30 ml</p>
+            <div class="pg-cluster" style="justify-content:space-between">
+              <span class="pg-product__price">18 €</span>
+              <span class="nova-badge nova-badge-warning">Stock faible</span>
+            </div>
+          </article>
+          <article class="pg-product">
+            <div class="pg-product__media" role="img" aria-label="Produit 3"></div>
+            <strong>Pochette cuir</strong>
+            <p class="nova-text-muted" style="margin:0;font-size:.88rem">Format A5</p>
+            <div class="pg-cluster" style="justify-content:space-between">
+              <span class="pg-product__price">64 €</span>
+              <button class="nova-btn nova-btn-secondary nova-btn-sm" type="button">Détails</button>
+            </div>
+          </article>
+          <article class="pg-product">
+            <div class="pg-product__media" role="img" aria-label="Produit 4"></div>
+            <strong>Set atelier</strong>
+            <p class="nova-text-muted" style="margin:0;font-size:.88rem">3 outils + boîte</p>
+            <div class="pg-cluster" style="justify-content:space-between">
+              <span class="pg-product__price">89 €</span>
+              <span class="nova-badge nova-badge-success">Dispo</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container pg-split">
+        <div>
+          <p class="pg-eyebrow">Panier (extrait)</p>
+          <h2 class="pg-heading">Liste + compteurs</h2>
+          <ul class="nova-list" style="margin-top:1rem">
+            <li class="nova-list-item">
+              <span class="nova-list-item__label">Carnet lin</span>
+              <span class="nova-list-item__count">1</span>
+            </li>
+            <li class="nova-list-item nova-list-item--link">
+              <a href="#catalogue">
+                <span class="nova-list-item__label">Encre sépia</span>
+                <span class="nova-list-item__count">2</span>
+              </a>
+            </li>
+            <li class="nova-list-item">
+              <span class="nova-list-item__label">Total articles</span>
+              <span class="nova-list-item__count">3</span>
+            </li>
+          </ul>
+        </div>
+        <div class="nova-empty">
+          <div class="nova-empty__icon" aria-hidden="true">
+            <svg class="nova-icon nova-icon--lg"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-heart"></use></svg>
+          </div>
+          <p class="nova-empty__title">Wishlist vide</p>
+          <p class="nova-empty__text">Motif empty-state pour panier / favoris / recherche sans résultat.</p>
+          <a class="nova-btn nova-btn-outline nova-btn-sm" href="#catalogue">Continuer</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nova-footer nova-footer--stacked">
+    <div class="nova-footer-inner">
+      <div class="nova-footer__top">
+        <a class="nova-footer-brand" href="./index.html">Nova Shop</a>
+        <nav class="nova-footer-nav" aria-label="Pied de page">
+          <a href="./shop.html">Boutique</a>
+          <a href="./contact.html">Contact</a>
+          <a href="./composants.html">Composants</a>
+        </nav>
+      </div>
+      <div class="nova-footer__bottom">
+        <p class="nova-footer-copy">&copy; 2026 Astral PHP — démonstration shop. Tous droits réservés.</p>
+        <span class="nova-footer-note">Paiement démo · aucun envoi</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./playground.js?v=16-atelier"></script>
+  <script type="module">
+    document.querySelectorAll('.nova-segment button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+  </script>
+</body>
+</html>

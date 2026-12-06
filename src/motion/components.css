@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Astral Nova CSS — Recettes Dédiées Composants (Opt-In)
+   Couvre : Modales, Onglets, Navigation, Sections Marketing
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   A. MODALES & DIALOGS (.nova-modal, dialog[data-nova-modal], .nova-motion-modal)
+   -------------------------------------------------------------------------- */
+[data-nova-motion="on"] :is(.nova-modal, .nova-dialog, dialog.nova-motion-modal) {
+  opacity: 0;
+  transform: scale(var(--nova-motion-scale-in)) translate3d(0, var(--nova-motion-distance-sm), 0);
+  transition:
+    opacity var(--nova-motion-duration-base) var(--nova-motion-ease-out-expo),
+    transform var(--nova-motion-duration-base) var(--nova-motion-ease-out-expo),
+    overlay var(--nova-motion-duration-base) allow-discrete,
+    display var(--nova-motion-duration-base) allow-discrete;
+}
+
+[data-nova-motion="on"] :is(.nova-modal[open], .nova-modal.is-open, .nova-dialog[open], dialog.nova-motion-modal[open]) {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+@starting-style {
+  [data-nova-motion="on"] :is(.nova-modal[open], .nova-modal.is-open, .nova-dialog[open], dialog.nova-motion-modal[open]) {
+    opacity: 0;
+    transform: scale(var(--nova-motion-scale-in)) translate3d(0, var(--nova-motion-distance-sm), 0);
+  }
+}
+
+[data-nova-motion="on"] :is(.nova-modal, .nova-dialog, dialog.nova-motion-modal)::backdrop,
+[data-nova-motion="on"] .nova-modal-backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--nova-motion-duration-base) var(--nova-motion-ease-out-quart),
+    overlay var(--nova-motion-duration-base) allow-discrete,
+    display var(--nova-motion-duration-base) allow-discrete;
+}
+
+[data-nova-motion="on"] :is(.nova-modal[open], .nova-modal.is-open, .nova-dialog[open], dialog.nova-motion-modal[open])::backdrop,
+[data-nova-motion="on"] .nova-modal-backdrop.is-open {
+  opacity: 1;
+}
+
+@starting-style {
+  [data-nova-motion="on"] :is(.nova-modal[open], .nova-modal.is-open, .nova-dialog[open], dialog.nova-motion-modal[open])::backdrop {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   B. ONGLETS / TABS (.nova-tabs, [role="tablist"])
+   -------------------------------------------------------------------------- */
+[data-nova-motion="on"] :is(.nova-tabs-list, .nova-tabs [role="tablist"]) {
+  position: relative;
+}
+
+/* Indicateur glissant injecté/piloté par NovaMotion.initTabs() */
+[data-nova-motion="on"] .nova-tabs-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 1px;
+  background: currentColor;
+  transform-origin: 0 50%;
+  transform: translate3d(var(--nova-tab-x, 0px), 0, 0) scaleX(var(--nova-tab-w, 0));
+  transition: transform var(--nova-motion-duration-base) var(--nova-motion-ease-out-expo);
+  pointer-events: none;
+}
+
+/* Transition des panneaux d'onglets */
+[data-nova-motion="on"] :is(.nova-tab-panel, [role="tabpanel"]):not([hidden]) {
+  animation: nova-motion-tab-panel-in var(--nova-motion-duration-base) var(--nova-motion-ease-out-expo) both;
+}
+
+@keyframes nova-motion-tab-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   C. NAVIGATION (.nova-nav, .nova-navbar, .nova-drawer)
+   -------------------------------------------------------------------------- */
+/* Élévation subtile de la barre au défilement */
+[data-nova-motion="on"] :is(.nova-navbar, .nova-header) {
+  transition:
+    background-color var(--nova-motion-duration-base) var(--nova-motion-ease-out-quart),
+    box-shadow var(--nova-motion-duration-base) var(--nova-motion-ease-out-quart),
+    transform var(--nova-motion-duration-base) var(--nova-motion-ease-out-expo);
+}
+
+/* Soulignement directionnel des liens de navigation */
+@media (hover: hover) and (pointer: fine) {
+  [data-nova-motion="on"] :is(.nova-nav-link, .nova-navbar a:not(.nova-btn)) {
+    position: relative;
+  }
+
+  [data-nova-motion="on"] :is(.nova-nav-link, .nova-navbar a:not(.nova-btn))::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--nova-motion-duration-fast) var(--nova-motion-ease-out-quart);
+  }
+
+  [data-nova-motion="on"] :is(.nova-nav-link, .nova-navbar a:not(.nova-btn)):hover::after,
+  [data-nova-motion="on"] :is(.nova-nav-link, .nova-navbar a:not(.nova-btn))[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Dropdowns & menus contextuels */
+[data-nova-motion="on"] :is(.nova-dropdown-menu, .nova-nav-dropdown) {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0) scale(0.98);
+  transform-origin: top center;
+  pointer-events: none;
+  transition:
+    opacity var(--nova-motion-duration-fast) var(--nova-motion-ease-out-quart),
+    transform var(--nova-motion-duration-fast) var(--nova-motion-ease-out-expo);
+}
+
+[data-nova-motion="on"] :is(.nova-dropdown.is-open .nova-dropdown-menu, .nova-nav-dropdown.is-open, [aria-expanded="true"] + .nova-dropdown-menu) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+/* Tiroir mobile (Drawer) */
+[data-nova-motion="on"] :is(.nova-drawer, .nova-nav-drawer) {
+  transform: translate3d(100%, 0, 0);
+  transition: transform var(--nova-motion-duration-base) var(--nova-motion-ease-out-expo);
+}
+
+[data-nova-motion="on"] :is(.nova-drawer.is-open, .nova-drawer[open], .nova-nav-drawer.is-open) {
+  transform: translate3d(0, 0, 0);
+}
+
+/* --------------------------------------------------------------------------
+   D. MARKETING & VITRINES (.nova-hero, .nova-bento, .nova-pricing-card, .nova-feature-card)
+   -------------------------------------------------------------------------- */
+/* Entrée orchestrée du Hero */
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-hero .nova-hero-eyebrow,
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-hero .nova-hero-title,
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-hero .nova-hero-subtitle,
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-hero .nova-hero-actions {
+  opacity: 0;
+  transform: translate3d(0, var(--nova-motion-distance-md), 0);
+  transition:
+    opacity var(--nova-motion-duration-slow) var(--nova-motion-ease-out-expo),
+    transform var(--nova-motion-duration-slow) var(--nova-motion-ease-out-expo);
+}
+
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-hero.is-visible .nova-hero-eyebrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0ms;
+}
+
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-hero.is-visible .nova-hero-title {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 80ms;
+}
+
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-hero.is-visible .nova-hero-subtitle {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 160ms;
+}
+
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-hero.is-visible .nova-hero-actions {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 240ms;
+}
+
+/* Cartes Marketing / Pricing / Bento */
+@media (hover: hover) and (pointer: fine) {
+  [data-nova-motion="on"] :is(.nova-feature-card, .nova-pricing-card, .nova-bento-item) {
+    transition:
+      transform var(--nova-motion-duration-base) var(--nova-motion-ease-out-expo),
+      border-color var(--nova-motion-duration-fast) var(--nova-motion-ease-out-quart),
+      box-shadow var(--nova-motion-duration-base) var(--nova-motion-ease-out-expo);
+  }
+
+  [data-nova-motion="on"] :is(.nova-feature-card, .nova-pricing-card, .nova-bento-item):hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}

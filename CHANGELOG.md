@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.0 — Motion + direction (2026-12-06)
+
+- **Motion opt-in** : `data-nova-motion="on"|"off"`, sources `src/motion/`, bundles `dist/nova-motion(.min).css` + IIFE — non chargé par défaut avec le core.
+- **Direction** : `direction-signatures.css` sur les 8 univers et 7 palettes (typo / rythme / pont motion) — couleurs = contrat 1.5.
+- **Playground v16** : hub, `motion.html`, `direction.html`, toggle Motion on/off.
+- Docs : `docs/v1.6/` (ADR-001, MOTION, DIRECTION, THEME-CREATE-DIRECTION).
+- Toolchain Vite : package séparé **`astral-vite-nova` 1.0** (CDN | local) — hors de ce dépôt.
+- Baseline **1.5.0** inchangée pour les apps sans motion.
+
 ## 1.5.0 — Baseline gelée (2026-11-29)
 
 Contrat playground-v15 figé pour adoption apps (feuille Astral **2.2**). Voir `docs/v1.5/FREEZE.md`.

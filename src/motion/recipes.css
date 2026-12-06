@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Astral Nova CSS — Recettes Motion Génériques (Opt-In)
+   Activation : <html data-nova-motion="on">
+   ========================================================================== */
+
+/* 1. Révélation au scroll (Fade + Slide GPU) */
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--nova-motion-distance-md), 0);
+  transition:
+    opacity var(--nova-motion-duration-slow) var(--nova-motion-ease-out-expo),
+    transform var(--nova-motion-duration-slow) var(--nova-motion-ease-out-expo);
+  transition-delay: calc(var(--nova-motion-stagger-index, 0) * var(--nova-motion-stagger-step));
+  will-change: opacity, transform;
+}
+
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-motion-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Variantes directionnelles */
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-motion-reveal--scale {
+  transform: scale(var(--nova-motion-scale-in)) translate3d(0, var(--nova-motion-distance-sm), 0);
+}
+
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-motion-reveal--scale.is-visible {
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+/* 2. Masque typographique éditorial */
+[data-nova-motion="on"] .nova-motion-mask {
+  display: block;
+  overflow: hidden;
+}
+
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-motion-mask > * {
+  display: block;
+  transform: translate3d(0, 108%, 0);
+  transition: transform var(--nova-motion-duration-editorial) var(--nova-motion-ease-out-expo);
+  transition-delay: calc(var(--nova-motion-stagger-index, 0) * var(--nova-motion-stagger-step));
+  will-change: transform;
+}
+
+[data-nova-motion="on"][data-nova-motion-ready="true"] .nova-motion-mask.is-visible > *,
+[data-nova-motion="on"][data-nova-motion-ready="true"] .is-visible .nova-motion-mask > * {
+  transform: translate3d(0, 0, 0);
+}
+
+/* 3. Micro-interaction tactile (Boutons & cartes cliquables) */
+@media (hover: hover) and (pointer: fine) {
+  [data-nova-motion="on"] .nova-motion-lift {
+    transition:
+      transform var(--nova-motion-duration-fast) var(--nova-motion-ease-out-quart),
+      box-shadow var(--nova-motion-duration-fast) var(--nova-motion-ease-out-quart);
+  }
+
+  [data-nova-motion="on"] .nova-motion-lift:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+[data-nova-motion="on"] .nova-motion-press {
+  transition: transform var(--nova-motion-duration-instant) var(--nova-motion-ease-out-quart);
+}
+
+[data-nova-motion="on"] .nova-motion-press:active {
+  transform: scale(var(--nova-motion-scale-press));
+}
+
+/* 4. Magnétisme doux piloté par JS (--nova-mx, --nova-my) */
+@media (hover: hover) and (pointer: fine) {
+  [data-nova-motion="on"] .nova-motion-magnetic {
+    transform: translate3d(var(--nova-mx, 0px), var(--nova-my, 0px), 0);
+    transition: transform var(--nova-motion-duration-fast) var(--nova-motion-ease-out-quart);
+    will-change: transform;
+  }
+}
+
+/* 5. Spotlight radial au curseur (--nova-sx, --nova-sy) */
+[data-nova-motion="on"] .nova-motion-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-nova-motion="on"] .nova-motion-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    var(--nova-motion-spotlight-size) circle at var(--nova-sx, 50%) var(--nova-sy, 50%),
+    var(--nova-motion-spotlight-color),
+    transparent 70%
+  );
+  transition: opacity var(--nova-motion-duration-base) var(--nova-motion-ease-out-quart);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-nova-motion="on"] .nova-motion-spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+/* 6. Barre de progression de lecture (CSS Scroll-Driven + fallback JS) */
+[data-nova-motion="on"] .nova-motion-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 9999;
+  background: currentColor;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--nova-scroll-progress, 0));
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-nova-motion="on"] .nova-motion-progress {
+    animation: nova-motion-scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes nova-motion-scroll-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}

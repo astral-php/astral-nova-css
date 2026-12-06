@@ -6,10 +6,16 @@ const read = path => readFile(new URL(`../../${path}`, import.meta.url), 'utf8')
 
 test('NPM exports expose source modules and both generated CSS bundles', async () => {
   const pkg = JSON.parse(await read('package.json'));
-  for (const key of ['.', './nova.css', './nova.min.css', './nova.iife.js', './nova.iife.min.js', './javascript/iife', './core', './themes', './components', './layouts', './utilities', './accessibility', './javascript', './javascript/theme', './javascript/components']) {
+  for (const key of [
+    '.', './nova.css', './nova.min.css', './nova.iife.js', './nova.iife.min.js',
+    './nova-motion.css', './nova-motion.min.css', './nova-motion.iife.js', './nova-motion.iife.min.js',
+    './motion', './motion.js', './javascript/motion',
+    './javascript/iife', './core', './themes', './components', './layouts', './utilities',
+    './accessibility', './javascript', './javascript/theme', './javascript/components',
+  ]) {
     assert.ok(pkg.exports[key], `Missing package export: ${key}`);
   }
-  assert.equal(pkg.version, '1.5.0');
+  assert.match(pkg.version, /^1\.6\.0(-dev)?$/);
   assert.ok(pkg.files.includes('src'));
   assert.ok(pkg.files.includes('dist'));
 });
@@ -33,7 +39,7 @@ test('framework adapters are not required by the core release', async () => {
   const pkg = JSON.parse(await read('package.json'));
   assert.equal(pkg.dependencies, undefined);
   const readme = await read('README.md');
-  assert.match(readme, /Bootstrap \| Deferred/u);
+  assert.match(readme, /Bootstrap \|\s*(Deferred|Reporté)/u);
   assert.match(readme, /tailwind-v4\/theme\.css/u);
   assert.match(readme, /tailwind-v3\/preset\.cjs/u);
 });

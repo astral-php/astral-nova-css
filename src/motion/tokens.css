@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Astral Nova CSS — Motion Design Tokens (Opt-In)
+   ========================================================================== */
+
+:root {
+  /* Courbes d'accélération organiques */
+  --nova-motion-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --nova-motion-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --nova-motion-ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --nova-motion-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+
+  /* Durées calibrées */
+  --nova-motion-duration-instant: 140ms;
+  --nova-motion-duration-fast: 240ms;
+  --nova-motion-duration-base: 480ms;
+  --nova-motion-duration-slow: 720ms;
+  --nova-motion-duration-editorial: 960ms;
+
+  /* Distances & échelles par défaut */
+  --nova-motion-distance-sm: 10px;
+  --nova-motion-distance-md: 20px;
+  --nova-motion-distance-lg: 32px;
+  --nova-motion-scale-in: 0.96;
+  --nova-motion-scale-press: 0.975;
+  --nova-motion-stagger-step: 60ms;
+
+  /* Spotlight / Halo */
+  --nova-motion-spotlight-size: 380px;
+  --nova-motion-spotlight-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Adaptation automatique selon l'univers Astral Nova actif */
+[data-nova-univers="atelier-black"],
+[data-nova-univers="editorial-dark"],
+[data-nova-univers="premium"] {
+  --nova-motion-distance-md: 26px;
+  --nova-motion-duration-base: 620ms;
+  --nova-motion-duration-slow: 860ms;
+  --nova-motion-stagger-step: 75ms;
+  --nova-motion-spotlight-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-nova-univers="swiss-minimal-light"],
+[data-nova-univers="dev"],
+[data-nova-univers="saas-tech-modern"] {
+  --nova-motion-distance-md: 14px;
+  --nova-motion-duration-base: 380ms;
+  --nova-motion-duration-slow: 540ms;
+  --nova-motion-stagger-step: 45ms;
+  --nova-motion-spotlight-color: rgba(15, 23, 42, 0.05);
+}
+
+[data-nova-univers="warm-atelier-light"],
+[data-nova-univers="family"] {
+  --nova-motion-ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --nova-motion-duration-base: 520ms;
+  --nova-motion-spotlight-color: rgba(180, 130, 70, 0.08);
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="swiss-minimal-light" data-nova-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue — Nova playground v1.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=16-hero-gutter">
+  <link rel="stylesheet" href="./playground.css">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./accueil.html">Nova</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./cms.html">CMS</a>
+        <a href="./tarifs.html">Tarifs</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="swiss-minimal-light">Swiss</option><option value="editorial-dark">Editorial</option><option value="saas-tech-modern">Tech</option><option value="warm-atelier-light">Atelier</option></select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode"><option value="light">Clair</option><option value="dark">Sombre</option><option value="system">Système</option></select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nova-hero nova-hero--mark">
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <nav class="pg-crumb" aria-label="Fil d’Ariane">
+            <a href="./accueil.html">Accueil</a><span>/</span><span aria-current="page">Catalogue</span>
+          </nav>
+          <p class="nova-eyebrow">Index</p>
+          <h1 class="nova-display">Parcourir sans mosaïque de cards.</h1>
+          <p class="nova-lead">Liste éditoriale filtrable + table. La structure vient du brief playground ; le style vient des univers.</p>
+        </div>
+        <div class="nova-hero-visual" data-pg-hero-mark></div>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container">
+        <div class="pg-toolbar">
+          <div class="pg-field">
+            <label for="q">Recherche</label>
+            <input class="nova-input" id="q" type="search" placeholder="Mot-clé" data-pg-search="items">
+          </div>
+          <div class="pg-field">
+            <label for="cat">Famille</label>
+            <select class="nova-select" id="cat" data-pg-filter="items">
+              <option value="all">Toutes</option>
+              <option value="foundation">Foundation</option>
+              <option value="theme">Thème</option>
+              <option value="surface">Surface</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pg-results" id="items" data-pg-list data-pg-page-size="4">
+          <article class="pg-result" data-pg-item data-pg-category="foundation"><div><h3>Tokens sémantiques</h3><p>`--nova-background`, primary, border, motion.</p></div><span class="nova-badge">Foundation</span></article>
+          <article class="pg-result" data-pg-item data-pg-category="theme"><div><h3>Univers editorial-dark</h3><p>Serif + or · mode sombre par défaut.</p></div><span class="nova-badge">Thème</span></article>
+          <article class="pg-result" data-pg-item data-pg-category="theme"><div><h3>Univers swiss-minimal-light</h3><p>Rouge signal · rayons serrés.</p></div><span class="nova-badge">Thème</span></article>
+          <article class="pg-result" data-pg-item data-pg-category="theme"><div><h3>Univers saas-tech-modern</h3><p>Cyan · densités produit.</p></div><span class="nova-badge">Thème</span></article>
+          <article class="pg-result" data-pg-item data-pg-category="theme"><div><h3>Univers warm-atelier-light</h3><p>Fraunces · terre cuite.</p></div><span class="nova-badge">Thème</span></article>
+          <article class="pg-result" data-pg-item data-pg-category="surface"><div><h3>CTA band</h3><p>Bandeau « prochaine étape » marketing.</p></div><span class="nova-badge">Surface</span></article>
+          <article class="pg-result" data-pg-item data-pg-category="surface"><div><h3>Admin shell</h3><p>Sidebar + topbar + page.</p></div><span class="nova-badge">Surface</span></article>
+          <article class="pg-result" data-pg-item data-pg-category="foundation"><div><h3>Icons stroke</h3><p>`--nova-icon-stroke` piloté par univers.</p></div><span class="nova-badge">Foundation</span></article>
+        </div>
+        <p class="pg-prose" data-pg-empty="items" hidden role="status">Aucun résultat.</p>
+        <nav class="pg-pagination" data-pg-pagination="items" aria-label="Pagination">
+          <button class="nova-btn nova-btn-outline nova-btn-sm" type="button" data-pg-page="previous">Précédent</button>
+          <span data-pg-pagination-status aria-live="polite"></span>
+          <button class="nova-btn nova-btn-outline nova-btn-sm" type="button" data-pg-page="next">Suivant</button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container">
+        <p class="pg-eyebrow">Table</p>
+        <h2 class="pg-heading">Contrôle chiffré.</h2>
+        <div class="pg-table-wrap" role="region" tabindex="0" aria-label="Statuts">
+          <table class="pg-table">
+            <thead>
+              <tr><th>Élément</th><th>Axe</th><th>État</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tokens `--nova-*`</td><td>Foundation</td><td>Stable</td></tr>
+              <tr><td>Univers ×4</td><td>Thème</td><td>Unreleased</td></tr>
+              <tr><td>Playground pages</td><td>Surface</td><td>En cours</td></tr>
+              <tr><td>Tag 1.5.0</td><td>Release</td><td>À valider</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pg-footer">
+    <div class="pg-container pg-footer-row">
+      <a class="pg-brand" href="./accueil.html">Nova</a>
+      <a href="./admin.html">Admin →</a>
+    </div>
+  </footer>
+  <script type="module" src="./playground.js?v=16-atelier"></script>
+</body>
+</html>

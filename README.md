@@ -1,13 +1,13 @@
 # Astral Nova CSS
 
 [![Node](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
-[![Version](https://img.shields.io/badge/version-1.5.0-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Tests](https://img.shields.io/badge/tests-npm%20test-9933CC)](./package.json)
 
 **Nova est le moteur CSS et le système visuel partagé des applications Astral.** Il fournit tokens de design, thèmes de couleur, composants réutilisables, utilitaires de mise en page et comportements JavaScript optionnels. Ce n’est **pas** un remplacement de Tailwind CSS, Bootstrap ou d’un autre framework CSS.
 
-> Statut : **stable `1.5.0`** — baseline Premium gelée (`docs/v1.5/FREEZE.md`) · univers / canvas pale · playground-v15. Adaptateurs Tailwind en opt-in.
+> Statut : **`1.6.0`** stable — motion opt-in + direction sur thèmes actuels · playground-v16 · toolchain Vite = package séparé `astral-vite-nova` · baseline **1.5.0** toujours gelée (`docs/v1.5/FREEZE.md`).
 
 ## Principes
 
@@ -49,7 +49,7 @@ import { createInteractions } from '@astral-php/nova-css/javascript';
 createInteractions();
 ```
 
-Événements délégués ; retourne un `destroy()`. Les tags de release livrent `dist/` (`nova.css`, `nova.min.css`, IIFE). Rebuild : `npm run build`. Aperçu sources : `examples/playground-v15/` via un serveur HTTP local.
+Événements délégués ; retourne un `destroy()`. Les tags de release livrent `dist/` (`nova.css`, `nova.min.css`, IIFE, `nova-motion.*`). Rebuild : `npm run build`. Aperçu : `examples/playground-v16/` (référence 1.6) · `examples/playground-v15/` (baseline 1.5).
 
 ## Contrat de thème
 
@@ -72,14 +72,16 @@ Bootstrap n’est **pas** inclus dans le bundle cœur.
 
 ## Playground
 
-- Référence interactive **v1.5** : `examples/playground-v15/`
+- Référence interactive **v1.6** : `examples/playground-v16/` (motion on/off, direction, 4 pastilles)
+- Baseline **v1.5** : `examples/playground-v15/`
 - Ancien lab : `examples/playground/index.html`
-- Démos shell / interactions : `examples/admin-dashboard/`, `examples/interactions/`
+- Hub local : http://astral-nova-playground.local/
 
 Servir la racine du dépôt en HTTP (les modules ES ne chargent pas correctement en `file://`).
 
 ## Releases notables
 
+- **`1.6.0`** — motion opt-in (`data-nova-motion`), direction-signatures, playground-v16 — `docs/v1.6/` · Vite = `astral-vite-nova` 1.0
 - **`1.5.0`** — contrat Premium figé (univers, canvas pale, anti-flashy, forms/feedback) — `docs/v1.5/FREEZE.md`
 - **`1.0.0`** — marketing (`nova-hero`, `nova-feature-card`, `nova-code-window`), Theme Gallery, shell responsive
 - **`0.8.x-dev`** — contrats d’intégration Starter / Template Nova
@@ -88,15 +90,19 @@ Servir la racine du dépôt en HTTP (les modules ES ne chargent pas correctement
 ## CDN (JS unique)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.5.0/dist/nova.min.css">
-<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.5.0/dist/nova.iife.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.0/dist/nova.min.css">
+<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.0/dist/nova.iife.min.js"></script>
+<!-- Motion opt-in (séparé) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.0/dist/nova-motion.min.css">
+<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.0/dist/nova-motion.iife.min.js"></script>
 <script>
   Nova.createInteractions();
   Nova.theme.set('green');
 </script>
+<html data-nova-theme="green" data-nova-motion="on">
 ```
 
-`dist/nova.iife.min.js` expose `window.Nova` (`theme`, `createInteractions`, `showToast`, …). Les modules ESM sous `src/javascript/` restent disponibles pour les bundlers.
+`dist/nova.iife.min.js` expose `window.Nova` (`theme`, `createInteractions`, `showToast`, …). Motion : bundles séparés + `data-nova-motion="on"`. Les modules ESM sous `src/javascript/` restent disponibles pour les bundlers.
 
 ## Développement
 

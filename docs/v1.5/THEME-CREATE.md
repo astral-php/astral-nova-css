@@ -1,5 +1,8 @@
 # Créer un thème / univers Nova v1.5
 
+> **1.6 — direction artistique :** [`docs/v1.6/THEME-CREATE-DIRECTION.md`](../v1.6/THEME-CREATE-DIRECTION.md)  
+> Signatures actuelles : `src/themes/direction-signatures.css`
+
 ## Deux axes
 
 | Axe | Attribut | Quand |

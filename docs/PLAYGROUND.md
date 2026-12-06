@@ -33,6 +33,15 @@ Ou : `composer serve` → http://127.0.0.1:8090/
 - Boutons, formulaires, feedback, marketing, interactions JS
 - Snippets d’intégration
 
+### Références gel
+
+| Version | Dossier | Rôle |
+|---------|---------|------|
+| **1.5** | `examples/playground-v15/` | Baseline gelée (contrat 1.5) |
+| **1.6** | `examples/playground-v16/` | Motion opt-in (**toggle on/off**) + direction — hub + `motion.html` — [`ADR-001`](./v1.6/ADR-001-nova-css-1-6.md) |
+
+Le showcase bac `design-frontend-nova/examples/` (mélange libre) = **labo présentation**, pas le contrat playground.
+
 ## Intégration site astral-php.dev
 
 Destination doc dédiée (entrée « Nova » / « Nova Lab »), sans remplacer l’identité du site.

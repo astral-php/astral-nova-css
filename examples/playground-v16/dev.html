@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="dev" data-nova-mode="light" data-pg-force-univers>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS v1.6 — univers dev (docs / framework) avec hero code.">
+  <title>Univers Dev — Nova playground v1.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=16-hero-gutter">
+  <link rel="stylesheet" href="/packages/astral-nova-icons/dist/nova-icons.css">
+  <link rel="stylesheet" href="./playground.css?v=16-hero-gutter">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./dev.html" aria-current="page">Dev</a>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./cms.html">CMS</a>
+        <a href="./admin-dev.html">Admin Dev</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev" selected>Dev</option>
+          <option value="swiss-minimal-light">Swiss</option>
+          <option value="editorial-dark">Editorial</option>
+          <option value="saas-tech-modern">Tech</option>
+          <option value="warm-atelier-light">Atelier</option>
+        </select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="light" selected>Clair</option>
+          <option value="dark">Sombre</option>
+          <option value="system">Système</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Direction : tokens + composants Nova — pas un clone de la maquette site -->
+    <section class="nova-hero nova-hero--code">
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <p class="nova-eyebrow">Univers · <code>data-nova-univers="dev"</code></p>
+          <h1 class="nova-display">Développer avec une architecture claire.</h1>
+          <p class="nova-lead">Bootstrap explicite, composants tokenisés, même contrat visuel du lab à la production.</p>
+          <div class="nova-hero-actions">
+            <a class="nova-btn nova-btn-primary" href="./composants.html">Lab composants</a>
+            <a class="nova-btn nova-btn-outline" href="#composants-dev">Voir sous Dev</a>
+          </div>
+          <div class="nova-hero-specs">
+            <span>MVC explicite</span>
+            <span>Composants découplés</span>
+            <span>Licence MIT</span>
+          </div>
+        </div>
+        <div class="nova-hero-visual">
+          <div class="nova-code-window nova-code-window--compact" aria-label="Exemple de bootstrap">
+            <div class="nova-code-window__bar">
+              <div class="nova-code-window__dots" aria-hidden="true">
+                <span class="nova-code-window__dot nova-code-window__dot--red"></span>
+                <span class="nova-code-window__dot nova-code-window__dot--amber"></span>
+                <span class="nova-code-window__dot nova-code-window__dot--green"></span>
+              </div>
+              <span class="nova-code-window__title">public/index.php</span>
+            </div>
+            <div class="nova-code-window__body">
+              <pre class="nova-code-window__pre"><code><span class="nova-code-window__kw">&lt;?php</span>
+
+<span class="nova-code-window__kw">use</span> Astral\Core\<span class="nova-code-window__type">Application</span>;
+
+<span class="nova-code-window__com">// Initialisation explicite</span>
+$app = <span class="nova-code-window__type">Application</span>::<span class="nova-code-window__fn">create</span>(dirname(__DIR__));
+$app-&gt;<span class="nova-code-window__fn">run</span>();</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section" id="composants-dev">
+      <div class="pg-container">
+        <p class="pg-eyebrow">Sous le thème Dev</p>
+        <h2 class="pg-heading">Composants Nova adaptés</h2>
+        <p class="pg-prose">Même HTML qu’ailleurs dans le lab — seuls les tokens `--nova-*` changent.</p>
+
+        <div class="pg-lab-demo" style="margin-top:1.5rem">
+          <h3 class="pg-lab-demo h3" style="margin:0 0 .75rem;font-size:1rem">Actions</h3>
+          <div class="pg-lab-row">
+            <button class="nova-btn nova-btn-primary" type="button">Primary</button>
+            <button class="nova-btn nova-btn-secondary" type="button">Secondary</button>
+            <button class="nova-btn nova-btn-outline" type="button">Outline</button>
+            <button class="nova-btn nova-btn-primary" type="button">Docs <span class="nova-count">3</span></button>
+            <span class="nova-badge">Stable</span>
+            <span class="nova-badge nova-badge-info">PHP 8.3+</span>
+          </div>
+        </div>
+
+        <div class="pg-lab-grid pg-lab-grid--2" style="margin-top:1.25rem">
+          <div class="pg-lab-demo">
+            <h3 style="margin:0 0 .75rem;font-size:1rem">Formulaire</h3>
+            <div class="nova-form-group">
+              <label class="nova-label" for="dev-email">E-mail</label>
+              <input class="nova-input" id="dev-email" type="email" placeholder="vous@exemple.dev">
+              <span class="nova-help">Focus ring = primary indigo du thème.</span>
+            </div>
+            <div class="nova-cli" style="margin-top:1rem" aria-label="Commande CLI">
+              <span class="nova-cli__prompt">$</span>
+              <code>composer create-project astral/starter</code>
+            </div>
+          </div>
+          <div class="pg-lab-demo">
+            <h3 style="margin:0 0 .75rem;font-size:1rem">Listes</h3>
+            <ul class="nova-list">
+              <li class="nova-list-item"><span class="nova-list-item__label">Packages</span><span class="nova-list-item__count">12</span></li>
+              <li class="nova-list-item nova-list-item--link"><a href="./composants.html#icons"><span class="nova-list-item__label">Icons</span><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-arrow-right"></use></svg></a></li>
+              <li class="nova-list-item nova-list-item--link"><a href="./cms.html"><span class="nova-list-item__label">Page CMS</span><span class="nova-list-item__count">1</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pg-lab-grid pg-lab-grid--3" style="margin-top:1.25rem">
+          <article class="nova-card">
+            <div class="nova-card-header"><strong>Card</strong></div>
+            <p class="nova-text-muted" style="margin:0">Surface papier Dev.</p>
+          </article>
+          <article class="nova-card nova-card--tinted">
+            <div class="nova-card-header"><strong>Tinted</strong></div>
+            <p class="nova-text-muted" style="margin:0">Primary soft indigo.</p>
+          </article>
+          <a class="nova-icon-card" href="./composants.html">
+            <div class="nova-icon-card__glyph"><svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-code"></use></svg></div>
+            <p class="nova-icon-card__title">Lab complet</p>
+            <p class="nova-icon-card__text">Tous les motifs sous n’importe quel univers.</p>
+          </a>
+        </div>
+
+        <div class="nova-alert nova-alert-info" role="status" style="margin-top:1.25rem">
+          Astuce maquette : choisissez <strong>Dev</strong> dans le sélecteur, ouvrez le lab — chaque composant suit déjà ce thème.
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container">
+        <div class="nova-cta-band">
+          <div>
+            <h3 class="nova-cta-band__title">Même contrat partout</h3>
+            <p class="nova-cta-band__text"><code>data-nova-univers="dev"</code> · clair/sombre · composants `--nova-*`.</p>
+          </div>
+          <div class="nova-cta-band__actions">
+            <a class="nova-btn nova-btn-primary" href="./admin-dev.html">Admin Dev</a>
+            <a class="nova-btn nova-btn-outline" href="./composants.html">Lab</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nova-footer nova-footer--stacked">
+    <div class="nova-footer-inner">
+      <div class="nova-footer__top">
+        <a class="nova-footer-brand" href="./index.html">Nova · Dev</a>
+        <nav class="nova-footer-nav" aria-label="Pied de page">
+          <a href="./admin-dev.html">Admin Dev</a>
+          <a href="./composants.html">Composants</a>
+          <a href="./index.html">Index</a>
+        </nav>
+      </div>
+      <div class="nova-footer__bottom">
+        <p class="nova-footer-copy">&copy; 2026 Astral PHP — univers Dev (direction visuelle, pas clone de maquette).</p>
+        <span class="nova-footer-note">Inspiration : exemple-astral-php-website</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./playground.js?v=16-atelier"></script>
+</body>
+</html>

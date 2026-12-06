@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="swiss-minimal-light" data-nova-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accueil — Nova playground v1.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=16-hero-gutter">
+  <link rel="stylesheet" href="./playground.css?v=16-hero-gutter">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./accueil.html">Nova</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./accueil.html" aria-current="page">Accueil</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./cms.html">CMS</a>
+        <a href="./tarifs.html">Tarifs</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="swiss-minimal-light">Swiss</option>
+          <option value="editorial-dark">Editorial</option>
+          <option value="saas-tech-modern">Tech</option>
+          <option value="warm-atelier-light">Atelier</option>
+        </select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="light">Clair</option>
+          <option value="dark">Sombre</option>
+          <option value="system">Système</option>
+        </select>
+        <a class="nova-btn nova-btn-primary nova-btn-sm" href="./contact.html">Essayer</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nova-hero nova-hero--mark">
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <p class="nova-eyebrow">Astral Nova CSS · v1.6</p>
+          <h1 class="nova-display">Un design system qui change de voix, pas de contrat.</h1>
+          <p class="nova-lead">Quatre univers. Les mêmes tokens `--nova-*`. Basculez ci-dessus et regardez typo, surfaces et accent suivre le thème.</p>
+          <div class="nova-hero-actions">
+            <a class="nova-btn nova-btn-primary nova-btn-lg" href="#univers">Voir les univers</a>
+            <a class="nova-btn nova-btn-outline" href="./admin.html">Espace admin</a>
+          </div>
+        </div>
+        <div class="nova-hero-visual" data-pg-hero-mark></div>
+      </div>
+    </section>
+
+    <section class="pg-section" id="univers">
+      <div class="pg-container pg-split">
+        <div>
+          <p class="pg-eyebrow">Direction</p>
+          <h2 class="pg-heading">Ce que le thème porte.</h2>
+          <p class="pg-prose">Pas une grille de cartes numérotées : une hiérarchie éditoriale, du blanc négatif, et des accents dérivés en `color-mix`.</p>
+        </div>
+        <ul class="pg-rail">
+          <li>
+            <h3>Editorial</h3>
+            <p>Serif Instrument, or brossé, fond charbon — lecture longue, studio, agence.</p>
+          </li>
+          <li>
+            <h3>Swiss</h3>
+            <p>Angles nets, rouge signal, surfaces froides — conseil, architecture, B2B.</p>
+          </li>
+          <li>
+            <h3>Tech</h3>
+            <p>Space Grotesk, cyan produit, densités SaaS — dashboard et landing produit.</p>
+          </li>
+          <li>
+            <h3>Atelier</h3>
+            <p>Fraunces chaleureux, terre cuite — e-com, culture, hospitalité.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pg-section" id="cas">
+      <div class="pg-container">
+        <p class="pg-eyebrow">Cas d’usage</p>
+        <h2 class="pg-heading">Surfaces réelles, pas une planche générique.</h2>
+        <article class="pg-feature">
+          <div>
+            <p class="pg-feature-meta">Marketing</p>
+            <h3>Landing et pages de contenu</h3>
+            <p>Hero asymétrique, CTA 
+ova-cta-band`, typo fluide — le même shell sur chaque univers.</p>
+          </div>
+          <a class="nova-btn nova-btn-outline" href="./tarifs.html">Tarifs</a>
+        </article>
+        <article class="pg-feature">
+          <div>
+            <p class="pg-feature-meta">Données</p>
+            <h3>Catalogue filtrable</h3>
+            <p>Liste éditoriale + table — pas une mosaïque de cards clones.</p>
+          </div>
+          <a class="nova-btn nova-btn-outline" href="./catalogue.html">Catalogue</a>
+        </article>
+        <article class="pg-feature">
+          <div>
+            <p class="pg-feature-meta">Produit</p>
+            <h3>Admin shell</h3>
+            <p>Sidebar Nova, métriques tabulaires, formulaires focus v1.6.</p>
+          </div>
+          <a class="nova-btn nova-btn-outline" href="./admin.html">Admin</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container">
+        <div class="nova-cta-band">
+          <div>
+            <h3 class="nova-cta-band__title">Prochaine étape</h3>
+            <p class="nova-cta-band__text">Activer un univers sur `<html>` puis valider clair / sombre. Les apps 1.x restent sur `data-nova-theme` seul.</p>
+          </div>
+          <div class="nova-cta-band__actions">
+            <a class="nova-btn nova-btn-primary" href="./contact.html">Contact</a>
+            <a class="nova-btn nova-btn-outline" href="./index.html">Index</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pg-footer">
+    <div class="pg-container pg-footer-row">
+      <span>Nova CSS v1.6 · playground thématique</span>
+      <nav class="pg-cluster" aria-label="Pied de page">
+        <a href="./index.html">Index</a>
+        <a href="/">Hub</a>
+        <a href="/packages/astral-nova-css/docs/v1.6/NAMING.md">NAMING</a>
+      </nav>
+    </div>
+  </footer>
+  <script type="module" src="./playground.js?v=16-atelier"></script>
+</body>
+</html>

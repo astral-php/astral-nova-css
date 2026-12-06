@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="editorial-dark" data-nova-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS v1.6 — page blog (liste + article).">
+  <title>Blog — Nova playground v1.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=16-hero-gutter">
+  <link rel="stylesheet" href="/packages/astral-nova-icons/dist/nova-icons.css">
+  <link rel="stylesheet" href="./playground.css?v=16-hero-gutter">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./blog.html" aria-current="page">Blog</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./cms.html">CMS</a>
+        <a href="./tarifs.html">Tarifs</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="editorial-dark" selected>Editorial</option>
+          <option value="swiss-minimal-light">Swiss</option>
+          <option value="saas-tech-modern">Tech</option>
+          <option value="warm-atelier-light">Atelier</option>
+        </select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="dark" selected>Sombre</option>
+          <option value="light">Clair</option>
+          <option value="system">Système</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section
+      class="nova-hero nova-hero--cover"
+      style="--nova-hero-image: url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&amp;fit=crop&amp;w=1600&amp;q=80'); --nova-hero-position: center 40%"
+    >
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <p class="nova-eyebrow">Page · Blog</p>
+          <h1 class="nova-display">Écrire pour le thème, pas contre lui.</h1>
+          <p class="nova-lead">Hero image + prose + grilles d’articles — basculez l’univers pour valider lecture longue et contrastes.</p>
+          <div class="nova-hero-actions">
+            <a class="nova-btn nova-btn-primary" href="#articles">Derniers articles</a>
+            <a class="nova-btn nova-btn-outline" href="./composants.html#hero">Voir le motif hero</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section" id="articles">
+      <div class="pg-container">
+        <p class="pg-eyebrow">Liste</p>
+        <h2 class="pg-heading">Articles récents</h2>
+        <div class="pg-post-grid" style="margin-top:1.5rem">
+          <a class="pg-post-card" href="#article">
+            <div class="pg-post-card__media" style="background-image:url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&amp;fit=crop&amp;w=800&amp;q=70')"></div>
+            <span class="nova-badge">Design</span>
+            <h3>Tokens `--nova-*` en production</h3>
+            <p>Comment un blog Astral hérite des univers sans CSS métier.</p>
+          </a>
+          <a class="pg-post-card" href="#article">
+            <div class="pg-post-card__media" style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=70')"></div>
+            <span class="nova-badge nova-badge-info">DX</span>
+            <h3>Playground comme brief maquette</h3>
+            <p>Une page type pour chaque intention : blog, shop, cms.</p>
+          </a>
+          <a class="pg-post-card" href="#article">
+            <div class="pg-post-card__media" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=800&amp;q=70')"></div>
+            <span class="nova-badge nova-badge-success">Guide</span>
+            <h3>Listes et compteurs utiles</h3>
+            <p>`nova-list-item` + compteurs pour archives et tags.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section" id="article">
+      <div class="pg-container pg-cms-layout">
+        <article class="nova-prose">
+          <p class="pg-eyebrow">Article</p>
+          <h2 style="margin-top:0">Un article, une colonne de lecture.</h2>
+          <p>Le motif <code>nova-prose</code> borne la mesure typographique. Les accents viennent du thème ; le contenu reste neutre.</p>
+          <p>Utilisez cette page pour valider : titre display, lead, liens, listes, et le footer copyright sous chaque univers.</p>
+          <h3>Ce que la maquette doit reprendre</h3>
+          <ul>
+            <li>Hero cover avec image + overlay contrasté</li>
+            <li>Grille d’articles (pas une mosaïque de cards clones)</li>
+            <li>Colonne prose + aside listes</li>
+          </ul>
+          <p><a class="nova-icon-link" href="./composants.html#listes">Voir les listes Nova <svg class="nova-icon" aria-hidden="true"><use href="/packages/astral-nova-icons/dist/icons.svg#nova-icon-arrow-right"></use></svg></a></p>
+        </article>
+        <aside class="pg-cms-aside" aria-label="Archives">
+          <div>
+            <p class="pg-eyebrow">Catégories</p>
+            <ul class="nova-list">
+              <li class="nova-list-item"><span class="nova-list-item__label">Design</span><span class="nova-list-item__count">12</span></li>
+              <li class="nova-list-item nova-list-item--link"><a href="#articles"><span class="nova-list-item__label">DX</span><span class="nova-list-item__count">8</span></a></li>
+              <li class="nova-list-item"><span class="nova-list-item__label">Guides</span><span class="nova-list-item__count">5</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="pg-eyebrow">À lire</p>
+            <ul class="nova-list nova-list--flush">
+              <li class="nova-list-item nova-list-item--link"><a href="#articles">Tokens en prod</a></li>
+              <li class="nova-list-item nova-list-item--link"><a href="#articles">Brief playground</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nova-footer nova-footer--stacked">
+    <div class="nova-footer-inner">
+      <div class="nova-footer__top">
+        <a class="nova-footer-brand" href="./index.html">Nova CSS</a>
+        <nav class="nova-footer-nav" aria-label="Pied de page">
+          <a href="./blog.html">Blog</a>
+          <a href="./shop.html">Shop</a>
+          <a href="./cms.html">CMS</a>
+          <a href="./composants.html">Composants</a>
+        </nav>
+      </div>
+      <div class="nova-footer__bottom">
+        <p class="nova-footer-copy">&copy; 2026 Astral PHP — Nova Design. Tous droits réservés.</p>
+        <a class="nova-icon-link" href="/packages/astral-nova-css/docs/v1.6/NAMING.md">NAMING</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./playground.js?v=16-atelier"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Astral Nova CSS 1.6 — Signatures directionnelles
+   Géométrie, typo, rythme, motion — SANS écraser le contrat couleur 1.5.
+   Univers → data-nova-univers · Palettes → data-nova-theme
+   ========================================================================== */
+
+/* --- Univers (8) ---------------------------------------------------------- */
+
+/* Atelier black — matière sombre mate, précision */
+[data-nova-univers="atelier-black"] {
+  --nova-display-tracking: -0.032em;
+  --nova-display-leading: 1.04;
+  --nova-measure: 62ch;
+  --nova-radius-sm: 2px;
+  --nova-radius-md: 4px;
+  --nova-radius-lg: 6px;
+  --nova-ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --nova-duration-reveal: 760ms;
+  --nova-duration-fast: 160ms;
+  --nova-motion-distance-md: 26px;
+  --nova-motion-duration-base: 620ms;
+  --nova-motion-duration-slow: 860ms;
+  --nova-motion-stagger-step: 75ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+  --nova-motion-spotlight-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Warm atelier light — papier minéral */
+[data-nova-univers="warm-atelier-light"] {
+  --nova-display-tracking: -0.025em;
+  --nova-display-leading: 1.08;
+  --nova-measure: 65ch;
+  --nova-radius-sm: 3px;
+  --nova-radius-md: 6px;
+  --nova-radius-lg: 10px;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nova-duration-reveal: 700ms;
+  --nova-duration-fast: 170ms;
+  --nova-motion-ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --nova-motion-duration-base: 520ms;
+  --nova-motion-spotlight-color: rgba(180, 130, 70, 0.08);
+}
+
+/* Editorial dark — rythme typographique ample */
+[data-nova-univers="editorial-dark"] {
+  --nova-display-tracking: -0.02em;
+  --nova-display-leading: 1.06;
+  --nova-body-leading: 1.72;
+  --nova-measure: 68ch;
+  --nova-radius-sm: 0px;
+  --nova-radius-md: 2px;
+  --nova-radius-lg: 4px;
+  --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nova-duration-reveal: 820ms;
+  --nova-motion-distance-md: 26px;
+  --nova-motion-duration-base: 620ms;
+  --nova-motion-duration-slow: 860ms;
+  --nova-motion-stagger-step: 75ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+}
+
+/* Swiss minimal light — grille internationale */
+[data-nova-univers="swiss-minimal-light"] {
+  --nova-display-tracking: -0.035em;
+  --nova-display-leading: 1.02;
+  --nova-body-leading: 1.56;
+  --nova-measure: 64ch;
+  --nova-radius-sm: 0px;
+  --nova-radius-md: 0px;
+  --nova-radius-lg: 2px;
+  --nova-ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --nova-duration-fast: 130ms;
+  --nova-duration-reveal: 480ms;
+  --nova-motion-distance-md: 14px;
+  --nova-motion-duration-base: 380ms;
+  --nova-motion-duration-slow: 540ms;
+  --nova-motion-stagger-step: 45ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+  --nova-motion-spotlight-color: rgba(15, 23, 42, 0.05);
+}
+
+/* Dev — réponse sèche, lisibilité outil */
+[data-nova-univers="dev"] {
+  --nova-display-tracking: -0.026em;
+  --nova-display-leading: 1.08;
+  --nova-body-leading: 1.58;
+  --nova-measure: 70ch;
+  --nova-radius-sm: 4px;
+  --nova-radius-md: 6px;
+  --nova-radius-lg: 8px;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nova-duration-fast: 120ms;
+  --nova-duration-reveal: 420ms;
+  --nova-motion-distance-md: 14px;
+  --nova-motion-duration-base: 380ms;
+  --nova-motion-duration-slow: 540ms;
+  --nova-motion-stagger-step: 45ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+  --nova-motion-spotlight-color: rgba(15, 23, 42, 0.05);
+}
+
+/* SaaS tech modern — clarté produit */
+[data-nova-univers="saas-tech-modern"] {
+  --nova-display-tracking: -0.03em;
+  --nova-display-leading: 1.06;
+  --nova-measure: 65ch;
+  --nova-radius-sm: 6px;
+  --nova-radius-md: 10px;
+  --nova-radius-lg: 14px;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nova-duration-reveal: 560ms;
+  --nova-motion-distance-md: 14px;
+  --nova-motion-duration-base: 380ms;
+  --nova-motion-stagger-step: 45ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+}
+
+/* Premium — contraste profond, inertie posée */
+[data-nova-univers="premium"] {
+  --nova-display-tracking: -0.032em;
+  --nova-display-leading: 1.05;
+  --nova-measure: 64ch;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nova-duration-reveal: 720ms;
+  --nova-motion-distance-md: 26px;
+  --nova-motion-duration-base: 620ms;
+  --nova-motion-duration-slow: 860ms;
+  --nova-motion-stagger-step: 75ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+  --nova-motion-spotlight-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Family — formes organiques, rythme accueillant */
+[data-nova-univers="family"] {
+  --nova-display-tracking: -0.02em;
+  --nova-display-leading: 1.12;
+  --nova-body-leading: 1.65;
+  --nova-measure: 62ch;
+  --nova-radius-sm: 10px;
+  --nova-radius-md: 16px;
+  --nova-radius-lg: 24px;
+  --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nova-duration-reveal: 620ms;
+  --nova-motion-ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --nova-motion-duration-base: 520ms;
+  --nova-motion-spotlight-color: rgba(180, 130, 70, 0.08);
+}
+
+/* Canvas pale (attribut canvas, pas un univers) */
+[data-nova-canvas="pale"] {
+  --nova-display-tracking: -0.024em;
+  --nova-display-leading: 1.08;
+  --nova-measure: 65ch;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nova-duration-reveal: 640ms;
+  --nova-motion-duration-base: 560ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+}
+
+/* --- Palettes (7) — modulateurs direction seuls (pas de rewrite couleur) --- */
+
+[data-nova-theme="white"] {
+  --nova-display-tracking: -0.022em;
+  --nova-duration-reveal: 580ms;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-nova-theme="blue"] {
+  --nova-display-tracking: -0.028em;
+  --nova-duration-reveal: 560ms;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-nova-theme="green"] {
+  --nova-display-tracking: -0.024em;
+  --nova-duration-reveal: 600ms;
+  --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-nova-theme="indigo"] {
+  --nova-display-tracking: -0.03em;
+  --nova-duration-reveal: 640ms;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-nova-theme="maroon-light"] {
+  --nova-display-tracking: -0.02em;
+  --nova-duration-reveal: 680ms;
+  --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-nova-theme="orange"] {
+  --nova-display-tracking: -0.026em;
+  --nova-duration-reveal: 540ms;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-nova-theme="red"] {
+  --nova-display-tracking: -0.028em;
+  --nova-duration-reveal: 520ms;
+  --nova-ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+}

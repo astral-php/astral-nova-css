@@ -1,7 +1,7 @@
 {
   "name": "@astral-php/nova-css",
-  "version": "1.5.0",
-  "description": "Framework-agnostic CSS design system, semantic themes and optional native JavaScript behaviors for Astral applications.",
+  "version": "1.6.0",
+  "description": "Framework-agnostic CSS design system, semantic themes, optional motion opt-in and native JavaScript behaviors for Astral applications.",
   "license": "MIT",
   "type": "module",
   "files": [
@@ -20,6 +20,12 @@
     "./nova.min.css": "./dist/nova.min.css",
     "./nova.iife.js": "./dist/nova.iife.js",
     "./nova.iife.min.js": "./dist/nova.iife.min.js",
+    "./nova-motion.css": "./dist/nova-motion.css",
+    "./nova-motion.min.css": "./dist/nova-motion.min.css",
+    "./nova-motion.iife.js": "./dist/nova-motion.iife.js",
+    "./nova-motion.iife.min.js": "./dist/nova-motion.iife.min.js",
+    "./motion": "./dist/nova-motion.min.css",
+    "./motion.js": "./dist/nova-motion.iife.min.js",
     "./javascript/iife": "./dist/nova.iife.min.js",
     "./core": "./src/core/index.css",
     "./themes": "./src/themes/index.css",
@@ -33,6 +39,7 @@
     "./javascript": "./src/javascript/index.js",
     "./javascript/components": "./src/javascript/components.js",
     "./javascript/theme": "./src/javascript/theme.js",
+    "./javascript/motion": "./src/javascript/motion.js",
     "./accessibility": "./src/core/accessibility.css"
   },
   "scripts": {
@@ -40,7 +47,9 @@
     "lint:css": "stylelint \"src/**/*.css\" --config .stylelintrc.json",
     "test": "node --test tests/**/*.test.js",
     "check:theme": "node scripts/check-theme.mjs",
-    "check": "npm run test && npm run build"
+    "check:motion": "node scripts/check-motion.mjs",
+    "check:direction": "node scripts/check-direction.mjs",
+    "check": "npm run check:theme && npm run check:motion && npm run check:direction && npm run test && npm run build"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

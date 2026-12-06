@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="swiss-minimal-light" data-nova-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Nova playground v1.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/nova.css?v=16-hero-gutter">
+  <link rel="stylesheet" href="./playground.css">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./accueil.html">Nova</a>
+      <button class="pg-menu-toggle" type="button" aria-expanded="false" aria-controls="pg-menu" data-pg-menu-toggle>Menu</button>
+      <nav class="pg-nav-links" id="pg-menu" aria-label="Navigation principale">
+        <a href="./composants.html">Composants</a>
+        <a href="./premium.html">Premium</a>
+        <a href="./accueil.html">Accueil</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./shop.html">Shop</a>
+        <a href="./cms.html">CMS</a>
+        <a href="./tarifs.html">Tarifs</a>
+        <a href="./admin.html">Admin</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-univers aria-label="Univers">
+          <option value="atelier-black">Atelier Black</option>
+          <option value="family">Family</option>
+          <option value="premium">Premium</option>
+          <option value="dev">Dev</option>
+          <option value="swiss-minimal-light">Swiss</option><option value="editorial-dark">Editorial</option><option value="saas-tech-modern">Tech</option><option value="warm-atelier-light">Atelier</option></select>
+        <select class="pg-select" data-pg-theme aria-label="Couleur" hidden>
+          <option value="indigo">Indigo</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="orange">Orange</option>
+          <option value="red">Red</option>
+          <option value="maroon-light">Maroon</option>
+          <option value="white">White</option>
+        </select>
+                <select class="pg-select" data-pg-canvas aria-label="Canvas" hidden>
+          <option value="brand">Fond teinté</option>
+          <option value="pale">Fond pâle</option>
+        </select>
+        <select class="pg-select" data-pg-mode aria-label="Mode"><option value="light">Clair</option><option value="dark">Sombre</option><option value="system">Système</option></select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nova-hero nova-hero--mark">
+      <div class="nova-hero-inner">
+        <div class="nova-hero-copy">
+          <nav class="pg-crumb" aria-label="Fil d’Ariane">
+            <a href="./accueil.html">Accueil</a><span>/</span><span aria-current="page">Contact</span>
+          </nav>
+          <p class="nova-eyebrow">Écrire</p>
+          <h1 class="nova-display">Une question sur Nova v1.6.</h1>
+          <p class="nova-lead">Formulaire token-driven : focus ring, bordure forte au survol, toast local — aucun envoi réseau.</p>
+        </div>
+        <div class="nova-hero-visual" data-pg-hero-mark></div>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container pg-split">
+        <div>
+          <blockquote class="pg-quote">
+            Les champs héritent du thème actif. Changez d’univers pour vérifier contraste et focus.
+            <footer>— Smoke playground</footer>
+          </blockquote>
+          <p class="pg-prose" style="margin-top:2rem">hello@astral-php.dev</p>
+        </div>
+        <form class="nova-stack" style="display:grid;gap:1rem" data-pg-form data-pg-success="Message valide (démo locale).">
+          <div class="nova-form-group">
+            <label class="nova-label" for="name">Nom</label>
+            <input class="nova-input" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="nova-form-group">
+            <label class="nova-label" for="email">E-mail</label>
+            <input class="nova-input" id="email" name="email" type="email" autocomplete="email" required>
+            <span class="nova-help">Réponse sous 48 h ouvrées (indicatif).</span>
+          </div>
+          <div class="nova-form-group">
+            <label class="nova-label" for="topic">Sujet</label>
+            <select class="nova-select" id="topic" name="topic" required>
+              <option value="" selected disabled>Choisir</option>
+              <option>Univers / thèmes</option>
+              <option>Icons</option>
+              <option>Adoption app</option>
+            </select>
+          </div>
+          <div class="nova-form-group">
+            <label class="nova-label" for="message">Message</label>
+            <textarea class="nova-textarea" id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button class="nova-btn nova-btn-primary nova-btn-lg" type="submit">Envoyer</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pg-footer">
+    <div class="pg-container pg-footer-row">
+      <a class="pg-brand" href="./accueil.html">Nova</a>
+      <a href="./index.html">Index</a>
+    </div>
+  </footer>
+  <div class="pg-toast" data-pg-toast role="status" aria-live="polite"></div>
+  <script type="module" src="./playground.js?v=16-atelier"></script>
+</body>
+</html>
