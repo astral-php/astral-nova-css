@@ -1672,6 +1672,79 @@
     --nova-surface-mode: raw;
     --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 74%, transparent);
     --nova-glass-border: color-mix(in oklch, var(--nova-surface) 68%, transparent);
+    --nova-glass-blur: blur(22px) saturate(185%);
+    --nova-shadow-elevated: 0 4px 20px color-mix(in oklch, var(--nova-text) 8%, transparent),
+    0 1px 2px color-mix(in oklch, var(--nova-text) 6%, transparent);
+    --nova-shadow-floating: 0 18px 44px color-mix(in oklch, var(--nova-text) 14%, transparent),
+    0 2px 6px color-mix(in oklch, var(--nova-text) 8%, transparent);
+    --nova-backdrop-scrim: color-mix(in oklch, var(--nova-text) 32%, transparent);
+    --nova-surface-grouped: var(--nova-surface-hover);
+    --nova-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+    --nova-duration-fast: .12s;
+    --nova-duration-normal: .26s;
+  }
+
+  [data-nova-univers="apple-design"][data-nova-mode="dark"] {
+    --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 72%, transparent);
+    --nova-glass-border: color-mix(in oklch, var(--nova-primary) 22%, transparent);
+    --nova-shadow-elevated: 0 8px 28px oklch(0% none none / .45),
+    inset 0 1px 0 oklch(100% 5.96046e-8 none / .06);
+    --nova-shadow-floating: 0 24px 60px oklch(0% none none / .68),
+    inset 0 1px 0 oklch(100% 5.96046e-8 none / .1);
+    --nova-backdrop-scrim: oklch(9.19558% .0228992 280.915 / .65);
+  }
+
+  [data-nova-univers="apple-design"] .nova-card {
+    background: var(--nova-surface-elevated, var(--nova-surface));
+    border: 1px solid var(--nova-border);
+    border-radius: var(--nova-radius-xl);
+    box-shadow: var(--nova-shadow-elevated);
+    transition: transform var(--nova-duration-normal, .26s) var(--nova-ease-out, ease),
+    border-color var(--nova-duration-normal, .26s) ease;
+    padding: 1.25rem;
+  }
+
+  [data-nova-univers="apple-design"] .nova-card--interactive {
+    cursor: pointer;
+  }
+
+  [data-nova-univers="apple-design"] .nova-card--interactive:hover {
+    border-color: var(--nova-border-strong);
+    transform: translateY(-2px);
+  }
+
+  [data-nova-univers="apple-design"] .nova-card--interactive:active {
+    transform: scale(.985);
+  }
+
+  [data-nova-univers="apple-design"] .nova-card-inner {
+    background: var(--nova-surface-grouped, var(--nova-surface-hover));
+    border-radius: var(--nova-radius-md);
+    margin-top: 1rem;
+    padding: 1rem;
+  }
+
+  [data-nova-univers="apple-design"] .nova-modal {
+    border: 1px solid var(--nova-glass-border);
+    border-radius: var(--nova-radius-xl);
+    background: var(--nova-glass-bg);
+    width: min(100% - 2rem, 28.75rem);
+    max-width: 28.75rem;
+    box-shadow: var(--nova-shadow-floating);
+    backdrop-filter: var(--nova-glass-blur);
+    color: var(--nova-text);
+    padding: 1.5rem;
+  }
+
+  [data-nova-univers="apple-design"] .nova-modal::backdrop {
+    background: var(--nova-backdrop-scrim);
+    backdrop-filter: blur(8px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-nova-univers="apple-design"] .nova-card--interactive:hover, [data-nova-univers="apple-design"] .nova-card--interactive:active {
+      transform: none;
+    }
   }
 
   [data-nova-univers="apple-design"]:not([data-nova-theme]) {

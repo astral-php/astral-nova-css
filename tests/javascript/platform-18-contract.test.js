@@ -42,4 +42,18 @@ test('1.8 apple-design blocks canvas pale and accepts alias', () => {
 
 test('1.8 playground apple demo exists', () => {
   assert.ok(existsSync('examples/playground-v16/apple-design.html'));
+  const demo = readFileSync('examples/playground-v16/apple-design.html', 'utf8');
+  assert.match(demo, /nova-card-inner/);
+  assert.match(demo, /nova-card--interactive/);
+  assert.match(demo, /nova-modal/);
+  assert.match(demo, /data-nova-modal-open/);
+});
+
+test('1.8 apple-design scopes card + modal glass', () => {
+  const css = readFileSync('src/themes/univers/apple-design.css', 'utf8');
+  assert.match(css, /\.nova-card-inner/);
+  assert.match(css, /\.nova-card--interactive/);
+  assert.match(css, /\.nova-modal/);
+  assert.match(css, /--nova-glass-blur/);
+  assert.match(css, /prefers-reduced-motion/);
 });

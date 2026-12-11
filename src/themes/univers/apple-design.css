@@ -13,9 +13,86 @@
   --nova-text-display: clamp(2rem, 3.4vw, 3rem);
   --nova-surface-mode: raw;
 
-  /* Matériau « glass » optionnel (opt-in classes) */
+  /* Matériau Liquid Glass + cartes concentriques (esquisse Apple → --nova-*) */
   --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 74%, transparent);
   --nova-glass-border: color-mix(in oklch, var(--nova-surface) 68%, transparent);
+  --nova-glass-blur: blur(22px) saturate(185%);
+  --nova-shadow-elevated: 0 4px 20px color-mix(in oklch, var(--nova-text) 8%, transparent),
+    0 1px 2px color-mix(in oklch, var(--nova-text) 6%, transparent);
+  --nova-shadow-floating: 0 18px 44px color-mix(in oklch, var(--nova-text) 14%, transparent),
+    0 2px 6px color-mix(in oklch, var(--nova-text) 8%, transparent);
+  --nova-backdrop-scrim: color-mix(in oklch, var(--nova-text) 32%, transparent);
+  --nova-surface-grouped: var(--nova-surface-hover);
+  --nova-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nova-duration-fast: 120ms;
+  --nova-duration-normal: 260ms;
+}
+
+[data-nova-univers="apple-design"][data-nova-mode="dark"] {
+  --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 72%, transparent);
+  --nova-glass-border: color-mix(in oklch, var(--nova-primary) 22%, transparent);
+  --nova-shadow-elevated: 0 8px 28px color-mix(in oklch, #000 45%, transparent),
+    inset 0 1px 0 color-mix(in oklch, #fff 6%, transparent);
+  --nova-shadow-floating: 0 24px 60px color-mix(in oklch, #000 68%, transparent),
+    inset 0 1px 0 color-mix(in oklch, #fff 10%, transparent);
+  --nova-backdrop-scrim: color-mix(in oklch, #020208 65%, transparent);
+}
+
+/* --- Cartes concentriques (externe xl / interne md) --- */
+[data-nova-univers="apple-design"] .nova-card {
+  padding: 1.25rem;
+  background: var(--nova-surface-elevated, var(--nova-surface));
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-xl);
+  box-shadow: var(--nova-shadow-elevated);
+  transition:
+    transform var(--nova-duration-normal, 260ms) var(--nova-ease-out, ease),
+    border-color var(--nova-duration-normal, 260ms) ease;
+}
+
+[data-nova-univers="apple-design"] .nova-card--interactive {
+  cursor: pointer;
+}
+
+[data-nova-univers="apple-design"] .nova-card--interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--nova-border-strong);
+}
+
+[data-nova-univers="apple-design"] .nova-card--interactive:active {
+  transform: scale(0.985);
+}
+
+[data-nova-univers="apple-design"] .nova-card-inner {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--nova-surface-grouped, var(--nova-surface-hover));
+  border-radius: var(--nova-radius-md);
+}
+
+/* --- Modale vitrée (dialog.nova-modal) --- */
+[data-nova-univers="apple-design"] .nova-modal {
+  width: min(100% - 2rem, 28.75rem);
+  max-width: 28.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--nova-glass-border);
+  border-radius: var(--nova-radius-xl);
+  background: var(--nova-glass-bg);
+  box-shadow: var(--nova-shadow-floating);
+  backdrop-filter: var(--nova-glass-blur);
+  color: var(--nova-text);
+}
+
+[data-nova-univers="apple-design"] .nova-modal::backdrop {
+  background: var(--nova-backdrop-scrim);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-nova-univers="apple-design"] .nova-card--interactive:hover,
+  [data-nova-univers="apple-design"] .nova-card--interactive:active {
+    transform: none;
+  }
 }
 
 /* Fallback si aucune palette cosmique */

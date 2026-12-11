@@ -3,6 +3,7 @@
 ## 1.8.0-dev — Directions plateforme (en cours)
 
 - **Vague Apple** : univers `apple-design` + palettes `nebula` / `aurora` / `supernova` (tokens `--nova-*`, esquisse `audit-1.6-1.8/themes/apple-theme/` adaptée).
+- **Composants Apple** : cartes concentriques (`.nova-card` / `.nova-card-inner` / `--interactive`) + modale vitrée (`.nova-modal` glass) scopées à l’univers.
 - Canvas pale bloqué · soft-harmonize opt-out · démo `apple-design.html`.
 - **Suite** : Fluent 2 · Material 3 (même méthode, pas merge brut).
 
