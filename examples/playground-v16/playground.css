@@ -1086,3 +1086,242 @@ body.pg-lab {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Commerce Editorial (impeccable / mode Nova) --- */
+
+.pg-ce-hero {
+  padding-block: clamp(3.5rem, 10vw, 7rem) clamp(2.5rem, 6vw, 4rem);
+  border-bottom: 1px solid var(--nova-border);
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in oklch, var(--nova-primary) 6%, var(--nova-background)) 0%,
+      var(--nova-background) 55%
+    );
+}
+
+.pg-ce-hero-inner {
+  max-width: 40rem;
+}
+
+.pg-ce-brand {
+  margin: 0 0 0.85rem;
+  font-family: var(--nova-font-display);
+  font-size: clamp(1.65rem, 1.2rem + 1.4vw, 2.35rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--nova-text);
+}
+
+.pg-ce-title {
+  margin: 0;
+  letter-spacing: var(--nova-display-tracking, -0.028em);
+  line-height: var(--nova-display-leading, 1.08);
+}
+
+.pg-ce-lede {
+  margin: 1rem 0 0;
+  max-width: var(--nova-measure, 58ch);
+  color: var(--nova-text-muted);
+}
+
+.pg-ce-body {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.pg-ce-section-head {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pg-ce-bento {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.25rem 1.5rem;
+}
+
+.pg-ce-feature {
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.pg-ce-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  padding-top: 0.15rem;
+  border-top: 1px solid var(--nova-border);
+}
+
+.pg-ce-media {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md, 0.5rem);
+  background: var(--nova-surface-hover);
+}
+
+.pg-ce-media--tall {
+  aspect-ratio: 4 / 5;
+  flex: 1;
+  min-height: 16rem;
+}
+
+.pg-ce-meta {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pg-ce-item-title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.pg-ce-price {
+  margin: 0.35rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-ce-sheet {
+  padding: 1.35rem 0 0;
+  border-top: 1px solid var(--nova-border);
+}
+
+@media (max-width: 720px) {
+  .pg-ce-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-ce-feature {
+    grid-row: auto;
+  }
+
+  .pg-ce-side {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* --- Industrial Precision --- */
+
+.pg-ip-hero {
+  padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3.25rem);
+  border-bottom: 1px solid var(--nova-border);
+  background: color-mix(in oklch, var(--nova-primary) 4%, var(--nova-background));
+}
+
+.pg-ip-hero-inner {
+  max-width: 38rem;
+}
+
+.pg-ip-brand {
+  margin: 0 0 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nova-primary);
+}
+
+.pg-ip-lede {
+  margin: 0.85rem 0 0;
+  max-width: var(--nova-measure, 68ch);
+  color: var(--nova-text-muted);
+}
+
+.pg-ip-body {
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+  gap: 1.75rem;
+}
+
+.pg-ip-sheet {
+  padding-top: 0.25rem;
+}
+
+.pg-ip-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-md, 0.25rem);
+}
+
+.pg-ip-table-wrap .nova-table {
+  margin: 0;
+}
+
+/* --- Coastal Living --- */
+
+.pg-cl-hero {
+  padding-block: clamp(3.75rem, 11vw, 7.5rem) clamp(2.75rem, 6vw, 4.5rem);
+  border-bottom: 1px solid var(--nova-border);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--nova-primary) 8%, var(--nova-background)) 0%,
+      var(--nova-background) 70%
+    );
+}
+
+.pg-cl-hero-inner {
+  max-width: 42rem;
+}
+
+.pg-cl-brand {
+  margin: 0 0 0.9rem;
+  font-family: var(--nova-font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.pg-cl-lede {
+  margin: 1rem 0 0;
+  max-width: var(--nova-measure, 60ch);
+  color: var(--nova-text-muted);
+}
+
+.pg-cl-body {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.pg-cl-villa {
+  max-width: 36rem;
+}
+
+.pg-cl-gallery {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.85rem;
+  min-height: 18rem;
+}
+
+.pg-cl-shot {
+  border-radius: var(--nova-radius-lg, 1rem);
+  border: 1px solid var(--nova-border);
+  min-height: 8rem;
+}
+
+.pg-cl-shot--wide {
+  grid-row: 1 / span 2;
+  min-height: 16rem;
+}
+
+@media (max-width: 720px) {
+  .pg-cl-gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .pg-cl-shot--wide {
+    grid-row: auto;
+    aspect-ratio: 16 / 10;
+  }
+}

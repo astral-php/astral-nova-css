@@ -1269,7 +1269,7 @@
 
   [data-nova-univers="commerce-editorial"] {
     --nova-font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
-    --nova-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --nova-font-family: "Segoe UI", "Helvetica Neue", Helvetica, sans-serif;
     --nova-radius-sm: .25rem;
     --nova-radius-md: .5rem;
     --nova-radius-lg: .5rem;
@@ -1335,8 +1335,8 @@
   }
 
   [data-nova-univers="industrial-precision"] {
-    --nova-font-display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-    --nova-font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --nova-font-display: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+    --nova-font-family: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", sans-serif;
     --nova-radius-sm: .125rem;
     --nova-radius-md: .25rem;
     --nova-radius-lg: .375rem;
@@ -1403,7 +1403,7 @@
 
   [data-nova-univers="coastal-living"] {
     --nova-font-display: "Fraunces", Georgia, "Times New Roman", serif;
-    --nova-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --nova-font-family: "Segoe UI", "Helvetica Neue", Helvetica, sans-serif;
     --nova-radius-sm: .5rem;
     --nova-radius-md: .75rem;
     --nova-radius-lg: 1rem;

@@ -3,7 +3,9 @@
 
 [data-nova-univers="commerce-editorial"] {
   --nova-font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
-  --nova-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Corps nommé (anti-slop : pas system-ui / Inter seuls) */
+  --nova-font-family: "Segoe UI", "Helvetica Neue", Helvetica, sans-serif;
   --nova-radius-sm: 0.25rem;
   --nova-radius-md: 0.5rem;
   --nova-radius-lg: 0.5rem;

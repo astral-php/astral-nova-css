@@ -1,8 +1,8 @@
 /* Univers industrial-precision — typo compacte B2B (couleurs = data-nova-theme, ex. cobalt-steel). */
 
 [data-nova-univers="industrial-precision"] {
-  --nova-font-display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --nova-font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --nova-font-display: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+  --nova-font-family: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", sans-serif;
   --nova-radius-sm: 0.125rem;
   --nova-radius-md: 0.25rem;
   --nova-radius-lg: 0.375rem;

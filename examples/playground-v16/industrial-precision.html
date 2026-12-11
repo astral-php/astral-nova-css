@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nova CSS 1.7 — univers Industrial Precision × cobalt-steel.">
+  <meta name="description" content="Nova CSS 1.7 — Industrial Precision × cobalt-steel (impeccable).">
   <title>Industrial Precision — Nova playground v1.7</title>
-  <link rel="stylesheet" href="../../dist/nova.css?v=17-170">
-  <link rel="stylesheet" href="./playground.css?v=17-170">
+  <link rel="stylesheet" href="../../dist/nova.css?v=17-171">
+  <link rel="stylesheet" href="./playground.css?v=17-171">
 </head>
 <body class="pg">
   <a class="nova-skip-link" href="#main">Aller au contenu</a>
@@ -16,36 +16,56 @@
       <nav class="pg-nav-links" aria-label="Navigation">
         <a href="./univers.html">Univers</a>
         <a href="./composants.html">Composants</a>
+        <a href="./industrial-precision.html" aria-current="page">Industrial</a>
       </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="light" selected>Clair</option>
+          <option value="dark">Sombre</option>
+          <option value="system">Système</option>
+        </select>
+      </div>
     </div>
   </header>
-  <main id="main" class="pg-container nova-stack" style="padding-block:2rem;gap:2rem">
-    <header class="nova-stack" style="gap:.75rem">
-      <p class="nova-eyebrow">B2B · 1.7</p>
-      <h1 class="nova-display">Industrial Precision</h1>
-      <p class="nova-lead" style="max-width:40rem">Fiche technique, tableau de specs et devis — densité maîtrisée, chiffres tabulaires.</p>
-    </header>
 
-    <section class="nova-card nova-stack" style="gap:1rem;padding:1.25rem" aria-labelledby="spec">
-      <h2 id="spec" class="nova-heading" style="margin:0">Réf. AX-204 · Pompe centrifuge</h2>
-      <table class="nova-table">
-        <thead><tr><th>Paramètre</th><th>Valeur</th><th>Tolérance</th></tr></thead>
-        <tbody>
-          <tr><td>Débit</td><td>120 L/min</td><td>±2 %</td></tr>
-          <tr><td>Pression</td><td>6,5 bar</td><td>±0,2</td></tr>
-          <tr><td>Masse</td><td>18,4 kg</td><td>—</td></tr>
-        </tbody>
-      </table>
-      <div class="nova-cluster" style="gap:.75rem">
-        <button type="button" class="nova-btn nova-btn-primary">Demander un devis</button>
-        <button type="button" class="nova-btn nova-btn-secondary">PDF technique</button>
+  <main id="main">
+    <section class="pg-ip-hero" aria-labelledby="ip-brand">
+      <div class="pg-container pg-ip-hero-inner">
+        <p id="ip-brand" class="pg-ip-brand">Astral Industrial</p>
+        <h1 class="nova-display">Spécifications nettes. Zéro bruit.</h1>
+        <p class="nova-lead pg-ip-lede">Fiche technique B2B — cobalt-steel, chiffres tabulaires, densités maîtrisées.</p>
+        <div class="nova-cluster" style="gap:.75rem;margin-top:1.35rem">
+          <a class="nova-btn nova-btn-primary" href="#spec">Voir la fiche</a>
+          <button type="button" class="nova-btn nova-btn-outline">PDF technique</button>
+        </div>
       </div>
     </section>
 
-    <section class="nova-alert nova-alert--info" role="status">
-      <p style="margin:0">Disponibilité : 14 unités · délai atelier 12 jours ouvrés.</p>
-    </section>
+    <div class="pg-container nova-stack pg-ip-body">
+      <section class="pg-ip-sheet" aria-labelledby="spec">
+        <p class="nova-eyebrow" style="margin:0">Réf. AX-204</p>
+        <h2 id="spec" class="nova-heading" style="margin:.35rem 0 1rem">Pompe centrifuge</h2>
+        <div class="pg-ip-table-wrap">
+          <table class="nova-table">
+            <thead><tr><th>Paramètre</th><th>Valeur</th><th>Tolérance</th></tr></thead>
+            <tbody>
+              <tr><td>Débit</td><td>120 L/min</td><td>±2 %</td></tr>
+              <tr><td>Pression</td><td>6,5 bar</td><td>±0,2</td></tr>
+              <tr><td>Masse</td><td>18,4 kg</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="nova-cluster" style="gap:.75rem;margin-top:1.25rem">
+          <button type="button" class="nova-btn nova-btn-primary">Demander un devis</button>
+          <button type="button" class="nova-btn nova-btn-secondary">PDF technique</button>
+        </div>
+      </section>
+
+      <section class="nova-alert nova-alert--info" role="status">
+        <p style="margin:0">Disponibilité : 14 unités · délai atelier 12 jours ouvrés.</p>
+      </section>
+    </div>
   </main>
-  <script type="module" src="./playground.js?v=17-170"></script>
+  <script type="module" src="./playground.js?v=17-171"></script>
 </body>
 </html>

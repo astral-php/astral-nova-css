@@ -19,7 +19,7 @@ const STORAGE_THEME = 'nova-pg-theme';
 const STORAGE_CANVAS = 'nova-pg-canvas';
 const STORAGE_MOTION = 'nova-pg-motion';
 const DEFAULT_PALETTE = 'indigo';
-/** Accueil hub v1.6 — URL dossier (pas index.html) */
+/** Accueil hub v1.7 — URL dossier (pas index.html) */
 const HUB_HOME = './';
 
 const LAB_LABELS = {
@@ -135,7 +135,7 @@ function ensureThemeChrome() {
   document.body.classList.add('pg-hub-lab');
 
   const chromeHtml = `
-      <a class="nova-btn nova-btn-outline nova-btn-sm" href="${HUB_HOME}">← Accueil v1.6</a>
+      <a class="nova-btn nova-btn-outline nova-btn-sm" href="${HUB_HOME}">← Accueil v1.7</a>
       <a class="hub-labbar__title" data-pg-hub-title href="${HUB_HOME}">Thème</a>
       <nav class="hub-labbar__nav" aria-label="Section">
         <a class="hub-labbar__link" data-pg-nav-composants href="./composants.html">Composants</a>

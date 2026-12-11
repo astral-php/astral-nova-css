@@ -1,11 +1,14 @@
 # Changelog
 
-## 1.7.0-dev — Univers métier (en cours)
+## 1.7.0 — Univers métier (2026-12-11)
 
 - **Palettes** : `mineral`, `cobalt-steel`, `ocean`.
 - **Univers** : `commerce-editorial`, `industrial-precision`, `coastal-living` (+ alias `commerce` / `industrial` / `coastal`).
 - Signatures direction + registre JS · canvas pale bloqué · soft-harmonize opt-out identité.
-- Playground : `commerce-editorial.html`, `industrial-precision.html`, `coastal-living.html`.
+- Playground-v16 : hub **v1.7**, démos métier (bento / fiche / galerie), PRODUCT/DESIGN sous `docs/design/`.
+- Skills agents : `impeccable-design` (générique vs Nova), `professional-mockup-audit` ; croisés unslop / theme-create / ui-audit / design-system-audit.
+- Corps typo métier sans `system-ui` seul (anti-slop).
+- **Hors scope 1.7** : Apple / Fluent 2 / Material 3 → **1.8** (`audit-1.6-1.8/themes/`).
 
 ## 1.6.2 — Cascade & a11y (2026-12-11)
 

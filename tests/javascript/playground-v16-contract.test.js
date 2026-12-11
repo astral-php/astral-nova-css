@@ -13,7 +13,11 @@ describe('playground-v16 contract', () => {
     assert.match(hub, /data-pg-motion-toggle/);
     assert.match(hub, /motion\.html/);
     assert.match(hub, /direction\.html/);
-    assert.match(hub, /v1\.6/);
+    assert.match(hub, /v1\.7/);
+    assert.match(hub, /Univers métier/);
+    assert.ok(existsSync('examples/playground-v16/commerce-editorial.html'));
+    assert.ok(existsSync('examples/playground-v16/industrial-precision.html'));
+    assert.ok(existsSync('examples/playground-v16/coastal-living.html'));
 
     const motionPage = readFileSync('examples/playground-v16/motion.html', 'utf8');
     assert.match(motionPage, /data-nova-motion="on"/);

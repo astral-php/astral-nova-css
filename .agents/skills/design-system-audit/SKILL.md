@@ -16,6 +16,7 @@ description: >
 ## Sources de référence à charger
 - Pour les règles de séparation des responsabilités entre JavaScript et CSS : lire `references/js-css-coupling-rules.md`.
 - Pour la grille d'évaluation visuelle, typographique, chromatique, d'espacement et d'UX : lire `references/premium-design-checklist.md`.
+- Pour le craft anti-slop et la distinction **générique vs Nova** : skill voisin `impeccable-design/` (`SKILL.md`, `references/anti-slop-checklist.md` §0, rubriques). Pipeline thème : unslop → theme-create → impeccable → `ui-audit-polish` → (ce skill si audit ingénierie).
 
 ## Périmètre d'audit
 1. **Tokens, thèmes et variantes Nova Design** : variables CSS (`--nova-*` ou équivalents), thèmes/variantes (ex. *orange*, *maroon-light*, clair/sombre), cohérence des surfaces, bordures, ombres et rayons.

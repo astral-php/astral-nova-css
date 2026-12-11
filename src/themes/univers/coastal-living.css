@@ -2,7 +2,7 @@
 
 [data-nova-univers="coastal-living"] {
   --nova-font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --nova-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --nova-font-family: "Segoe UI", "Helvetica Neue", Helvetica, sans-serif;
   --nova-radius-sm: 0.5rem;
   --nova-radius-md: 0.75rem;
   --nova-radius-lg: 1rem;

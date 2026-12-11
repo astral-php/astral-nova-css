@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nova CSS 1.7 — univers Coastal Living × ocean.">
+  <meta name="description" content="Nova CSS 1.7 — Coastal Living × ocean (impeccable).">
   <title>Coastal Living — Nova playground v1.7</title>
-  <link rel="stylesheet" href="../../dist/nova.css?v=17-170">
-  <link rel="stylesheet" href="./playground.css?v=17-170">
+  <link rel="stylesheet" href="../../dist/nova.css?v=17-171">
+  <link rel="stylesheet" href="./playground.css?v=17-171">
 </head>
 <body class="pg">
   <a class="nova-skip-link" href="#main">Aller au contenu</a>
@@ -16,31 +16,46 @@
       <nav class="pg-nav-links" aria-label="Navigation">
         <a href="./univers.html">Univers</a>
         <a href="./composants.html">Composants</a>
+        <a href="./coastal-living.html" aria-current="page">Coastal</a>
       </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="light" selected>Clair</option>
+          <option value="dark">Sombre</option>
+          <option value="system">Système</option>
+        </select>
+      </div>
     </div>
   </header>
-  <main id="main" class="pg-container nova-stack" style="padding-block:2rem;gap:2rem">
-    <header class="nova-stack" style="gap:.75rem">
-      <p class="nova-eyebrow">Hospitality · 1.7</p>
-      <h1 class="nova-display">Coastal Living</h1>
-      <p class="nova-lead" style="max-width:38rem">Hébergement, galerie et réservation — rythme aéré, accents océan / sable.</p>
-    </header>
 
-    <section class="nova-hero nova-hero--cover" style="--nova-hero-image:linear-gradient(135deg,var(--nova-primary-soft),var(--nova-surface-hover));min-height:14rem;border-radius:var(--nova-radius-lg);overflow:hidden">
-      <div class="nova-hero-inner">
-        <p class="nova-eyebrow">Côte Atlantique</p>
-        <h2 class="nova-display" style="font-size:clamp(1.6rem,3vw,2.2rem)">Villa Horizon</h2>
-        <p>4 chambres · vue mer · 2–12 août</p>
-        <button type="button" class="nova-btn nova-btn-primary">Réserver</button>
+  <main id="main">
+    <section class="pg-cl-hero" aria-labelledby="cl-brand">
+      <div class="pg-container pg-cl-hero-inner">
+        <p id="cl-brand" class="pg-cl-brand">Horizon Côte</p>
+        <h1 class="nova-display">Lumière basse, marée haute.</h1>
+        <p class="nova-lead pg-cl-lede">Séjour hospitality — accents océan, rythme aéré, sans Motion.</p>
+        <div class="nova-cluster" style="gap:.75rem;margin-top:1.5rem">
+          <a class="nova-btn nova-btn-primary" href="#villa">Réserver</a>
+          <a class="nova-btn nova-btn-outline" href="#galerie">Galerie</a>
+        </div>
       </div>
     </section>
 
-    <section class="nova-grid" style="grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem" aria-label="Galerie">
-      <div class="nova-thumb" style="aspect-ratio:1;background:var(--nova-primary-soft);border-radius:var(--nova-radius-md)"></div>
-      <div class="nova-thumb" style="aspect-ratio:1;background:var(--nova-surface-hover);border-radius:var(--nova-radius-md)"></div>
-      <div class="nova-thumb" style="aspect-ratio:1;background:color-mix(in oklch,var(--nova-primary) 22%,transparent);border-radius:var(--nova-radius-md)"></div>
-    </section>
+    <div class="pg-container nova-stack pg-cl-body">
+      <section class="pg-cl-villa" aria-labelledby="villa">
+        <p class="nova-eyebrow" style="margin:0">Côte Atlantique</p>
+        <h2 id="villa" class="nova-heading" style="margin:.4rem 0 .65rem">Villa Horizon</h2>
+        <p class="nova-text-muted" style="margin:0;max-width:var(--nova-measure,60ch)">4 chambres · vue mer · 2–12 août. Lin, bois clair, ouverture plein sud.</p>
+        <button type="button" class="nova-btn nova-btn-primary" style="margin-top:1.15rem">Réserver ce séjour</button>
+      </section>
+
+      <section class="pg-cl-gallery" id="galerie" aria-label="Galerie">
+        <div class="pg-cl-shot pg-cl-shot--wide" style="background:var(--nova-primary-soft)" role="img" aria-label="Salon vue mer"></div>
+        <div class="pg-cl-shot" style="background:var(--nova-surface-hover)" role="img" aria-label="Terrasse"></div>
+        <div class="pg-cl-shot" style="background:color-mix(in oklch,var(--nova-primary) 22%,transparent)" role="img" aria-label="Chambre"></div>
+      </section>
+    </div>
   </main>
-  <script type="module" src="./playground.js?v=17-170"></script>
+  <script type="module" src="./playground.js?v=17-171"></script>
 </body>
 </html>
