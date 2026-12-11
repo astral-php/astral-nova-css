@@ -1,0 +1,74 @@
+/* Univers apple-design — typo / rythme HIG (couleurs = data-nova-theme nebula|aurora|supernova).
+   Usage : <html data-nova-univers="apple-design" data-nova-theme="nebula" data-nova-mode="light" data-nova-surface="raw"> */
+
+[data-nova-univers="apple-design"] {
+  --nova-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+  --nova-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+  --nova-radius-sm: 0.5rem;
+  --nova-radius-md: 0.75rem;
+  --nova-radius-lg: 1.125rem;
+  --nova-radius-xl: 1.5rem;
+  --nova-shadow-card: 0 4px 20px color-mix(in oklch, var(--nova-text, #0d0d16) 8%, transparent);
+  --nova-container-width: 72rem;
+  --nova-text-display: clamp(2rem, 3.4vw, 3rem);
+  --nova-surface-mode: raw;
+
+  /* Matériau « glass » optionnel (opt-in classes) */
+  --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 74%, transparent);
+  --nova-glass-border: color-mix(in oklch, var(--nova-surface) 68%, transparent);
+}
+
+/* Fallback si aucune palette cosmique */
+[data-nova-univers="apple-design"]:not([data-nova-theme]) {
+  color-scheme:light;
+  --nova-background: #f5f5f7;
+  --nova-surface: #fff;
+  --nova-surface-elevated: #fff;
+  --nova-surface-hover: #ededf4;
+  --nova-text: #1a1a24;
+  --nova-text-muted: #5c5c6e;
+  --nova-text-secondary: #5c5c6e;
+  --nova-primary: #5842f4;
+  --nova-primary-contrast: #fff;
+  --nova-primary-hover: #4731e0;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+  --nova-border: #d8d8e0;
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+  --nova-focus-ring: var(--nova-primary);
+  --nova-success: #248a3d;
+  --nova-warning: #b25000;
+  --nova-danger: #d70015;
+  --nova-danger-contrast: #fff;
+  --nova-info: #0284c7;
+  --nova-success-soft: #ecfdf3;
+  --nova-warning-soft: #fffaeb;
+  --nova-danger-soft: #fef3f2;
+  --nova-info-soft: #f0f9ff;
+}
+
+[data-nova-univers="apple-design"]:not([data-nova-theme])[data-nova-mode="dark"] {
+  color-scheme:dark;
+  --nova-background: #06060c;
+  --nova-surface: #14141f;
+  --nova-surface-elevated: #1e1e2e;
+  --nova-surface-hover: #1e1e2e;
+  --nova-text: #f0f0fa;
+  --nova-text-muted: #a8a8c0;
+  --nova-text-secondary: #a8a8c0;
+  --nova-primary: #818cf8;
+  --nova-primary-contrast: #070712;
+  --nova-primary-hover: #99a2ff;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 18%, transparent);
+  --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+  --nova-focus-ring: var(--nova-primary);
+  --nova-success: #32d74b;
+  --nova-warning: #ff9f0a;
+  --nova-danger: #ff453a;
+  --nova-danger-contrast: #070712;
+  --nova-info: #38bdf8;
+  --nova-success-soft: #123a2a;
+  --nova-warning-soft: #3b2b12;
+  --nova-danger-soft: #421d1b;
+  --nova-info-soft: #0c4a6e;
+}

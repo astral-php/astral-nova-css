@@ -1,0 +1,66 @@
+/* Palette aurora — émeraude / turquoise (Apple Design 1.8) */
+[data-nova-theme="aurora"] {
+  color-scheme:light;
+
+  --nova-primary: #0f766e;
+  --nova-primary-hover: #115e59;
+  --nova-primary-contrast: #fff;
+  --nova-background: #f5f5f7;
+  --nova-surface: #fff;
+  --nova-surface-hover: #e8f4f2;
+  --nova-surface-elevated: #fff;
+  --nova-text: #1a1a24;
+  --nova-text-muted: #5c5c6e;
+  --nova-text-secondary: #5c5c6e;
+  --nova-border: #d8d8e0;
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+  --nova-focus-ring: #0d9488;
+  --nova-success: #248a3d;
+  --nova-warning: #b25000;
+  --nova-danger: #d70015;
+  --nova-danger-contrast: #fff;
+  --nova-info: #2563eb;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+  --nova-success-soft: #ecfdf3;
+  --nova-warning-soft: #fffaeb;
+  --nova-danger-soft: #fef3f2;
+  --nova-info-soft: #eff6ff;
+  --nova-success-contrast: #14532d;
+  --nova-warning-contrast: #713f12;
+  --nova-info-contrast: #1e3a8a;
+  --nova-accent: var(--nova-primary);
+  --nova-gradient-cosmic: linear-gradient(135deg, #10b981 0%, #0d9488 50%, #2563eb 100%);
+}
+
+[data-nova-theme="aurora"][data-nova-mode="dark"] {
+  color-scheme:dark;
+
+  --nova-primary: #2dd4bf;
+  --nova-primary-hover: #5eead4;
+  --nova-primary-contrast: #041311;
+  --nova-background: #06060c;
+  --nova-surface: #14141f;
+  --nova-surface-hover: #1e1e2e;
+  --nova-surface-elevated: #1e1e2e;
+  --nova-text: #f0f0fa;
+  --nova-text-muted: #a8a8c0;
+  --nova-text-secondary: #a8a8c0;
+  --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+  --nova-focus-ring: #2dd4bf;
+  --nova-success: #32d74b;
+  --nova-warning: #ff9f0a;
+  --nova-danger: #ff453a;
+  --nova-danger-contrast: #041311;
+  --nova-info: #60a5fa;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 18%, transparent);
+  --nova-success-soft: #123a2a;
+  --nova-warning-soft: #3b2b12;
+  --nova-danger-soft: #421d1b;
+  --nova-info-soft: #1e3a5f;
+  --nova-success-contrast: #dcfce7;
+  --nova-warning-contrast: #fef3c7;
+  --nova-info-contrast: #dbeafe;
+  --nova-accent: var(--nova-primary);
+  --nova-gradient-cosmic: linear-gradient(135deg, #34d399 0%, #2dd4bf 50%, #60a5fa 100%);
+}

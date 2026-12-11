@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0-dev — Directions plateforme (en cours)
+
+- **Vague Apple** : univers `apple-design` + palettes `nebula` / `aurora` / `supernova` (tokens `--nova-*`, esquisse `audit-1.6-1.8/themes/apple-theme/` adaptée).
+- Canvas pale bloqué · soft-harmonize opt-out · démo `apple-design.html`.
+- **Suite** : Fluent 2 · Material 3 (même méthode, pas merge brut).
+
 ## 1.7.0 — Univers métier (2026-12-11)
 
 - **Palettes** : `mineral`, `cobalt-steel`, `ocean`.

@@ -7,6 +7,7 @@ test('theme module exposes the documented palette identifiers', async () => {
   for (const name of [
     'white', 'blue', 'maroon-light', 'red', 'indigo', 'orange', 'green',
     'mineral', 'cobalt-steel', 'ocean',
+    'nebula', 'aurora', 'supernova',
   ]) {
     assert.ok(source.includes(`'${name}'`));
   }
@@ -28,6 +29,7 @@ test('theme module exposes univers API with aliases', async () => {
   assert.ok(source.includes("'commerce-editorial'"));
   assert.ok(source.includes("'industrial-precision'"));
   assert.ok(source.includes("'coastal-living'"));
+  assert.ok(source.includes("'apple-design'"));
   assert.ok(source.includes('supportsCanvasPale'));
   assert.ok(source.includes('setCanvas'));
   assert.ok(source.includes('isPaletteUnivers'));

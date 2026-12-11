@@ -729,6 +729,198 @@
     --nova-accent: var(--nova-primary);
   }
 
+  [data-nova-theme="nebula"] {
+    color-scheme: light;
+    --nova-primary: #5842f4;
+    --nova-primary-hover: #4731e0;
+    --nova-primary-contrast: #fff;
+    --nova-background: #f5f5f7;
+    --nova-surface: #fff;
+    --nova-surface-hover: #ededf4;
+    --nova-surface-elevated: #fff;
+    --nova-text: #1a1a24;
+    --nova-text-muted: #5c5c6e;
+    --nova-text-secondary: #5c5c6e;
+    --nova-border: #d8d8e0;
+    --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+    --nova-focus-ring: #5842f4;
+    --nova-success: #248a3d;
+    --nova-warning: #b25000;
+    --nova-danger: #d70015;
+    --nova-danger-contrast: #fff;
+    --nova-info: #0284c7;
+    --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+    --nova-success-soft: #ecfdf3;
+    --nova-warning-soft: #fffaeb;
+    --nova-danger-soft: #fef3f2;
+    --nova-info-soft: #f0f9ff;
+    --nova-success-contrast: #14532d;
+    --nova-warning-contrast: #713f12;
+    --nova-info-contrast: #0c4a6e;
+    --nova-accent: var(--nova-primary);
+    --nova-gradient-cosmic: linear-gradient(135deg, #5842f4 0%, #0284c7 55%, #c026d3 100%);
+  }
+
+  [data-nova-theme="nebula"][data-nova-mode="dark"] {
+    color-scheme: dark;
+    --nova-primary: #818cf8;
+    --nova-primary-hover: #99a2ff;
+    --nova-primary-contrast: #070712;
+    --nova-background: #06060c;
+    --nova-surface: #14141f;
+    --nova-surface-hover: #1e1e2e;
+    --nova-surface-elevated: #1e1e2e;
+    --nova-text: #f0f0fa;
+    --nova-text-muted: #a8a8c0;
+    --nova-text-secondary: #a8a8c0;
+    --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
+    --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+    --nova-focus-ring: #818cf8;
+    --nova-success: #32d74b;
+    --nova-warning: #ff9f0a;
+    --nova-danger: #ff453a;
+    --nova-danger-contrast: #070712;
+    --nova-info: #38bdf8;
+    --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 18%, transparent);
+    --nova-success-soft: #123a2a;
+    --nova-warning-soft: #3b2b12;
+    --nova-danger-soft: #421d1b;
+    --nova-info-soft: #0c4a6e;
+    --nova-success-contrast: #dcfce7;
+    --nova-warning-contrast: #fef3c7;
+    --nova-info-contrast: #e0f2fe;
+    --nova-accent: var(--nova-primary);
+    --nova-gradient-cosmic: linear-gradient(135deg, #818cf8 0%, #38bdf8 55%, #e879f9 100%);
+  }
+
+  [data-nova-theme="aurora"] {
+    color-scheme: light;
+    --nova-primary: #0f766e;
+    --nova-primary-hover: #115e59;
+    --nova-primary-contrast: #fff;
+    --nova-background: #f5f5f7;
+    --nova-surface: #fff;
+    --nova-surface-hover: #e8f4f2;
+    --nova-surface-elevated: #fff;
+    --nova-text: #1a1a24;
+    --nova-text-muted: #5c5c6e;
+    --nova-text-secondary: #5c5c6e;
+    --nova-border: #d8d8e0;
+    --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+    --nova-focus-ring: #0d9488;
+    --nova-success: #248a3d;
+    --nova-warning: #b25000;
+    --nova-danger: #d70015;
+    --nova-danger-contrast: #fff;
+    --nova-info: #2563eb;
+    --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+    --nova-success-soft: #ecfdf3;
+    --nova-warning-soft: #fffaeb;
+    --nova-danger-soft: #fef3f2;
+    --nova-info-soft: #eff6ff;
+    --nova-success-contrast: #14532d;
+    --nova-warning-contrast: #713f12;
+    --nova-info-contrast: #1e3a8a;
+    --nova-accent: var(--nova-primary);
+    --nova-gradient-cosmic: linear-gradient(135deg, #10b981 0%, #0d9488 50%, #2563eb 100%);
+  }
+
+  [data-nova-theme="aurora"][data-nova-mode="dark"] {
+    color-scheme: dark;
+    --nova-primary: #2dd4bf;
+    --nova-primary-hover: #5eead4;
+    --nova-primary-contrast: #041311;
+    --nova-background: #06060c;
+    --nova-surface: #14141f;
+    --nova-surface-hover: #1e1e2e;
+    --nova-surface-elevated: #1e1e2e;
+    --nova-text: #f0f0fa;
+    --nova-text-muted: #a8a8c0;
+    --nova-text-secondary: #a8a8c0;
+    --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
+    --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+    --nova-focus-ring: #2dd4bf;
+    --nova-success: #32d74b;
+    --nova-warning: #ff9f0a;
+    --nova-danger: #ff453a;
+    --nova-danger-contrast: #041311;
+    --nova-info: #60a5fa;
+    --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 18%, transparent);
+    --nova-success-soft: #123a2a;
+    --nova-warning-soft: #3b2b12;
+    --nova-danger-soft: #421d1b;
+    --nova-info-soft: #1e3a5f;
+    --nova-success-contrast: #dcfce7;
+    --nova-warning-contrast: #fef3c7;
+    --nova-info-contrast: #dbeafe;
+    --nova-accent: var(--nova-primary);
+    --nova-gradient-cosmic: linear-gradient(135deg, #34d399 0%, #2dd4bf 50%, #60a5fa 100%);
+  }
+
+  [data-nova-theme="supernova"] {
+    color-scheme: light;
+    --nova-primary: #a21caf;
+    --nova-primary-hover: #86198f;
+    --nova-primary-contrast: #fff;
+    --nova-background: #f5f5f7;
+    --nova-surface: #fff;
+    --nova-surface-hover: #f7eef9;
+    --nova-surface-elevated: #fff;
+    --nova-text: #1a1a24;
+    --nova-text-muted: #5c5c6e;
+    --nova-text-secondary: #5c5c6e;
+    --nova-border: #d8d8e0;
+    --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+    --nova-focus-ring: #d946ef;
+    --nova-success: #248a3d;
+    --nova-warning: #b25000;
+    --nova-danger: #d70015;
+    --nova-danger-contrast: #fff;
+    --nova-info: #f97316;
+    --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+    --nova-success-soft: #ecfdf3;
+    --nova-warning-soft: #fffaeb;
+    --nova-danger-soft: #fef3f2;
+    --nova-info-soft: #fff7ed;
+    --nova-success-contrast: #14532d;
+    --nova-warning-contrast: #713f12;
+    --nova-info-contrast: #9a3412;
+    --nova-accent: var(--nova-primary);
+    --nova-gradient-cosmic: linear-gradient(135deg, #f97316 0%, #e11d48 52%, #d946ef 100%);
+  }
+
+  [data-nova-theme="supernova"][data-nova-mode="dark"] {
+    color-scheme: dark;
+    --nova-primary: #fb7185;
+    --nova-primary-hover: #fda4af;
+    --nova-primary-contrast: #160509;
+    --nova-background: #06060c;
+    --nova-surface: #14141f;
+    --nova-surface-hover: #1e1e2e;
+    --nova-surface-elevated: #1e1e2e;
+    --nova-text: #f0f0fa;
+    --nova-text-muted: #a8a8c0;
+    --nova-text-secondary: #a8a8c0;
+    --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
+    --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+    --nova-focus-ring: #fb7185;
+    --nova-success: #32d74b;
+    --nova-warning: #ff9f0a;
+    --nova-danger: #ff453a;
+    --nova-danger-contrast: #160509;
+    --nova-info: #fbbf24;
+    --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 18%, transparent);
+    --nova-success-soft: #123a2a;
+    --nova-warning-soft: #3b2b12;
+    --nova-danger-soft: #421d1b;
+    --nova-info-soft: #422006;
+    --nova-success-contrast: #dcfce7;
+    --nova-warning-contrast: #fef3c7;
+    --nova-info-contrast: #fef3c7;
+    --nova-accent: var(--nova-primary);
+    --nova-gradient-cosmic: linear-gradient(135deg, #fbbf24 0%, #fb7185 52%, #e879f9 100%);
+  }
+
   [data-nova-univers="editorial-dark"] {
     color-scheme: dark;
     --nova-background: #0b0b0c;
@@ -1467,7 +1659,76 @@
     --nova-info-soft: #132f45;
   }
 
-  [data-nova-theme]:not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
+  [data-nova-univers="apple-design"] {
+    --nova-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+    --nova-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+    --nova-radius-sm: .5rem;
+    --nova-radius-md: .75rem;
+    --nova-radius-lg: 1.125rem;
+    --nova-radius-xl: 1.5rem;
+    --nova-shadow-card: 0 4px 20px color-mix(in oklch, var(--nova-text, #0d0d16) 8%, transparent);
+    --nova-container-width: 72rem;
+    --nova-text-display: clamp(2rem, 3.4vw, 3rem);
+    --nova-surface-mode: raw;
+    --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 74%, transparent);
+    --nova-glass-border: color-mix(in oklch, var(--nova-surface) 68%, transparent);
+  }
+
+  [data-nova-univers="apple-design"]:not([data-nova-theme]) {
+    color-scheme: light;
+    --nova-background: #f5f5f7;
+    --nova-surface: #fff;
+    --nova-surface-elevated: #fff;
+    --nova-surface-hover: #ededf4;
+    --nova-text: #1a1a24;
+    --nova-text-muted: #5c5c6e;
+    --nova-text-secondary: #5c5c6e;
+    --nova-primary: #5842f4;
+    --nova-primary-contrast: #fff;
+    --nova-primary-hover: #4731e0;
+    --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+    --nova-border: #d8d8e0;
+    --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+    --nova-focus-ring: var(--nova-primary);
+    --nova-success: #248a3d;
+    --nova-warning: #b25000;
+    --nova-danger: #d70015;
+    --nova-danger-contrast: #fff;
+    --nova-info: #0284c7;
+    --nova-success-soft: #ecfdf3;
+    --nova-warning-soft: #fffaeb;
+    --nova-danger-soft: #fef3f2;
+    --nova-info-soft: #f0f9ff;
+  }
+
+  [data-nova-univers="apple-design"]:not([data-nova-theme])[data-nova-mode="dark"] {
+    color-scheme: dark;
+    --nova-background: #06060c;
+    --nova-surface: #14141f;
+    --nova-surface-elevated: #1e1e2e;
+    --nova-surface-hover: #1e1e2e;
+    --nova-text: #f0f0fa;
+    --nova-text-muted: #a8a8c0;
+    --nova-text-secondary: #a8a8c0;
+    --nova-primary: #818cf8;
+    --nova-primary-contrast: #070712;
+    --nova-primary-hover: #99a2ff;
+    --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 18%, transparent);
+    --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
+    --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+    --nova-focus-ring: var(--nova-primary);
+    --nova-success: #32d74b;
+    --nova-warning: #ff9f0a;
+    --nova-danger: #ff453a;
+    --nova-danger-contrast: #070712;
+    --nova-info: #38bdf8;
+    --nova-success-soft: #123a2a;
+    --nova-warning-soft: #3b2b12;
+    --nova-danger-soft: #421d1b;
+    --nova-info-soft: #0c4a6e;
+  }
+
+  [data-nova-theme]:not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="apple-design"]):not([data-nova-univers="apple"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
     --nova-surface: color-mix(in oklch, var(--nova-primary) 4%, #fff);
     --nova-surface-hover: color-mix(in oklch, var(--nova-primary) 7%, #fff);
     --nova-surface-elevated: #fff;
@@ -1479,11 +1740,11 @@
     --nova-table-stripe: color-mix(in oklch, var(--nova-primary) 6%, #fff);
   }
 
-  [data-nova-theme]:not([data-nova-canvas="pale"]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
+  [data-nova-theme]:not([data-nova-canvas="pale"]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="apple-design"]):not([data-nova-univers="apple"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
     --nova-background: color-mix(in oklch, var(--nova-primary) 3%, #fafafa);
   }
 
-  [data-nova-theme][data-nova-mode="dark"]:not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
+  [data-nova-theme][data-nova-mode="dark"]:not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="apple-design"]):not([data-nova-univers="apple"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
     --nova-background: color-mix(in oklch, var(--nova-primary) 6%, #0c0c0f);
     --nova-surface: color-mix(in oklch, var(--nova-primary) 8%, #141418);
     --nova-surface-hover: color-mix(in oklch, var(--nova-primary) 12%, #1a1a20);
@@ -1496,14 +1757,14 @@
     --nova-table-stripe: color-mix(in oklch, var(--nova-primary) 10%, var(--nova-surface));
   }
 
-  [data-nova-univers]:not([data-nova-theme]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]):not([data-nova-univers="premium"]) {
+  [data-nova-univers]:not([data-nova-theme]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="apple-design"]):not([data-nova-univers="apple"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]):not([data-nova-univers="premium"]) {
     --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 8%, transparent);
     --nova-card-bg: #fff;
     --nova-table-bg: #fff;
     --nova-table-stripe: color-mix(in oklch, var(--nova-primary) 6%, #fff);
   }
 
-  [data-nova-univers]:not([data-nova-theme]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]):not([data-nova-univers="premium"])[data-nova-mode="dark"] {
+  [data-nova-univers]:not([data-nova-theme]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="apple-design"]):not([data-nova-univers="apple"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]):not([data-nova-univers="premium"])[data-nova-mode="dark"] {
     --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 14%, transparent);
     --nova-card-bg: var(--nova-surface-elevated, var(--nova-surface));
     --nova-table-bg: var(--nova-surface);
@@ -1522,7 +1783,7 @@
     --nova-table-stripe: color-mix(in oklch, var(--nova-primary) 10%, var(--nova-surface));
   }
 
-  [data-nova-canvas="pale"]:not([data-nova-mode="dark"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"])[data-nova-theme], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="premium"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="premium"][data-nova-theme], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="swiss-minimal-light"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="swiss-light"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="saas-tech-modern"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="tech"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="warm-atelier-light"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="saas-atelier-light"] {
+  [data-nova-canvas="pale"]:not([data-nova-mode="dark"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="apple-design"]):not([data-nova-univers="apple"])[data-nova-theme], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="premium"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="premium"][data-nova-theme], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="swiss-minimal-light"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="swiss-light"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="saas-tech-modern"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="tech"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="warm-atelier-light"], [data-nova-canvas="pale"]:not([data-nova-mode="dark"])[data-nova-univers="saas-atelier-light"] {
     --nova-background: #fff;
   }
 
@@ -1703,6 +1964,21 @@
     --nova-motion-spotlight-color: #0f6b7a14;
   }
 
+  [data-nova-univers="apple-design"] {
+    --nova-display-tracking: -.022em;
+    --nova-display-leading: 1.08;
+    --nova-body-leading: 1.47;
+    --nova-measure: 62ch;
+    --nova-ease-out: cubic-bezier(.22, 1, .36, 1);
+    --nova-duration-reveal: .42s;
+    --nova-motion-distance-md: 14px;
+    --nova-motion-duration-base: .26s;
+    --nova-motion-duration-slow: .42s;
+    --nova-motion-stagger-step: 50ms;
+    --nova-motion-ease-out-expo: var(--nova-ease-out);
+    --nova-motion-spotlight-color: #5842f414;
+  }
+
   [data-nova-canvas="pale"] {
     --nova-display-tracking: -.024em;
     --nova-display-leading: 1.08;
@@ -1765,6 +2041,24 @@
     --nova-display-tracking: -.036em;
     --nova-duration-reveal: .32s;
     --nova-ease-out: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  [data-nova-theme="nebula"] {
+    --nova-display-tracking: -.022em;
+    --nova-duration-reveal: .42s;
+    --nova-ease-out: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  [data-nova-theme="aurora"] {
+    --nova-display-tracking: -.02em;
+    --nova-duration-reveal: .48s;
+    --nova-ease-out: cubic-bezier(.16, 1, .3, 1);
+  }
+
+  [data-nova-theme="supernova"] {
+    --nova-display-tracking: -.024em;
+    --nova-duration-reveal: .36s;
+    --nova-ease-out: cubic-bezier(.2, .9, .3, 1);
   }
 
   [data-nova-theme="ocean"] {

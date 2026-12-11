@@ -1,6 +1,7 @@
 const THEMES = new Set([
   'white', 'blue', 'maroon-light', 'red', 'indigo', 'orange', 'green',
   'mineral', 'cobalt-steel', 'ocean',
+  'nebula', 'aurora', 'supernova',
 ]);
 const UNIVERS_CANONICAL = new Set([
   'editorial-dark',
@@ -14,6 +15,7 @@ const UNIVERS_CANONICAL = new Set([
   'commerce-editorial',
   'industrial-precision',
   'coastal-living',
+  'apple-design',
 ]);
 const UNIVERS_ALIASES = {
   'swiss-light': 'swiss-minimal-light',
@@ -29,6 +31,8 @@ const UNIVERS_ALIASES = {
   commerce: 'commerce-editorial',
   industrial: 'industrial-precision',
   coastal: 'coastal-living',
+  /** Plateforme 1.8 */
+  apple: 'apple-design',
 };
 const MODES = new Set(['light', 'dark', 'system']);
 const CANVAS = new Set(['brand', 'pale']);
@@ -36,6 +40,7 @@ const CANVAS = new Set(['brand', 'pale']);
 const CANVAS_PALE_BLOCKED = new Set([
   'family', 'atelier-black', 'editorial-dark', 'dev',
   'commerce-editorial', 'industrial-precision', 'coastal-living',
+  'apple-design',
 ]);
 const CANVAS_PALE_UNIVERS = new Set([
   'swiss-minimal-light',
@@ -49,6 +54,7 @@ const PALETTE_UNIVERS = new Set([
   'commerce-editorial',
   'industrial-precision',
   'coastal-living',
+  'apple-design',
 ]);
 
 /** Aligné shell CSS : overlay sidebar ≤ 64rem (= --nova-md). */

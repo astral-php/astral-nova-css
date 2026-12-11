@@ -8,6 +8,9 @@
 @import url("./palettes/mineral.css");
 @import url("./palettes/cobalt-steel.css");
 @import url("./palettes/ocean.css");
+@import url("./palettes/nebula.css");
+@import url("./palettes/aurora.css");
+@import url("./palettes/supernova.css");
 
 /* v1.5 — univers sectoriels (data-nova-univers) */
 @import url("./univers/index.css");

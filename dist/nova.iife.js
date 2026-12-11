@@ -10,7 +10,10 @@
     "green",
     "mineral",
     "cobalt-steel",
-    "ocean"
+    "ocean",
+    "nebula",
+    "aurora",
+    "supernova"
   ]);
   var UNIVERS_CANONICAL = /* @__PURE__ */ new Set([
     "editorial-dark",
@@ -23,7 +26,8 @@
     "atelier-black",
     "commerce-editorial",
     "industrial-precision",
-    "coastal-living"
+    "coastal-living",
+    "apple-design"
   ]);
   var UNIVERS_ALIASES = {
     "swiss-light": "swiss-minimal-light",
@@ -38,7 +42,9 @@
     /** Métier 1.7 */
     commerce: "commerce-editorial",
     industrial: "industrial-precision",
-    coastal: "coastal-living"
+    coastal: "coastal-living",
+    /** Plateforme 1.8 */
+    apple: "apple-design"
   };
   var MODES = /* @__PURE__ */ new Set(["light", "dark", "system"]);
   var CANVAS = /* @__PURE__ */ new Set(["brand", "pale"]);
@@ -49,7 +55,8 @@
     "dev",
     "commerce-editorial",
     "industrial-precision",
-    "coastal-living"
+    "coastal-living",
+    "apple-design"
   ]);
   var CANVAS_PALE_UNIVERS = /* @__PURE__ */ new Set([
     "swiss-minimal-light",
@@ -61,7 +68,8 @@
     "premium",
     "commerce-editorial",
     "industrial-precision",
-    "coastal-living"
+    "coastal-living",
+    "apple-design"
   ]);
   var NOVA_SHELL_OVERLAY_MQ = "(width <= 64rem)";
   var systemModeMql = null;
