@@ -1,13 +1,13 @@
 # Astral Nova CSS
 
 [![Node](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
-[![Version](https://img.shields.io/badge/version-1.7.0-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.8.0-blue)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Tests](https://img.shields.io/badge/tests-npm%20test-9933CC)](./package.json)
 
 **Nova est le moteur CSS et le système visuel partagé des applications Astral.** Il fournit tokens de design, thèmes de couleur, composants réutilisables, utilitaires de mise en page et comportements JavaScript optionnels. Ce n’est **pas** un remplacement de Tailwind CSS, Bootstrap ou d’un autre framework CSS.
 
-> Statut : **`1.7.0`** — univers métier (commerce / industrial / coastal) · précédent **1.6.2** · baseline **1.5.0** gelée (`docs/v1.5/FREEZE.md`). Suite : **1.8** Apple / Fluent 2 / Material 3.
+> Statut : **`1.8.0`** — directions plateforme (Apple / Fluent 2 / Material 3) · précédent **1.7.0** · baseline **1.5.0** gelée (`docs/v1.5/FREEZE.md`).
 
 ## Principes
 
@@ -49,7 +49,7 @@ import { createInteractions } from '@astral-php/nova-css/javascript';
 createInteractions();
 ```
 
-Événements délégués ; retourne un `destroy()`. Les tags de release livrent `dist/` (`nova.css`, `nova.min.css`, IIFE, `nova-motion.*`). Rebuild : `npm run build`. Aperçu : `examples/playground-v16/` (référence **1.7**) · `examples/playground-v15/` (baseline 1.5).
+Événements délégués ; retourne un `destroy()`. Les tags de release livrent `dist/` (`nova.css`, `nova.min.css`, IIFE, `nova-motion.*`). Rebuild : `npm run build`. Aperçu : `examples/playground-v16/` (référence **1.8**) · `examples/playground-v15/` (baseline 1.5).
 
 ## Contrat de thème
 
@@ -72,7 +72,7 @@ Bootstrap n’est **pas** inclus dans le bundle cœur.
 
 ## Playground
 
-- Référence interactive **v1.7** : `examples/playground-v16/` (univers métier, motion on/off, direction)
+- Référence interactive **v1.8** : `examples/playground-v16/` (Apple / Fluent 2 / Material 3, univers métier, motion on/off)
 - Baseline **v1.5** : `examples/playground-v15/`
 - Ancien lab : `examples/playground/index.html`
 - Hub local : https://astral-nova-playground.local/
@@ -81,6 +81,7 @@ Servir la racine du dépôt en HTTP (les modules ES ne chargent pas correctement
 
 ## Releases notables
 
+- **`1.8.0`** — Apple Design · Fluent 2 · Material 3 (`--nova-*` / `data-nova-*`) + playground directions
 - **`1.7.0`** — univers métier ×3 (commerce-editorial, industrial-precision, coastal-living) + palettes mineral/cobalt-steel/ocean
 - **`1.6.2`** — A06–A15 cascade thème/canvas + overlays Escape + shell/tabs a11y
 - **`1.6.1`** — A01–A05 audit P0 · `check:accessibility` · custom-media build-safe · skill `design-system-audit`
@@ -93,11 +94,11 @@ Servir la racine du dépôt en HTTP (les modules ES ne chargent pas correctement
 ## CDN (JS unique)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.7.0/dist/nova.min.css">
-<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.7.0/dist/nova.iife.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.8.0/dist/nova.min.css">
+<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.8.0/dist/nova.iife.min.js"></script>
 <!-- Motion opt-in (séparé) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.7.0/dist/nova-motion.min.css">
-<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.7.0/dist/nova-motion.iife.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.8.0/dist/nova-motion.min.css">
+<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.8.0/dist/nova-motion.iife.min.js"></script>
 <script>
   Nova.createInteractions();
   Nova.theme.set('green');

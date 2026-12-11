@@ -1,11 +1,16 @@
 # Changelog
 
-## 1.8.0-dev — Directions plateforme (en cours)
+## 1.8.0 — Directions plateforme (2026-12-11)
 
 - **Vague Apple** : univers `apple-design` + palettes `nebula` / `aurora` / `supernova` (tokens `--nova-*`, esquisse `audit-1.6-1.8/themes/apple-theme/` adaptée).
 - **Composants Apple** : cartes concentriques (`.nova-card` / `.nova-card-inner` / `--interactive`) + modale vitrée + navbar glass ; ressort critique **sans overshoot** ; rayons `inner + pad`.
+- Primaires light aurora / supernova assombries pour WCAG AA texte blanc ; gradients décoratifs conservent les accents démo.
 - Canvas pale bloqué · soft-harmonize opt-out · démo `apple-design.html`.
-- **Suite** : Fluent 2 · Material 3 (même méthode, pas merge brut).
+- **Vague Fluent 2** : univers `fluent-2` (+ alias `fluent` / `fluent2`) — Acrylic navbar/modale, Reveal soft CSS (sans `pointermove` doc), rayons concentriques échelle 4px, ressort critique partagé `0.22,1,0.36,1`, brand AA `#0f6cbd`.
+- Démo `fluent-2.html` · DESIGN `docs/design/fluent-2/` · opt-outs canvas/soft-harmonize.
+- **Vague Material 3** : univers `material-3` (+ alias `material` / `material3` / `m3`) — surfaces tonales baseline indigo, dialog shape-xl 28px, gap cartes 16px.
+- Boutons M3 pilule (40×24) via `material-3-overrides.css` en `@layer components` (cascade après `.nova-btn`) + ripple JS démo ; switch ≠ bouton (`pg-m3-toggle`).
+- Démo `material-3.html` · DESIGN `docs/design/material-3/` · opt-outs canvas/soft-harmonize.
 
 ## 1.7.0 — Univers métier (2026-12-11)
 

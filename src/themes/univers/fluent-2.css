@@ -1,0 +1,249 @@
+/* Univers fluent-2 — Fluent 2 · Acrylic · Reveal soft
+   Surfaces neutres élevées par la lumière, rayons concentriques calculés,
+   ressorts critiques sans rebond parasite, accents de marque calibrés WCAG AA.
+   Couleurs = fallback brand Fluent, ou data-nova-theme (ex. mineral / cobalt-steel)
+   Usage : <html data-nova-univers="fluent-2" data-nova-mode="light" data-nova-surface="raw"> */
+
+[data-nova-univers="fluent-2"] {
+  /* Fluent — Segoe + grille 4px */
+  --nova-font-display: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --nova-font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --nova-container-width: 64rem;
+  --nova-text-display: clamp(1.75rem, 2.8vw, 2.5rem);
+  --nova-surface-mode: raw;
+  --nova-display-tracking: -0.01em;
+  --nova-measure: 60ch;
+
+  /* Rayons concentriques : externe = interne + padding (échelle Fluent) */
+  --nova-radius-card-inner: 0.375rem; /* 6px */
+  --nova-card-pad: 1rem; /* 16px */
+  --nova-radius-card: calc(var(--nova-radius-card-inner) + var(--nova-card-pad));
+  --nova-radius-sm: 0.25rem;
+  --nova-radius-md: var(--nova-radius-card-inner);
+  --nova-radius-lg: 0.5rem;
+  --nova-radius-xl: var(--nova-radius-card);
+  --nova-card-gap: 1rem; /* 16px — espace entre cartes (grille 4px · space-l) */
+  --nova-card-inner-pad: 0.75rem; /* 12px */
+
+  /* Surfaces neutres — élévation Fluent (ombres layer, pas de bordure lourde) */
+  --nova-surface-grouped: var(--nova-surface-hover);
+  --nova-shadow-card: 0 0 2px color-mix(in oklch, var(--nova-text) 12%, transparent),
+    0 1px 2px color-mix(in oklch, var(--nova-text) 14%, transparent);
+  --nova-shadow-elevated: 0 0 2px color-mix(in oklch, var(--nova-text) 12%, transparent),
+    0 2px 4px color-mix(in oklch, var(--nova-text) 14%, transparent);
+  --nova-shadow-floating: 0 0 8px color-mix(in oklch, var(--nova-text) 12%, transparent),
+    0 32px 64px color-mix(in oklch, var(--nova-text) 14%, transparent);
+
+  /* Acrylic (chrome) */
+  --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 78%, transparent);
+  --nova-glass-border: color-mix(in oklch, var(--nova-text) 10%, transparent);
+  --nova-glass-blur: blur(24px) saturate(130%);
+  --nova-backdrop-scrim: color-mix(in oklch, #000 40%, transparent);
+
+  /* Reveal soft (sans tracking pointeur — halo marque au repos / hover) */
+  --nova-reveal-spot: color-mix(in oklch, var(--nova-primary) 8%, transparent);
+
+  /* Ressort critique — damping 1.0, sans overshoot / rebond parasite
+     (pas la courbe decelerate Fluent qui peut sur-amortir) */
+  --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nova-ease-spring: var(--nova-ease-out);
+  --nova-ease-fluent: cubic-bezier(0.33, 0, 0.67, 1);
+  --nova-duration-fast: 100ms;
+  --nova-duration-normal: 200ms;
+}
+
+html[data-nova-univers="fluent-2"] body.pg {
+  background-color: var(--nova-background);
+}
+
+[data-nova-univers="fluent-2"][data-nova-mode="dark"] {
+  --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 72%, transparent);
+  --nova-glass-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
+  --nova-shadow-elevated: 0 0 2px color-mix(in oklch, #000 24%, transparent),
+    0 2px 4px color-mix(in oklch, #000 28%, transparent);
+  --nova-shadow-floating: 0 0 8px color-mix(in oklch, #000 28%, transparent),
+    0 32px 64px color-mix(in oklch, #000 36%, transparent);
+  --nova-backdrop-scrim: color-mix(in oklch, #000 55%, transparent);
+  --nova-reveal-spot: color-mix(in oklch, var(--nova-primary) 14%, transparent);
+}
+
+/* Boutons — densité Fluent, hit confortable, ressort critique */
+[data-nova-univers="fluent-2"] .nova-btn {
+  min-height: 2rem;
+  padding-inline: 0.75rem;
+  border-radius: var(--nova-radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition:
+    background-color var(--nova-duration-fast) var(--nova-ease-fluent),
+    border-color var(--nova-duration-fast) var(--nova-ease-fluent),
+    box-shadow var(--nova-duration-fast) var(--nova-ease-fluent),
+    transform var(--nova-duration-fast) var(--nova-ease-out);
+}
+
+[data-nova-univers="fluent-2"] .nova-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+[data-nova-univers="fluent-2"] .nova-btn:focus-visible {
+  outline: 2px solid var(--nova-focus-ring, var(--nova-primary));
+  outline-offset: 1px;
+}
+
+/* --- Cartes concentriques + Reveal soft --- */
+[data-nova-univers="fluent-2"] .nova-card {
+  padding: var(--nova-card-pad);
+  background-color: var(--nova-surface-elevated, var(--nova-surface));
+  background-image: radial-gradient(
+    circle 10rem at 0% 0%,
+    var(--nova-reveal-spot),
+    transparent 70%
+  );
+  border: 1px solid var(--nova-border);
+  border-radius: var(--nova-radius-card);
+  box-shadow: var(--nova-shadow-elevated);
+  transition:
+    box-shadow var(--nova-duration-normal) var(--nova-ease-out),
+    border-color var(--nova-duration-normal) var(--nova-ease-fluent),
+    background-image var(--nova-duration-normal) var(--nova-ease-fluent);
+}
+
+[data-nova-univers="fluent-2"] .nova-card--interactive {
+  cursor: pointer;
+}
+
+[data-nova-univers="fluent-2"] .nova-card--interactive:hover {
+  box-shadow: var(--nova-shadow-floating);
+  border-color: var(--nova-border-strong);
+  background-image: radial-gradient(
+    circle 12rem at 20% 10%,
+    color-mix(in oklch, var(--nova-primary) 12%, transparent),
+    transparent 72%
+  );
+}
+
+[data-nova-univers="fluent-2"] .nova-card--interactive:active {
+  transform: scale(0.99);
+  transition-duration: var(--nova-duration-fast);
+}
+
+[data-nova-univers="fluent-2"] .nova-card-inner {
+  margin-top: 0.75rem;
+  padding: var(--nova-card-inner-pad);
+  background: var(--nova-surface-grouped, var(--nova-surface-hover));
+  border-radius: var(--nova-radius-card-inner);
+}
+
+/* Grilles cartes — 3 en horizontal, gap Fluent 16px */
+[data-nova-univers="fluent-2"] .pg-f2-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--nova-card-gap);
+  align-items: stretch;
+}
+
+[data-nova-univers="fluent-2"] .pg-f2-cards--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (width <= 48rem) {
+  [data-nova-univers="fluent-2"] .pg-f2-cards,
+  [data-nova-univers="fluent-2"] .pg-f2-cards--2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Modale Acrylic --- */
+[data-nova-univers="fluent-2"] .nova-modal {
+  width: min(100% - 2rem, 30rem);
+  max-width: 30rem;
+  padding: 1.5rem;
+  border: 1px solid var(--nova-glass-border);
+  border-radius: var(--nova-radius-lg);
+  background: var(--nova-glass-bg);
+  box-shadow: var(--nova-shadow-floating);
+  backdrop-filter: var(--nova-glass-blur);
+  color: var(--nova-text);
+}
+
+[data-nova-univers="fluent-2"] .nova-modal::backdrop {
+  background: var(--nova-backdrop-scrim);
+}
+
+/* Navbar Acrylic */
+[data-nova-univers="fluent-2"] .pg-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-block-end: 1px solid var(--nova-glass-border);
+  background: var(--nova-glass-bg);
+  box-shadow: var(--nova-shadow-card);
+  backdrop-filter: var(--nova-glass-blur);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-nova-univers="fluent-2"] .nova-btn:active:not(:disabled),
+  [data-nova-univers="fluent-2"] .nova-card--interactive:active {
+    transform: none;
+  }
+
+  [data-nova-univers="fluent-2"] .nova-card,
+  [data-nova-univers="fluent-2"] .nova-card--interactive:hover {
+    background-image: none;
+  }
+}
+
+/* Fallback brand Fluent (AA) si aucune palette */
+[data-nova-univers="fluent-2"]:not([data-nova-theme]) {
+  color-scheme: light;
+  --nova-background: #fafafa;
+  --nova-surface: #ffffff;
+  --nova-surface-elevated: #ffffff;
+  --nova-surface-hover: #f0f0f0;
+  --nova-text: #242424;
+  --nova-text-muted: #616161;
+  --nova-text-secondary: #424242;
+  --nova-primary: #0f6cbd;
+  --nova-primary-contrast: #ffffff;
+  --nova-primary-hover: #115ea3;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+  --nova-border: #e0e0e0;
+  --nova-border-strong: #616161;
+  --nova-focus-ring: var(--nova-primary);
+  --nova-success: #107c10;
+  --nova-warning: #8a5300;
+  --nova-danger: #c50f1f;
+  --nova-danger-contrast: #ffffff;
+  --nova-info: #0f6cbd;
+  --nova-success-soft: #dff6dd;
+  --nova-warning-soft: #fff4ce;
+  --nova-danger-soft: #fde7e9;
+  --nova-info-soft: #ebf3fc;
+}
+
+[data-nova-univers="fluent-2"]:not([data-nova-theme])[data-nova-mode="dark"] {
+  color-scheme: dark;
+  --nova-background: #1f1f1f;
+  --nova-surface: #292929;
+  --nova-surface-elevated: #292929;
+  --nova-surface-hover: #383838;
+  --nova-text: #ffffff;
+  --nova-text-muted: #adadad;
+  --nova-text-secondary: #d6d6d6;
+  --nova-primary: #479ef5;
+  --nova-primary-contrast: #0c1b2a;
+  --nova-primary-hover: #62abf5;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 18%, transparent);
+  --nova-border: #3d3d3d;
+  --nova-border-strong: #adadad;
+  --nova-focus-ring: var(--nova-primary);
+  --nova-success: #54b054;
+  --nova-warning: #fce100;
+  --nova-danger: #f1707b;
+  --nova-danger-contrast: #1a0506;
+  --nova-info: #479ef5;
+  --nova-success-soft: #123312;
+  --nova-warning-soft: #3b2805;
+  --nova-danger-soft: #3b0d10;
+  --nova-info-soft: #0f2942;
+}

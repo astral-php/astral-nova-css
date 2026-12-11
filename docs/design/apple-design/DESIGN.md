@@ -17,12 +17,15 @@ Surfaces neutres élevées par la lumière, rayons concentriques calculés, ress
 ## Rayons concentriques
 
 ```
+externe 24px = interne 12px + pad 12px
 --nova-radius-card-inner + --nova-card-pad = --nova-radius-card
 ```
 
+Marge entre cartes : `--nova-card-gap` = `1.25rem` (grille `.pg-ap-cards` · 3 colonnes).
+
 ## Accents cosmiques
 
-`nebula` · `aurora` · `supernova` via `data-nova-theme` — primaires unis AA ; gradient `--nova-gradient-cosmic` décoratif seulement.
+`nebula` · `aurora` · `supernova` via `data-nova-theme` — primaires light AA (`#5842F4` / `#0F766E` / `#C026D3`) ; accents démo plus clairs réservés aux gradients décoratifs (`--nova-gradient-cosmic`).
 
 ## Anti-patterns
 

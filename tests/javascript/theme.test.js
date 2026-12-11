@@ -30,6 +30,8 @@ test('theme module exposes univers API with aliases', async () => {
   assert.ok(source.includes("'industrial-precision'"));
   assert.ok(source.includes("'coastal-living'"));
   assert.ok(source.includes("'apple-design'"));
+  assert.ok(source.includes("'fluent-2'"));
+  assert.ok(source.includes("'material-3'"));
   assert.ok(source.includes('supportsCanvasPale'));
   assert.ok(source.includes('setCanvas'));
   assert.ok(source.includes('isPaletteUnivers'));

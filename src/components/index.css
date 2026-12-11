@@ -13,3 +13,6 @@
 @import url("./marketing.css");
 @import url("./code-window.css");
 @import url("./shell.css");
+
+/* 1.8 Material 3 — après buttons/cards pour gagner la cascade layer */
+@import url("./material-3-overrides.css");

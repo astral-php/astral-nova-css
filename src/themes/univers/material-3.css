@@ -1,0 +1,334 @@
+/* Univers material-3 — tokens + shell démo
+   Composants boutons/cartes → src/components/material-3-overrides.css (@layer components)
+   Usage : <html data-nova-univers="material-3" data-nova-mode="light|dark" data-nova-surface="raw"> */
+
+[data-nova-univers="material-3"] {
+  color-scheme: light;
+  --nova-background: #fef7ff;
+  --nova-surface: #fef7ff;
+  --nova-surface-elevated: #f7f2fa;
+  --nova-surface-hover: #f3edf7;
+  --nova-surface-container: #f3edf7;
+  --nova-surface-container-high: #ece6f0;
+  --nova-surface-container-highest: #e6e0e9;
+  --nova-card-bg: #f7f2fa;
+  --nova-text: #1d1b20;
+  --nova-text-muted: #49454f;
+  --nova-text-secondary: #49454f;
+  --nova-primary: #6750a4;
+  --nova-primary-contrast: #ffffff;
+  --nova-primary-hover: #5a4296;
+  --nova-primary-soft: #eaddff;
+  --nova-secondary-container: #e8def8;
+  --nova-on-secondary-container: #1d192b;
+  --nova-border: #cac4d0;
+  --nova-border-strong: #79747e;
+  --nova-focus-ring: #6750a4;
+  --nova-success: #146c2e;
+  --nova-warning: #8f4e00;
+  --nova-danger: #b3261e;
+  --nova-danger-contrast: #ffffff;
+  --nova-info: #6750a4;
+  --nova-success-soft: #c4eed0;
+  --nova-warning-soft: #ffddb3;
+  --nova-danger-soft: #f9dedc;
+  --nova-info-soft: #eaddff;
+  --nova-on-success-container: #072711;
+  --nova-on-warning-container: #291800;
+  --nova-on-error-container: #410e0b;
+  --nova-success-contrast: #072711;
+  --nova-warning-contrast: #291800;
+
+  --nova-font-display: "Roboto", "Google Sans", system-ui, sans-serif;
+  --nova-font-family: "Roboto", "Google Sans", system-ui, sans-serif;
+  --nova-container-width: 57.5rem;
+  --nova-gutter: 1rem;
+  --nova-surface-mode: raw;
+  --nova-display-tracking: 0;
+  --nova-line-height: 1.5;
+
+  --nova-radius-card: 0.75rem;
+  --nova-radius-modal: 1.75rem;
+  --nova-radius-sm: 0.25rem;
+  --nova-radius-md: 0.75rem;
+  --nova-radius-lg: 1rem;
+  --nova-radius-xl: 1.75rem;
+  --nova-radius-pill: 9999px;
+  --nova-card-pad: 1rem;
+  --nova-card-gap: 1rem;
+
+  --nova-shadow-elevated: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%);
+  --nova-shadow-floating: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%);
+  --nova-shadow-dialog: 0 4px 8px 3px rgb(0 0 0 / 15%), 0 1px 3px rgb(0 0 0 / 30%);
+  --nova-backdrop-scrim: rgb(0 0 0 / 45%);
+
+  --nova-ease-m3: cubic-bezier(0.2, 0, 0, 1);
+  --nova-ease-m3-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nova-ease-spring: var(--nova-ease-out);
+  --nova-duration-fast: 100ms;
+  --nova-duration-normal: 200ms;
+}
+
+[data-nova-univers="material-3"][data-nova-mode="dark"] {
+  color-scheme: dark;
+  --nova-background: #141218;
+  --nova-surface: #141218;
+  --nova-surface-elevated: #1d1b20;
+  --nova-surface-hover: #211f26;
+  --nova-surface-container: #211f26;
+  --nova-surface-container-high: #2b2930;
+  --nova-surface-container-highest: #36343b;
+  --nova-card-bg: #1d1b20;
+  --nova-text: #e6e0e9;
+  --nova-text-muted: #cac4d0;
+  --nova-text-secondary: #cac4d0;
+  --nova-primary: #d0bcff;
+  --nova-primary-contrast: #381e72;
+  --nova-primary-hover: #e0d0ff;
+  --nova-primary-soft: #4f378b;
+  --nova-secondary-container: #4a4458;
+  --nova-on-secondary-container: #e8def8;
+  --nova-border: #49454f;
+  --nova-border-strong: #938f99;
+  --nova-focus-ring: #d0bcff;
+  --nova-success: #6dd58c;
+  --nova-warning: #ffb870;
+  --nova-danger: #f2b8b5;
+  --nova-danger-contrast: #601410;
+  --nova-info: #d0bcff;
+  --nova-success-soft: #0f5223;
+  --nova-warning-soft: #693c00;
+  --nova-danger-soft: #8c1d18;
+  --nova-info-soft: #4f378b;
+  --nova-on-success-container: #c4eed0;
+  --nova-on-warning-container: #ffddb3;
+  --nova-on-error-container: #f9dedc;
+  --nova-success-contrast: #c4eed0;
+  --nova-warning-contrast: #ffddb3;
+  --nova-backdrop-scrim: rgb(0 0 0 / 45%);
+}
+
+html[data-nova-univers="material-3"],
+html[data-nova-univers="material-3"] body,
+html[data-nova-univers="material-3"] body.pg {
+  margin: 0;
+  background-color: var(--nova-background);
+  color: var(--nova-text);
+  font-family: var(--nova-font-family);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Topbar + layout démo */
+[data-nova-univers="material-3"] .pg-m3-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 12px 24px;
+  background-color: var(--nova-surface-container);
+  color: var(--nova-text);
+  transition: background-color 0.2s var(--nova-ease-m3);
+}
+
+[data-nova-univers="material-3"] .pg-m3-topbar strong {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+[data-nova-univers="material-3"] .pg-m3-topbar .pg-m3-nav-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+[data-nova-univers="material-3"] .pg-m3-topbar .pg-m3-nav-mini a {
+  color: var(--nova-text-muted);
+  text-decoration: none;
+}
+
+[data-nova-univers="material-3"] .pg-m3-topbar .pg-m3-nav-mini a[aria-current="page"] {
+  color: var(--nova-primary);
+  font-weight: 600;
+}
+
+[data-nova-univers="material-3"] .pg-m3-demo {
+  max-width: 920px;
+  margin: 32px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 24px;
+}
+
+[data-nova-univers="material-3"] .pg-m3-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+[data-nova-univers="material-3"] .pg-m3-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+[data-nova-univers="material-3"] .nova-card h2,
+[data-nova-univers="material-3"] .nova-card h3 {
+  margin: 0;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--nova-text);
+  letter-spacing: 0;
+}
+
+[data-nova-univers="material-3"] .nova-card h2 {
+  font-size: 1.25rem;
+}
+
+[data-nova-univers="material-3"] .nova-card h3 {
+  font-size: 1.05rem;
+}
+
+[data-nova-univers="material-3"] .nova-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-nova-univers="material-3"] .nova-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: var(--nova-text-muted);
+}
+
+/* Interrupteur Material You */
+[data-nova-univers="material-3"] .pg-m3-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--nova-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+[data-nova-univers="material-3"] .pg-m3-toggle__control {
+  appearance: none;
+  flex-shrink: 0;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--nova-border-strong);
+  border-radius: 9999px;
+  background-color: var(--nova-surface-container-highest);
+  position: relative;
+  cursor: pointer;
+  box-shadow: none;
+  transition: all 0.2s var(--nova-ease-m3-emphasized);
+}
+
+[data-nova-univers="material-3"] .pg-m3-toggle__control::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--nova-border-strong);
+  top: 50%;
+  left: 6px;
+  transform: translateY(-50%);
+  transition: all 0.2s var(--nova-ease-m3-emphasized);
+}
+
+[data-nova-univers="material-3"] .pg-m3-toggle__control:checked {
+  background-color: var(--nova-primary);
+  border-color: var(--nova-primary);
+}
+
+[data-nova-univers="material-3"] .pg-m3-toggle__control:checked::before {
+  width: 24px;
+  height: 24px;
+  left: 22px;
+  background-color: var(--nova-primary-contrast);
+}
+
+[data-nova-univers="material-3"] .pg-m3-toggle__control:focus-visible {
+  outline: 2px solid var(--nova-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Onglets */
+[data-nova-univers="material-3"] .pg-m3-tabs-nav {
+  display: flex;
+  border-bottom: 1px solid var(--nova-border);
+  margin-bottom: 16px;
+}
+
+[data-nova-univers="material-3"] .pg-m3-tab {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--nova-text-muted);
+  cursor: pointer;
+  transition: color 0.15s var(--nova-ease-m3);
+}
+
+[data-nova-univers="material-3"] .pg-m3-tab:hover {
+  color: var(--nova-text);
+  background-color: color-mix(in srgb, var(--nova-text) 6%, transparent);
+}
+
+[data-nova-univers="material-3"] .pg-m3-tab[aria-selected="true"] {
+  color: var(--nova-primary);
+}
+
+[data-nova-univers="material-3"] .pg-m3-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background-color: var(--nova-primary);
+}
+
+[data-nova-univers="material-3"] .pg-m3-tab-panel {
+  display: none;
+  color: var(--nova-text);
+  font-size: 1rem;
+}
+
+[data-nova-univers="material-3"] .pg-m3-tab-panel.is-active {
+  display: block;
+}
+
+[data-nova-univers="material-3"] .nova-modal-header {
+  margin-bottom: 12px;
+}
+
+[data-nova-univers="material-3"] .nova-modal-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+[data-nova-univers="material-3"] .nova-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}

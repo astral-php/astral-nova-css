@@ -1,4 +1,6 @@
-/* Palette nebula — indigo / cyan cosmique (Apple Design 1.8) */
+/* Palette nebula — indigo / cyan cosmique (Apple Design 1.8)
+   Surfaces = tokens démo apple-theme (bg-base / elevated / grouped). */
+
 [data-nova-theme="nebula"] {
   color-scheme:light;
 
@@ -30,6 +32,9 @@
   --nova-info-contrast: #0c4a6e;
   --nova-accent: var(--nova-primary);
   --nova-gradient-cosmic: linear-gradient(135deg, #5842f4 0%, #0284c7 55%, #c026d3 100%);
+  --nova-ambient-glow:
+    radial-gradient(circle at 12% 0%, rgb(88 66 244 / 9%) 0%, transparent 48%),
+    radial-gradient(circle at 88% 8%, rgb(2 132 199 / 7%) 0%, transparent 45%);
 }
 
 [data-nova-theme="nebula"][data-nova-mode="dark"] {
@@ -41,12 +46,12 @@
   --nova-background: #06060c;
   --nova-surface: #14141f;
   --nova-surface-hover: #1e1e2e;
-  --nova-surface-elevated: #1e1e2e;
+  --nova-surface-elevated: #14141f;
   --nova-text: #f0f0fa;
   --nova-text-muted: #a8a8c0;
   --nova-text-secondary: #a8a8c0;
-  --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
-  --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+  --nova-border: color-mix(in oklch, #c8cdff 9%, transparent);
+  --nova-border-strong: color-mix(in oklch, #c8cdff 18%, transparent);
   --nova-focus-ring: #818cf8;
   --nova-success: #32d74b;
   --nova-warning: #ff9f0a;
@@ -63,4 +68,7 @@
   --nova-info-contrast: #e0f2fe;
   --nova-accent: var(--nova-primary);
   --nova-gradient-cosmic: linear-gradient(135deg, #818cf8 0%, #38bdf8 55%, #e879f9 100%);
+  --nova-ambient-glow:
+    radial-gradient(circle at 12% 0%, rgb(129 140 248 / 15%) 0%, transparent 50%),
+    radial-gradient(circle at 88% 8%, rgb(56 189 248 / 11%) 0%, transparent 45%);
 }

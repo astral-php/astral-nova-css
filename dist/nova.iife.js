@@ -27,7 +27,9 @@
     "commerce-editorial",
     "industrial-precision",
     "coastal-living",
-    "apple-design"
+    "apple-design",
+    "fluent-2",
+    "material-3"
   ]);
   var UNIVERS_ALIASES = {
     "swiss-light": "swiss-minimal-light",
@@ -44,7 +46,12 @@
     industrial: "industrial-precision",
     coastal: "coastal-living",
     /** Plateforme 1.8 */
-    apple: "apple-design"
+    apple: "apple-design",
+    fluent: "fluent-2",
+    fluent2: "fluent-2",
+    material: "material-3",
+    material3: "material-3",
+    m3: "material-3"
   };
   var MODES = /* @__PURE__ */ new Set(["light", "dark", "system"]);
   var CANVAS = /* @__PURE__ */ new Set(["brand", "pale"]);
@@ -56,7 +63,9 @@
     "commerce-editorial",
     "industrial-precision",
     "coastal-living",
-    "apple-design"
+    "apple-design",
+    "fluent-2",
+    "material-3"
   ]);
   var CANVAS_PALE_UNIVERS = /* @__PURE__ */ new Set([
     "swiss-minimal-light",
@@ -69,7 +78,9 @@
     "commerce-editorial",
     "industrial-precision",
     "coastal-living",
-    "apple-design"
+    "apple-design",
+    "fluent-2"
+    /* material-3 : baseline démo propre — pas d’injection palette playground */
   ]);
   var NOVA_SHELL_OVERLAY_MQ = "(width <= 64rem)";
   var systemModeMql = null;

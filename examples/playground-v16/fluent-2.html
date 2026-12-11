@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="fluent-2" data-nova-mode="light" data-nova-surface="raw" data-pg-force-univers>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS 1.8 — Fluent 2 : Acrylic · Reveal soft · ressort critique.">
+  <title>Fluent 2 — Nova playground v1.8</title>
+  <link rel="stylesheet" href="../../dist/nova.css?v=18-188">
+  <link rel="stylesheet" href="./playground.css?v=18-188">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova</a>
+      <nav class="pg-nav-links" aria-label="Navigation">
+        <a href="./univers.html">Univers</a>
+        <a href="./apple-design.html">Apple</a>
+        <a href="./fluent-2.html" aria-current="page">Fluent 2</a>
+        <a href="./material-3.html">Material 3</a>
+      </nav>
+      <div class="pg-nav-actions">
+        <select class="pg-select" data-pg-mode aria-label="Mode">
+          <option value="light" selected>Clair</option>
+          <option value="dark">Sombre</option>
+          <option value="system">Système</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pg-ce-hero" aria-labelledby="f2-brand">
+      <div class="pg-container pg-ce-hero-inner">
+        <p id="f2-brand" class="pg-ce-brand">Fluent 2 · Acrylic · Reveal soft</p>
+        <h1 class="nova-display">Productivité nette. Accent de marque.</h1>
+        <p class="nova-lead pg-ce-lede">Surfaces neutres élevées par la lumière, rayons concentriques calculés, ressorts critiques sans rebond parasite et accents de marque calibrés WCAG AA.</p>
+        <div class="nova-cluster" style="gap:.75rem;margin-top:1.5rem">
+          <button type="button" class="nova-btn nova-btn-primary" data-nova-modal-open="fluent-modal">Ouvrir la modale</button>
+          <button type="button" class="nova-btn nova-btn-outline">Secondaire</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="pg-container nova-stack pg-ce-body">
+      <section class="pg-f2-cards" aria-label="Trois piliers">
+        <article class="nova-card">
+          <p class="nova-eyebrow" style="margin:0">Fluent 2</p>
+          <h2 class="nova-heading" style="font-size:1.1rem;margin:.45rem 0">Élévation &amp; densité</h2>
+          <p class="nova-text-muted" style="margin:0">Surfaces neutres, ombres layer, Segoe, grille 4px.</p>
+        </article>
+        <article class="nova-card">
+          <p class="nova-eyebrow" style="margin:0">Acrylic</p>
+          <h2 class="nova-heading" style="font-size:1.1rem;margin:.45rem 0">Chrome vitré</h2>
+          <p class="nova-text-muted" style="margin:0">Navbar + modale · blur 24px / saturate 130%.</p>
+        </article>
+        <article class="nova-card">
+          <p class="nova-eyebrow" style="margin:0">Motion</p>
+          <h2 class="nova-heading" style="font-size:1.1rem;margin:.45rem 0">Ressort critique</h2>
+          <p class="nova-text-muted" style="margin:0"><code>ease-out</code> damping 1.0 — sans rebond parasite.</p>
+        </article>
+      </section>
+
+      <section class="nova-stack" style="gap:var(--nova-card-gap,1rem)" aria-labelledby="f2-cards">
+        <header>
+          <h2 id="f2-cards" class="nova-heading" style="margin:0">Cartes concentriques</h2>
+          <p class="nova-text-muted" style="margin:.4rem 0 0;max-width:var(--nova-measure,60ch)">
+            <code>radius 22 = 6 + pad 16</code> — échelle Fluent · gap cartes <code>1rem</code>.
+          </p>
+        </header>
+        <div class="pg-f2-cards pg-f2-cards--2">
+          <article class="nova-card nova-card--interactive" tabindex="0">
+            <p class="nova-eyebrow" style="margin:0">Reveal soft</p>
+            <h3 class="nova-heading" style="font-size:1.15rem;margin:.5rem 0">Halo marque</h3>
+            <p class="nova-text-muted" style="margin:0">Gradient radial CSS — pas de tracking pointeur.</p>
+            <div class="nova-card-inner">
+              <p style="margin:0;font-size:.92rem">Couche interne (rayon 6px).</p>
+            </div>
+          </article>
+          <article class="nova-card">
+            <p class="nova-eyebrow" style="margin:0">Surface</p>
+            <h3 class="nova-heading" style="font-size:1.15rem;margin:.5rem 0">Élevée par la lumière</h3>
+            <p class="nova-text-muted" style="margin:0">Shadow-4 / shadow-16 Fluent — neutre, lisible.</p>
+            <div class="nova-card-inner">
+              <p style="margin:0;font-size:.92rem">Liste / détail, état sélection.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pg-ce-sheet" aria-labelledby="f2-aa">
+        <h2 id="f2-aa" class="nova-heading" style="margin-top:0">Accent de marque (AA)</h2>
+        <p class="nova-text-muted" style="margin:0;max-width:var(--nova-measure,60ch)">
+          Primaire uni <code>#0f6cbd</code> sur blanc — contraste WCAG AA. Aucun CTA en gradient.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="nova-modal" id="fluent-modal" aria-labelledby="fluent-modal-title">
+    <div class="nova-modal-header">
+      <h2 class="nova-heading" id="fluent-modal-title" style="margin:0;font-size:1.125rem">Feuille Acrylic</h2>
+      <button class="nova-btn nova-btn-secondary nova-btn-sm" type="button" data-nova-modal-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="nova-modal-body">
+      <p style="margin:0">Flou acrylique, ombre floating, ressort critique sans rebond parasite. Contrôleur Nova — pas de handlers inline.</p>
+    </div>
+    <div class="nova-modal-footer">
+      <button class="nova-btn nova-btn-primary" type="button" data-nova-modal-close>Compris</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./playground.js?v=18-188"></script>
+</body>
+</html>

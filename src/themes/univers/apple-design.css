@@ -14,16 +14,18 @@
   --nova-display-tracking: -0.022em;
   --nova-measure: 62ch;
 
-  /* Rayons concentriques : externe = interne + padding */
-  --nova-radius-card-inner: 0.75rem;
-  --nova-card-pad: 1.25rem;
-  --nova-radius-card: calc(var(--nova-radius-card-inner) + var(--nova-card-pad));
+  /* Rayons concentriques HIG : externe 24px = interne 12px + pad 12px */
+  --nova-radius-card-inner: 0.75rem; /* 12px */
+  --nova-card-pad: 0.75rem; /* 12px */
+  --nova-radius-card: calc(var(--nova-radius-card-inner) + var(--nova-card-pad)); /* 24px */
   --nova-radius-sm: 0.5rem;
   --nova-radius-md: var(--nova-radius-card-inner);
   --nova-radius-lg: 1.125rem;
   --nova-radius-xl: var(--nova-radius-card);
+  --nova-card-gap: 1.25rem; /* 20px — marge entre cartes (démo space-5) */
+  --nova-card-inner-pad: 1rem; /* 16px — padding contenu interne */
 
-  /* Surfaces neutres — élévation par la lumière (pas de bordure lourde) */
+  /* Surfaces neutres — mapping démo : elevated = cards, hover = grouped */
   --nova-surface-grouped: var(--nova-surface-hover);
   --nova-shadow-card: 0 1px 2px color-mix(in oklch, var(--nova-text, #0d0d16) 4%, transparent),
     0 8px 24px color-mix(in oklch, var(--nova-text, #0d0d16) 6%, transparent);
@@ -34,14 +36,16 @@
     0 18px 44px color-mix(in oklch, var(--nova-text) 12%, transparent),
     0 2px 6px color-mix(in oklch, var(--nova-text) 7%, transparent);
 
-  /* Liquid Glass */
-  --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 74%, transparent);
-  --nova-glass-border: color-mix(in oklch, #fff 68%, transparent);
+  /* Liquid Glass — tokens démo (bordure spéculaire claire) */
+  --nova-glass-bg: rgb(255 255 255 / 74%);
+  --nova-glass-border: rgb(255 255 255 / 68%);
   --nova-glass-blur: blur(22px) saturate(185%);
-  --nova-backdrop-scrim: color-mix(in oklch, var(--nova-text) 32%, transparent);
+  --nova-backdrop-scrim: rgb(10 10 20 / 32%);
+
+  /* Glow par défaut = nebula ; les palettes surchargent --nova-ambient-glow */
   --nova-ambient-glow:
-    radial-gradient(circle at 12% 0%, color-mix(in oklch, var(--nova-primary) 9%, transparent) 0%, transparent 48%),
-    radial-gradient(circle at 88% 8%, color-mix(in oklch, var(--nova-info, var(--nova-primary)) 7%, transparent) 0%, transparent 45%);
+    radial-gradient(circle at 12% 0%, rgb(88 66 244 / 9%) 0%, transparent 48%),
+    radial-gradient(circle at 88% 8%, rgb(2 132 199 / 7%) 0%, transparent 45%);
 
   /* Fluid Interfaces — ressort critique (damping 1.0), sans overshoot / rebond parasite */
   --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -58,14 +62,24 @@ html[data-nova-univers="apple-design"] body.pg {
 }
 
 [data-nova-univers="apple-design"][data-nova-mode="dark"] {
-  --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 72%, transparent);
-  --nova-glass-border: color-mix(in oklch, var(--nova-primary) 22%, transparent);
-  --nova-shadow-elevated: 0 8px 28px color-mix(in oklch, #000 45%, transparent),
-    inset 0 1px 0 color-mix(in oklch, #fff 6%, transparent);
-  --nova-shadow-floating: 0 24px 60px color-mix(in oklch, #000 68%, transparent),
-    inset 0 1px 0 color-mix(in oklch, #fff 10%, transparent);
-  --nova-backdrop-scrim: color-mix(in oklch, #020208 65%, transparent);
-  --nova-shadow-card: 0 8px 28px color-mix(in oklch, #000 40%, transparent);
+  /* Glass dark = démo (pas teinté par accent) */
+  --nova-glass-bg: rgb(20 20 32 / 72%);
+  --nova-glass-border: rgb(165 180 252 / 16%);
+  --nova-shadow-elevated: 0 8px 28px rgb(0 0 0 / 45%),
+    inset 0 1px 0 rgb(255 255 255 / 6%);
+  --nova-shadow-floating: 0 24px 60px rgb(0 0 0 / 68%),
+    inset 0 1px 0 rgb(255 255 255 / 10%);
+  --nova-backdrop-scrim: rgb(2 2 8 / 65%);
+  --nova-shadow-card: 0 8px 28px rgb(0 0 0 / 40%);
+  --nova-ambient-glow:
+    radial-gradient(circle at 12% 0%, rgb(129 140 248 / 15%) 0%, transparent 50%),
+    radial-gradient(circle at 88% 8%, rgb(56 189 248 / 11%) 0%, transparent 45%);
+}
+
+/* Hero Apple : pas de teinte primary playground — fond démo + glow palette */
+[data-nova-univers="apple-design"] .pg-ce-hero {
+  background: transparent;
+  border-bottom-color: var(--nova-border);
 }
 
 /* Fluid — compression tactile immédiate (HIG hit-feel) */
@@ -116,9 +130,45 @@ html[data-nova-univers="apple-design"] body.pg {
 
 [data-nova-univers="apple-design"] .nova-card-inner {
   margin-top: 1rem;
-  padding: var(--nova-radius-card-inner);
+  padding: var(--nova-card-inner-pad);
   background: var(--nova-surface-grouped, var(--nova-surface-hover));
   border-radius: var(--nova-radius-card-inner);
+}
+
+/* Grilles cartes — 3 en horizontal, gap calibré */
+[data-nova-univers="apple-design"] .pg-ap-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--nova-card-gap);
+  align-items: stretch;
+}
+
+[data-nova-univers="apple-design"] .pg-ap-cards--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-nova-univers="apple-design"] .pg-ap-metric {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+[data-nova-univers="apple-design"] .pg-ap-caption {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--nova-text-muted);
+}
+
+@media (width <= 48rem) {
+  [data-nova-univers="apple-design"] .pg-ap-cards,
+  [data-nova-univers="apple-design"] .pg-ap-cards--2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* --- Modale Liquid Glass --- */
@@ -193,7 +243,7 @@ html[data-nova-univers="apple-design"] body.pg {
   color-scheme:dark;
   --nova-background: #06060c;
   --nova-surface: #14141f;
-  --nova-surface-elevated: #1e1e2e;
+  --nova-surface-elevated: #14141f;
   --nova-surface-hover: #1e1e2e;
   --nova-text: #f0f0fa;
   --nova-text-muted: #a8a8c0;

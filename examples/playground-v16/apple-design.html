@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Nova CSS 1.8 — Apple Design : HIG · Liquid Glass · Fluid Interfaces.">
   <title>Apple Design — Nova playground v1.8</title>
-  <link rel="stylesheet" href="../../dist/nova.css?v=18-182">
-  <link rel="stylesheet" href="./playground.css?v=18-182">
+  <link rel="stylesheet" href="../../dist/nova.css?v=18-187">
+  <link rel="stylesheet" href="./playground.css?v=18-187">
 </head>
 <body class="pg">
   <a class="nova-skip-link" href="#main">Aller au contenu</a>
@@ -16,6 +16,8 @@
       <nav class="pg-nav-links" aria-label="Navigation">
         <a href="./univers.html">Univers</a>
         <a href="./apple-design.html" aria-current="page">Apple</a>
+        <a href="./fluent-2.html">Fluent 2</a>
+        <a href="./material-3.html">Material 3</a>
       </nav>
       <div class="pg-nav-actions">
         <select class="pg-select" data-pg-theme aria-label="Accent cosmique">
@@ -46,38 +48,56 @@
     </section>
 
     <div class="pg-container nova-stack pg-ce-body">
-      <section class="nova-grid" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem" aria-label="Trois piliers">
-        <article class="nova-card">
-          <p class="nova-eyebrow" style="margin:0">HIG</p>
-          <h2 class="nova-heading" style="font-size:1.1rem;margin:.45rem 0">Élévation &amp; cibles</h2>
-          <p class="nova-text-muted" style="margin:0">Surfaces neutres, ombres lumineuses, hit ≥44px, focus-visible.</p>
+      <section class="pg-ap-cards" aria-label="Trois piliers">
+        <article class="nova-card nova-card--interactive" tabindex="0">
+          <span class="nova-badge">Géométrie HIG</span>
+          <h2 class="nova-heading" style="font-size:1.15rem;margin:.75rem 0 .45rem">Rayons Concentriques</h2>
+          <p class="nova-text-muted" style="margin:0;font-size:.875rem">
+            Le conteneur externe (24px) épouse parfaitement le bloc interne (12px) grâce à l’espacement calibré.
+          </p>
+          <div class="nova-card-inner">
+            <p class="pg-ap-caption">Télémétrie orbitale</p>
+            <p class="pg-ap-metric">99.98&nbsp;%</p>
+          </div>
         </article>
         <article class="nova-card">
-          <p class="nova-eyebrow" style="margin:0">Liquid Glass</p>
-          <h2 class="nova-heading" style="font-size:1.1rem;margin:.45rem 0">Matériau vitré</h2>
-          <p class="nova-text-muted" style="margin:0">Navbar + modale · blur 22px / saturate 185% · bordure spéculaire.</p>
+          <span class="nova-badge">Liquid Glass</span>
+          <h2 class="nova-heading" style="font-size:1.15rem;margin:.75rem 0 .45rem">Matériau vitré</h2>
+          <p class="nova-text-muted" style="margin:0;font-size:.875rem">
+            Navbar + modale · blur 22px / saturate 185% · bordure spéculaire.
+          </p>
+          <div class="nova-card-inner">
+            <p class="pg-ap-caption">Translucidité</p>
+            <p class="pg-ap-metric" style="font-size:1.1rem;font-weight:600">22px · 185%</p>
+          </div>
         </article>
         <article class="nova-card">
-          <p class="nova-eyebrow" style="margin:0">Fluid</p>
-          <h2 class="nova-heading" style="font-size:1.1rem;margin:.45rem 0">Ressort critique</h2>
-          <p class="nova-text-muted" style="margin:0"><code>ease-out</code> damping 1.0 — compression <code>:active</code> sans overshoot.</p>
+          <span class="nova-badge">Fluid</span>
+          <h2 class="nova-heading" style="font-size:1.15rem;margin:.75rem 0 .45rem">Ressort critique</h2>
+          <p class="nova-text-muted" style="margin:0;font-size:.875rem">
+            <code>ease-out</code> damping 1.0 — compression <code>:active</code> sans overshoot.
+          </p>
+          <div class="nova-card-inner">
+            <p class="pg-ap-caption">Courbe</p>
+            <p class="pg-ap-metric" style="font-size:1rem;font-weight:600">0.22 · 1 · 0.36 · 1</p>
+          </div>
         </article>
       </section>
 
-      <section class="nova-stack" style="gap:1rem" aria-labelledby="ap-cards">
+      <section class="nova-stack" style="gap:var(--nova-card-gap,1.25rem)" aria-labelledby="ap-cards">
         <header>
           <h2 id="ap-cards" class="nova-heading" style="margin:0">Cartes concentriques</h2>
           <p class="nova-text-muted" style="margin:.4rem 0 0;max-width:var(--nova-measure,62ch)">
-            <code>radius-card = radius-inner + card-pad</code> — formule HIG.
+            <code>radius 24 = 12 + pad 12</code> — formule HIG · gap cartes <code>1.25rem</code>.
           </p>
         </header>
-        <div class="nova-grid" style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem">
+        <div class="pg-ap-cards pg-ap-cards--2">
           <article class="nova-card nova-card--interactive" tabindex="0">
             <p class="nova-eyebrow" style="margin:0">Interactive</p>
             <h3 class="nova-heading" style="font-size:1.15rem;margin:.5rem 0">Carte tactile</h3>
             <p class="nova-text-muted" style="margin:0">Hover léger, scale au press — transform only.</p>
             <div class="nova-card-inner">
-              <p style="margin:0;font-size:.92rem">Couche interne groupée (rayon calculé).</p>
+              <p style="margin:0;font-size:.92rem">Couche interne groupée (rayon 12px).</p>
             </div>
           </article>
           <article class="nova-card">
@@ -101,17 +121,21 @@
 
   <dialog class="nova-modal" id="apple-modal" aria-labelledby="apple-modal-title">
     <div class="nova-modal-header">
-      <h2 class="nova-heading" id="apple-modal-title" style="margin:0;font-size:1.25rem">Feuille Liquid Glass</h2>
+      <span class="nova-badge">Liquid Glass Sheet</span>
       <button class="nova-btn nova-btn-secondary nova-btn-sm" type="button" data-nova-modal-close aria-label="Fermer">✕</button>
     </div>
     <div class="nova-modal-body">
-      <p style="margin:0">Flou saturé, bordure spéculaire, scrim. Ressort critique sans rebond parasite. Contrôleur Nova — pas de handlers inline.</p>
+      <h2 class="nova-heading" id="apple-modal-title" style="margin:0;font-size:1.25rem">Translucidité &amp; Ressort</h2>
+      <p class="nova-text-muted" style="margin:.5rem 0 0;font-size:.875rem">
+        Cette modale utilise un flou saturé (22px / 185%), une bordure spéculaire irisée et une courbe de ressort inspirée des Fluid Interfaces d’Apple.
+      </p>
     </div>
     <div class="nova-modal-footer">
-      <button class="nova-btn nova-btn-primary" type="button" data-nova-modal-close>Compris</button>
+      <button class="nova-btn nova-btn-outline" type="button" data-nova-modal-close>Fermer</button>
+      <button class="nova-btn nova-btn-primary" type="button" data-nova-modal-close>Confirmer</button>
     </div>
   </dialog>
 
-  <script type="module" src="./playground.js?v=18-182"></script>
+  <script type="module" src="./playground.js?v=18-187"></script>
 </body>
 </html>

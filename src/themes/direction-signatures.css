@@ -210,6 +210,38 @@
   --nova-motion-spotlight-color: rgba(88, 66, 244, 0.08);
 }
 
+/* Fluent 2 — Acrylic / Reveal soft (ressort critique partagé 1.8) */
+[data-nova-univers="fluent-2"] {
+  --nova-display-tracking: -0.01em;
+  --nova-display-leading: 1.12;
+  --nova-body-leading: 1.45;
+  --nova-measure: 60ch;
+  --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nova-duration-reveal: 320ms;
+  --nova-motion-distance-md: 10px;
+  --nova-motion-duration-base: 200ms;
+  --nova-motion-duration-slow: 320ms;
+  --nova-motion-stagger-step: 40ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+  --nova-motion-spotlight-color: rgba(15, 108, 189, 0.08);
+}
+
+/* Material 3 — Material You / tonal / shape-xl (ressort critique partagé 1.8) */
+[data-nova-univers="material-3"] {
+  --nova-display-tracking: 0;
+  --nova-display-leading: 1.15;
+  --nova-body-leading: 1.5;
+  --nova-measure: 60ch;
+  --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nova-duration-reveal: 280ms;
+  --nova-motion-distance-md: 12px;
+  --nova-motion-duration-base: 200ms;
+  --nova-motion-duration-slow: 300ms;
+  --nova-motion-stagger-step: 40ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+  --nova-motion-spotlight-color: rgba(103, 80, 164, 0.1);
+}
+
 /* Canvas pale (attribut canvas, pas un univers) */
 [data-nova-canvas="pale"] {
   --nova-display-tracking: -0.024em;

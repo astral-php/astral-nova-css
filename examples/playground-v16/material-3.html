@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="material-3" data-nova-mode="light" data-nova-surface="raw" data-pg-force-univers data-pg-keep-theme>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS 1.8 — Material Design 3, port fidèle de la démo esquisse.">
+  <title>Astral Nova — Thème Material Design 3</title>
+  <link rel="stylesheet" href="../../dist/nova.css?v=18-195">
+  <link rel="stylesheet" href="./playground.css?v=18-195">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+
+  <header class="pg-m3-topbar">
+    <strong>Astral Nova • Material Design 3</strong>
+    <div class="pg-m3-row">
+      <nav class="pg-m3-nav-mini" aria-label="Univers 1.8">
+        <a href="./univers.html">Univers</a>
+        <a href="./apple-design.html">Apple</a>
+        <a href="./fluent-2.html">Fluent 2</a>
+        <a href="./material-3.html" aria-current="page">Material 3</a>
+      </nav>
+      <button type="button" class="nova-btn" data-pg-m3-scheme>Mode Clair / Sombre</button>
+    </div>
+  </header>
+
+  <main id="main" class="pg-m3-demo">
+    <section class="nova-card nova-card--elevated">
+      <h2 style="margin-top:0;font-weight:500">Boutons Ripple &amp; Badges</h2>
+      <div class="pg-m3-row" style="margin-bottom:16px">
+        <button type="button" class="nova-btn nova-btn-primary">Filled Button</button>
+        <button type="button" class="nova-btn nova-btn-tonal">Tonal Button</button>
+        <button type="button" class="nova-btn">Outlined Button</button>
+        <button type="button" class="nova-btn nova-btn-primary" data-nova-modal-open="material-modal">Ouvrir un Dialog</button>
+      </div>
+      <div class="pg-m3-row">
+        <span class="nova-badge">Chip Standard</span>
+        <span class="nova-badge nova-badge-success">Actif</span>
+        <span class="nova-badge nova-badge-warning">En attente</span>
+        <span class="nova-badge nova-badge-danger">Erreur</span>
+      </div>
+    </section>
+
+    <section class="pg-m3-grid">
+      <div class="nova-card">
+        <h3 style="margin-top:0;font-weight:500">Champ Outlined M3</h3>
+        <div class="nova-field">
+          <label class="nova-label" for="m3-input">Adresse e-mail</label>
+          <input id="m3-input" class="nova-input" type="email" placeholder="utilisateur@exemple.fr">
+        </div>
+      </div>
+      <div class="nova-card">
+        <h3 style="margin-top:0;font-weight:500">Interrupteur Material You</h3>
+        <label class="pg-m3-toggle">
+          <input class="pg-m3-toggle__control" type="checkbox" checked>
+          <span>Synchronisation cloud automatique</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="nova-card" data-pg-m3-tabs>
+      <div class="pg-m3-tabs-nav" role="tablist" aria-label="Sections Material 3">
+        <button type="button" class="pg-m3-tab" role="tab" aria-selected="true">Présentation</button>
+        <button type="button" class="pg-m3-tab" role="tab" aria-selected="false">Design Tokens</button>
+        <button type="button" class="pg-m3-tab" role="tab" aria-selected="false">Motion &amp; Ripple</button>
+      </div>
+      <div class="pg-m3-tab-panel is-active" role="tabpanel">
+        <p style="margin:0">Les composants utilisent les formes pilules, les élévations tonales et les espacements sur grille de 4dp/8dp propres à Material Design 3.</p>
+      </div>
+      <div class="pg-m3-tab-panel" role="tabpanel" hidden>
+        <p style="margin:0">Variables CSS sémantiques : <code>--nova-primary</code>, <code>--nova-surface-container</code>, <code>--nova-radius-modal</code> (28px · shape-xl).</p>
+      </div>
+      <div class="pg-m3-tab-panel" role="tabpanel" hidden>
+        <p style="margin:0">Chaque bouton et onglet intègre automatiquement l’effet d’onde tactile <strong>Ripple</strong> via <code>material-3-effects.js</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="nova-modal" id="material-modal" aria-labelledby="material-modal-title">
+    <div class="nova-modal-header">
+      <h3 class="nova-modal-title" id="material-modal-title">Dialog Material 3</h3>
+    </div>
+    <p class="nova-text-muted" style="margin:0">
+      Cette boîte de dialogue utilise l’arrondi signature de <strong>28px</strong> (<code>--nova-radius-modal</code>) et l’élévation tonale haute.
+    </p>
+    <div class="nova-modal-footer">
+      <button type="button" class="nova-btn" data-nova-modal-close>Annuler</button>
+      <button type="button" class="nova-btn nova-btn-primary" data-nova-modal-close>Confirmer</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./playground.js?v=18-195"></script>
+  <script type="module" src="./material-3-effects.js?v=18-195"></script>
+</body>
+</html>

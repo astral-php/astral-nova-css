@@ -8,13 +8,15 @@ describe('nova direction signatures (1.6)', () => {
     assert.match(index, /direction-signatures\.css/);
   });
 
-  it('couvre les univers et palettes (dont 1.7 métier + 1.8 Apple)', () => {
+  it('couvre les univers et palettes (dont 1.7 métier + 1.8 Apple/Fluent/M3)', () => {
     const css = readFileSync('src/themes/direction-signatures.css', 'utf8');
     for (const u of [
       'atelier-black', 'warm-atelier-light', 'editorial-dark', 'swiss-minimal-light',
       'dev', 'saas-tech-modern', 'premium', 'family',
       'commerce-editorial', 'industrial-precision', 'coastal-living',
       'apple-design',
+      'fluent-2',
+      'material-3',
     ]) {
       assert.match(css, new RegExp(`\\[data-nova-univers="${u}"\\]`));
     }

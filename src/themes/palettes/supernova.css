@@ -1,20 +1,22 @@
-/* Palette supernova — corail / ambre (Apple Design 1.8) */
+/* Palette supernova — corail / ambre (Apple Design 1.8)
+   Surfaces = tokens démo apple-theme (bg-base / elevated / grouped). */
+
 [data-nova-theme="supernova"] {
   color-scheme:light;
 
-  --nova-primary: #a21caf;
-  --nova-primary-hover: #86198f;
+  --nova-primary: #c026d3;
+  --nova-primary-hover: #a21caf;
   --nova-primary-contrast: #fff;
   --nova-background: #f5f5f7;
   --nova-surface: #fff;
-  --nova-surface-hover: #f7eef9;
+  --nova-surface-hover: #ededf4;
   --nova-surface-elevated: #fff;
   --nova-text: #1a1a24;
   --nova-text-muted: #5c5c6e;
   --nova-text-secondary: #5c5c6e;
   --nova-border: #d8d8e0;
   --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
-  --nova-focus-ring: #d946ef;
+  --nova-focus-ring: #c026d3;
   --nova-success: #248a3d;
   --nova-warning: #b25000;
   --nova-danger: #d70015;
@@ -30,6 +32,9 @@
   --nova-info-contrast: #9a3412;
   --nova-accent: var(--nova-primary);
   --nova-gradient-cosmic: linear-gradient(135deg, #f97316 0%, #e11d48 52%, #d946ef 100%);
+  --nova-ambient-glow:
+    radial-gradient(circle at 15% 0%, rgb(249 115 22 / 9%) 0%, transparent 48%),
+    radial-gradient(circle at 85% 8%, rgb(217 70 239 / 7%) 0%, transparent 45%);
 }
 
 [data-nova-theme="supernova"][data-nova-mode="dark"] {
@@ -41,12 +46,12 @@
   --nova-background: #06060c;
   --nova-surface: #14141f;
   --nova-surface-hover: #1e1e2e;
-  --nova-surface-elevated: #1e1e2e;
+  --nova-surface-elevated: #14141f;
   --nova-text: #f0f0fa;
   --nova-text-muted: #a8a8c0;
   --nova-text-secondary: #a8a8c0;
-  --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
-  --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+  --nova-border: color-mix(in oklch, #c8cdff 9%, transparent);
+  --nova-border-strong: color-mix(in oklch, #c8cdff 18%, transparent);
   --nova-focus-ring: #fb7185;
   --nova-success: #32d74b;
   --nova-warning: #ff9f0a;
@@ -63,4 +68,7 @@
   --nova-info-contrast: #fef3c7;
   --nova-accent: var(--nova-primary);
   --nova-gradient-cosmic: linear-gradient(135deg, #fbbf24 0%, #fb7185 52%, #e879f9 100%);
+  --nova-ambient-glow:
+    radial-gradient(circle at 15% 0%, rgb(251 113 133 / 15%) 0%, transparent 50%),
+    radial-gradient(circle at 85% 8%, rgb(251 191 36 / 10%) 0%, transparent 45%);
 }
