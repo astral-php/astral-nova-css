@@ -55,5 +55,8 @@ test('1.8 apple-design scopes card + modal glass', () => {
   assert.match(css, /\.nova-card--interactive/);
   assert.match(css, /\.nova-modal/);
   assert.match(css, /--nova-glass-blur/);
+  assert.match(css, /--nova-radius-card/);
+  assert.match(css, /cubic-bezier\(0\.22, 1, 0\.36, 1\)/);
+  assert.doesNotMatch(css, /1\.56/);
   assert.match(css, /prefers-reduced-motion/);
 });

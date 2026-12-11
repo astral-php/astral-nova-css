@@ -194,7 +194,7 @@
   --nova-motion-spotlight-color: rgba(15, 107, 122, 0.08);
 }
 
-/* Apple Design — HIG fluide, tracking optique */
+/* Apple Design — HIG / Liquid Glass / Fluid (ressort critique, pas d’overshoot) */
 [data-nova-univers="apple-design"] {
   --nova-display-tracking: -0.022em;
   --nova-display-leading: 1.08;

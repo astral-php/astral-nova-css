@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nova CSS 1.8 — Apple Design × nebula / aurora / supernova (cards + modal).">
+  <meta name="description" content="Nova CSS 1.8 — Apple Design : HIG · Liquid Glass · Fluid Interfaces.">
   <title>Apple Design — Nova playground v1.8</title>
-  <link rel="stylesheet" href="../../dist/nova.css?v=18-181">
-  <link rel="stylesheet" href="./playground.css?v=18-181">
+  <link rel="stylesheet" href="../../dist/nova.css?v=18-182">
+  <link rel="stylesheet" href="./playground.css?v=18-182">
 </head>
 <body class="pg">
   <a class="nova-skip-link" href="#main">Aller au contenu</a>
@@ -35,9 +35,9 @@
   <main id="main">
     <section class="pg-ce-hero" aria-labelledby="ap-brand">
       <div class="pg-container pg-ce-hero-inner">
-        <p id="ap-brand" class="pg-ce-brand">Astral · Apple Design</p>
+        <p id="ap-brand" class="pg-ce-brand">HIG · Liquid Glass · Fluid Interfaces</p>
         <h1 class="nova-display">Clarté native. Accent cosmique.</h1>
-        <p class="nova-lead pg-ce-lede">Univers 1.8 — cartes concentriques, modale vitrée, primaire uni. Gradient cosmique = décoratif seulement.</p>
+        <p class="nova-lead pg-ce-lede">Surfaces neutres élevées par la lumière, rayons concentriques calculés, ressorts critiques sans rebond parasite et accents cosmiques calibrés WCAG AA.</p>
         <div class="nova-cluster" style="gap:.75rem;margin-top:1.5rem">
           <button type="button" class="nova-btn nova-btn-primary" data-nova-modal-open="apple-modal">Ouvrir la modale</button>
           <button type="button" class="nova-btn nova-btn-outline">Secondaire</button>
@@ -46,52 +46,72 @@
     </section>
 
     <div class="pg-container nova-stack pg-ce-body">
+      <section class="nova-grid" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem" aria-label="Trois piliers">
+        <article class="nova-card">
+          <p class="nova-eyebrow" style="margin:0">HIG</p>
+          <h2 class="nova-heading" style="font-size:1.1rem;margin:.45rem 0">Élévation &amp; cibles</h2>
+          <p class="nova-text-muted" style="margin:0">Surfaces neutres, ombres lumineuses, hit ≥44px, focus-visible.</p>
+        </article>
+        <article class="nova-card">
+          <p class="nova-eyebrow" style="margin:0">Liquid Glass</p>
+          <h2 class="nova-heading" style="font-size:1.1rem;margin:.45rem 0">Matériau vitré</h2>
+          <p class="nova-text-muted" style="margin:0">Navbar + modale · blur 22px / saturate 185% · bordure spéculaire.</p>
+        </article>
+        <article class="nova-card">
+          <p class="nova-eyebrow" style="margin:0">Fluid</p>
+          <h2 class="nova-heading" style="font-size:1.1rem;margin:.45rem 0">Ressort critique</h2>
+          <p class="nova-text-muted" style="margin:0"><code>ease-out</code> damping 1.0 — compression <code>:active</code> sans overshoot.</p>
+        </article>
+      </section>
+
       <section class="nova-stack" style="gap:1rem" aria-labelledby="ap-cards">
         <header>
           <h2 id="ap-cards" class="nova-heading" style="margin:0">Cartes concentriques</h2>
-          <p class="nova-text-muted" style="margin:.4rem 0 0;max-width:var(--nova-measure,62ch)">Rayon externe xl + surface interne groupée — héritage HIG de l’esquisse.</p>
+          <p class="nova-text-muted" style="margin:.4rem 0 0;max-width:var(--nova-measure,62ch)">
+            <code>radius-card = radius-inner + card-pad</code> — formule HIG.
+          </p>
         </header>
         <div class="nova-grid" style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem">
           <article class="nova-card nova-card--interactive" tabindex="0">
-            <p class="nova-eyebrow" style="margin:0">Nebula</p>
-            <h3 class="nova-heading" style="font-size:1.15rem;margin:.5rem 0">Carte interactive</h3>
-            <p class="nova-text-muted" style="margin:0">Hover léger, compression au press — sans Motion packagée.</p>
+            <p class="nova-eyebrow" style="margin:0">Interactive</p>
+            <h3 class="nova-heading" style="font-size:1.15rem;margin:.5rem 0">Carte tactile</h3>
+            <p class="nova-text-muted" style="margin:0">Hover léger, scale au press — transform only.</p>
             <div class="nova-card-inner">
-              <p style="margin:0;font-size:.92rem">Couche interne (rayon md) pour contenu secondaire.</p>
+              <p style="margin:0;font-size:.92rem">Couche interne groupée (rayon calculé).</p>
             </div>
           </article>
           <article class="nova-card">
             <p class="nova-eyebrow" style="margin:0">Surface</p>
-            <h3 class="nova-heading" style="font-size:1.15rem;margin:.5rem 0">Carte statique</h3>
-            <p class="nova-text-muted" style="margin:0">Ombre elevated + filet — tokens <code>--nova-shadow-elevated</code>.</p>
+            <h3 class="nova-heading" style="font-size:1.15rem;margin:.5rem 0">Élevée par la lumière</h3>
+            <p class="nova-text-muted" style="margin:0">Highlight haut + ombre douce — pas de bordure lourde.</p>
             <div class="nova-card-inner">
-              <p style="margin:0;font-size:.92rem">Idéal pour métadonnées, prix, ou résumé.</p>
+              <p style="margin:0;font-size:.92rem">Métadonnées, prix, résumé.</p>
             </div>
           </article>
         </div>
       </section>
 
       <section class="pg-ce-sheet" aria-labelledby="ap-banner">
-        <h2 id="ap-banner" class="nova-heading" style="margin-top:0">Bandeau cosmique (décoratif)</h2>
+        <h2 id="ap-banner" class="nova-heading" style="margin-top:0">Accent cosmique (décoratif)</h2>
         <div role="img" aria-label="Dégradé cosmique décoratif" style="height:6rem;border-radius:var(--nova-radius-lg);border:1px solid var(--nova-border);background:var(--nova-gradient-cosmic,var(--nova-primary-soft))"></div>
-        <p class="nova-text-muted" style="margin:.85rem 0 0;max-width:var(--nova-measure,62ch)">Pas sur le CTA — le bouton primaire reste uni pour le contraste AA.</p>
+        <p class="nova-text-muted" style="margin:.85rem 0 0;max-width:var(--nova-measure,62ch)">Le CTA reste un primaire uni calibré AA — le gradient n’est jamais le bouton.</p>
       </section>
     </div>
   </main>
 
   <dialog class="nova-modal" id="apple-modal" aria-labelledby="apple-modal-title">
     <div class="nova-modal-header">
-      <h2 class="nova-heading" id="apple-modal-title" style="margin:0;font-size:1.25rem">Feuille vitrée</h2>
+      <h2 class="nova-heading" id="apple-modal-title" style="margin:0;font-size:1.25rem">Feuille Liquid Glass</h2>
       <button class="nova-btn nova-btn-secondary nova-btn-sm" type="button" data-nova-modal-close aria-label="Fermer">✕</button>
     </div>
     <div class="nova-modal-body">
-      <p style="margin:0">Modale Liquid Glass : flou saturé, bordure spéculaire, scrim. Contrôleur Nova (<code>data-nova-modal-open</code>) — pas de handlers inline de l’esquisse.</p>
+      <p style="margin:0">Flou saturé, bordure spéculaire, scrim. Ressort critique sans rebond parasite. Contrôleur Nova — pas de handlers inline.</p>
     </div>
     <div class="nova-modal-footer">
       <button class="nova-btn nova-btn-primary" type="button" data-nova-modal-close>Compris</button>
     </div>
   </dialog>
 
-  <script type="module" src="./playground.js?v=18-181"></script>
+  <script type="module" src="./playground.js?v=18-182"></script>
 </body>
 </html>

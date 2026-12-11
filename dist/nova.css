@@ -1662,26 +1662,43 @@
   [data-nova-univers="apple-design"] {
     --nova-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
     --nova-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
-    --nova-radius-sm: .5rem;
-    --nova-radius-md: .75rem;
-    --nova-radius-lg: 1.125rem;
-    --nova-radius-xl: 1.5rem;
-    --nova-shadow-card: 0 4px 20px color-mix(in oklch, var(--nova-text, #0d0d16) 8%, transparent);
     --nova-container-width: 72rem;
     --nova-text-display: clamp(2rem, 3.4vw, 3rem);
     --nova-surface-mode: raw;
-    --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 74%, transparent);
-    --nova-glass-border: color-mix(in oklch, var(--nova-surface) 68%, transparent);
-    --nova-glass-blur: blur(22px) saturate(185%);
-    --nova-shadow-elevated: 0 4px 20px color-mix(in oklch, var(--nova-text) 8%, transparent),
-    0 1px 2px color-mix(in oklch, var(--nova-text) 6%, transparent);
-    --nova-shadow-floating: 0 18px 44px color-mix(in oklch, var(--nova-text) 14%, transparent),
-    0 2px 6px color-mix(in oklch, var(--nova-text) 8%, transparent);
-    --nova-backdrop-scrim: color-mix(in oklch, var(--nova-text) 32%, transparent);
+    --nova-display-tracking: -.022em;
+    --nova-measure: 62ch;
+    --nova-radius-card-inner: .75rem;
+    --nova-card-pad: 1.25rem;
+    --nova-radius-card: calc(var(--nova-radius-card-inner) + var(--nova-card-pad));
+    --nova-radius-sm: .5rem;
+    --nova-radius-md: var(--nova-radius-card-inner);
+    --nova-radius-lg: 1.125rem;
+    --nova-radius-xl: var(--nova-radius-card);
     --nova-surface-grouped: var(--nova-surface-hover);
-    --nova-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
-    --nova-duration-fast: .12s;
+    --nova-shadow-card: 0 1px 2px color-mix(in oklch, var(--nova-text, #0d0d16) 4%, transparent),
+    0 8px 24px color-mix(in oklch, var(--nova-text, #0d0d16) 6%, transparent);
+    --nova-shadow-elevated: 0 1px 0 oklch(100% 5.96046e-8 none / .8),
+    0 4px 20px color-mix(in oklch, var(--nova-text) 7%, transparent),
+    0 1px 2px color-mix(in oklch, var(--nova-text) 5%, transparent);
+    --nova-shadow-floating: 0 1px 0 oklch(100% 5.96046e-8 none / .55),
+    0 18px 44px color-mix(in oklch, var(--nova-text) 12%, transparent),
+    0 2px 6px color-mix(in oklch, var(--nova-text) 7%, transparent);
+    --nova-glass-bg: color-mix(in oklch, var(--nova-surface) 74%, transparent);
+    --nova-glass-border: oklch(100% 5.96046e-8 none / .68);
+    --nova-glass-blur: blur(22px) saturate(185%);
+    --nova-backdrop-scrim: color-mix(in oklch, var(--nova-text) 32%, transparent);
+    --nova-ambient-glow: radial-gradient(circle at 12% 0%, color-mix(in oklch, var(--nova-primary) 9%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 88% 8%, color-mix(in oklch, var(--nova-info, var(--nova-primary)) 7%, transparent) 0%, transparent 45%);
+    --nova-ease-out: cubic-bezier(.22, 1, .36, 1);
+    --nova-ease-spring: var(--nova-ease-out);
+    --nova-duration-fast: .1s;
     --nova-duration-normal: .26s;
+  }
+
+  html[data-nova-univers="apple-design"] body.pg {
+    background-color: var(--nova-background);
+    background-image: var(--nova-ambient-glow);
+    background-attachment: fixed;
   }
 
   [data-nova-univers="apple-design"][data-nova-mode="dark"] {
@@ -1692,16 +1709,36 @@
     --nova-shadow-floating: 0 24px 60px oklch(0% none none / .68),
     inset 0 1px 0 oklch(100% 5.96046e-8 none / .1);
     --nova-backdrop-scrim: oklch(9.19558% .0228992 280.915 / .65);
+    --nova-shadow-card: 0 8px 28px oklch(0% none none / .4);
+  }
+
+  [data-nova-univers="apple-design"] .nova-btn {
+    min-height: 2.75rem;
+    transition: transform var(--nova-duration-fast) var(--nova-ease-out),
+    background-color var(--nova-duration-fast) ease,
+    box-shadow var(--nova-duration-fast) ease,
+    border-color var(--nova-duration-fast) ease;
+  }
+
+  [data-nova-univers="apple-design"] .nova-btn:active:not(:disabled) {
+    transform: scale(.97);
+  }
+
+  [data-nova-univers="apple-design"] .nova-btn:focus-visible {
+    outline: 2px solid var(--nova-focus-ring, var(--nova-primary));
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px var(--nova-primary-soft);
   }
 
   [data-nova-univers="apple-design"] .nova-card {
+    padding: var(--nova-card-pad);
     background: var(--nova-surface-elevated, var(--nova-surface));
     border: 1px solid var(--nova-border);
-    border-radius: var(--nova-radius-xl);
+    border-radius: var(--nova-radius-card);
     box-shadow: var(--nova-shadow-elevated);
-    transition: transform var(--nova-duration-normal, .26s) var(--nova-ease-out, ease),
-    border-color var(--nova-duration-normal, .26s) ease;
-    padding: 1.25rem;
+    transition: transform var(--nova-duration-normal) var(--nova-ease-spring),
+    border-color var(--nova-duration-normal) ease,
+    box-shadow var(--nova-duration-normal) var(--nova-ease-out);
   }
 
   [data-nova-univers="apple-design"] .nova-card--interactive {
@@ -1718,15 +1755,15 @@
   }
 
   [data-nova-univers="apple-design"] .nova-card-inner {
+    padding: var(--nova-radius-card-inner);
     background: var(--nova-surface-grouped, var(--nova-surface-hover));
-    border-radius: var(--nova-radius-md);
+    border-radius: var(--nova-radius-card-inner);
     margin-top: 1rem;
-    padding: 1rem;
   }
 
   [data-nova-univers="apple-design"] .nova-modal {
     border: 1px solid var(--nova-glass-border);
-    border-radius: var(--nova-radius-xl);
+    border-radius: var(--nova-radius-card);
     background: var(--nova-glass-bg);
     width: min(100% - 2rem, 28.75rem);
     max-width: 28.75rem;
@@ -1741,8 +1778,21 @@
     backdrop-filter: blur(8px);
   }
 
+  [data-nova-univers="apple-design"] .pg-nav {
+    z-index: 40;
+    max-width: calc(var(--nova-container-width, 72rem) + 2rem);
+    border: 1px solid var(--nova-glass-border);
+    border-radius: var(--nova-radius-xl, 1.5rem);
+    background: var(--nova-glass-bg);
+    box-shadow: var(--nova-shadow-elevated);
+    backdrop-filter: var(--nova-glass-blur);
+    margin-inline: auto;
+    position: sticky;
+    top: .75rem;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    [data-nova-univers="apple-design"] .nova-card--interactive:hover, [data-nova-univers="apple-design"] .nova-card--interactive:active {
+    [data-nova-univers="apple-design"] .nova-btn:active:not(:disabled), [data-nova-univers="apple-design"] .nova-card--interactive:hover, [data-nova-univers="apple-design"] .nova-card--interactive:active {
       transform: none;
     }
   }
