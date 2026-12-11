@@ -17,6 +17,9 @@ test('soft-harmonize respects raw / family opt-out', async () => {
   assert.ok(css.includes('data-nova-surface="raw"'));
   assert.ok(css.includes('data-nova-univers="family"'));
   assert.ok(css.includes('storybook-parchment'));
+  /* A10 — identité forte aussi hors soft quand palette posée */
+  assert.ok(css.includes('data-nova-univers="editorial-dark"'));
+  assert.ok(css.includes('data-nova-univers="dev"'));
   /* bg teinté exclu quand canvas pale (sinon écrase le blanc Premium) */
   assert.ok(css.includes('data-nova-canvas="pale"'));
 });
@@ -43,7 +46,9 @@ test('canvas-pale only targets eligible themes', async () => {
   assert.ok(css.includes('data-nova-canvas="pale"'));
   assert.ok(css.includes('swiss-minimal-light'));
   assert.ok(css.includes('saas-tech-modern'));
-  assert.ok(css.includes('[data-nova-univers="premium"][data-nova-theme]'));
+  assert.ok(css.includes('[data-nova-univers="premium"]'));
+  assert.ok(css.includes('data-nova-univers="family"'));
+  assert.ok(css.includes('data-nova-univers="editorial-dark"'));
   assert.ok(css.includes('--nova-background: #ffffff'));
   /* Pale = bg page seulement — pas d’écrasement des surfaces teintées */
   assert.equal((css.match(/--nova-surface:/g) || []).length, 0);

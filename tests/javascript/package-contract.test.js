@@ -16,6 +16,7 @@ test('NPM exports expose source modules and both generated CSS bundles', async (
     assert.ok(pkg.exports[key], `Missing package export: ${key}`);
   }
   assert.match(pkg.version, /^1\.6\.\d+(-dev)?$/);
+  assert.match(JSON.parse(await read('composer.json')).version, /^1\.6\.\d+(-dev)?$/);
   assert.ok(pkg.files.includes('src'));
   assert.ok(pkg.files.includes('dist'));
 });

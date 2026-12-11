@@ -1,6 +1,6 @@
-import { theme } from '../../src/javascript/theme.js?v=16-161';
-import { createInteractions, showToast } from '../../src/javascript/components.js?v=16-161';
-import { createMotion, motion } from '../../src/javascript/motion.js?v=16-161';
+import { theme } from '../../src/javascript/theme.js?v=16-162';
+import { createInteractions, showToast } from '../../src/javascript/components.js?v=16-162';
+import { createMotion, motion } from '../../src/javascript/motion.js?v=16-162';
 
 if (typeof window !== 'undefined') {
   window.Nova = {
@@ -119,7 +119,7 @@ function ensureHubStyles() {
   if (document.querySelector('link[data-pg-hub-css]')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = './hub.css?v=16-161';
+  link.href = './hub.css?v=16-162';
   link.dataset.pgHubCss = '1';
   document.head.appendChild(link);
 }
@@ -714,7 +714,7 @@ function ensureMotionStylesheet() {
   }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '../../dist/nova-motion.css?v=16-161';
+  link.href = '../../dist/nova-motion.css?v=16-162';
   link.dataset.novaMotionCss = '1';
   document.head.appendChild(link);
 }

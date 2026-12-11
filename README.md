@@ -1,13 +1,13 @@
 # Astral Nova CSS
 
 [![Node](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
-[![Version](https://img.shields.io/badge/version-1.6.1-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.6.2-blue)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Tests](https://img.shields.io/badge/tests-npm%20test-9933CC)](./package.json)
 
 **Nova est le moteur CSS et le système visuel partagé des applications Astral.** Il fournit tokens de design, thèmes de couleur, composants réutilisables, utilitaires de mise en page et comportements JavaScript optionnels. Ce n’est **pas** un remplacement de Tailwind CSS, Bootstrap ou d’un autre framework CSS.
 
-> Statut : **`1.6.1`** — stabilisation audit P0 (check agrégé, lifecycle Motion, CDN merge, progress GPU) · playground-v16 · baseline **1.5.0** toujours gelée (`docs/v1.5/FREEZE.md`).
+> Statut : **`1.6.2`** — cascade a11y A06–A15 · précédent **1.6.1** (audit P0) · baseline **1.5.0** gelée (`docs/v1.5/FREEZE.md`).
 
 ## Principes
 
@@ -81,6 +81,7 @@ Servir la racine du dépôt en HTTP (les modules ES ne chargent pas correctement
 
 ## Releases notables
 
+- **`1.6.2`** — A06–A15 cascade thème/canvas + overlays Escape + shell/tabs a11y
 - **`1.6.1`** — A01–A05 audit P0 · `check:accessibility` · custom-media build-safe · skill `design-system-audit`
 - **`1.6.0`** — motion opt-in (`data-nova-motion`), direction-signatures, playground-v16 — `docs/v1.6/` · Vite = `astral-vite-nova` 1.0
 - **`1.5.0`** — contrat Premium figé (univers, canvas pale, anti-flashy, forms/feedback) — `docs/v1.5/FREEZE.md`
@@ -91,11 +92,11 @@ Servir la racine du dépôt en HTTP (les modules ES ne chargent pas correctement
 ## CDN (JS unique)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.1/dist/nova.min.css">
-<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.1/dist/nova.iife.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.2/dist/nova.min.css">
+<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.2/dist/nova.iife.min.js"></script>
 <!-- Motion opt-in (séparé) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.1/dist/nova-motion.min.css">
-<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.1/dist/nova-motion.iife.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.2/dist/nova-motion.min.css">
+<script src="https://cdn.jsdelivr.net/gh/astral-php/astral-nova-css@1.6.2/dist/nova-motion.iife.min.js"></script>
 <script>
   Nova.createInteractions();
   Nova.theme.set('green');

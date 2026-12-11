@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.6.2 — Cascade & a11y (2026-12-11)
+
+- **A06** : `setMode('system')` écoute `prefers-color-scheme` (+ `disposeModeListener`).
+- **A07** : normalisation univers ↔ canvas/mode (pale bloqué, atelier-black dark, préférence conservée).
+- **A08/A09** : `canvas-pale.css` aligné JS (exclusions identité forte + premium sans palette).
+- **A10** : `soft-harmonize` exclut aussi `editorial-dark` / `dev`.
+- **A11** : Escape ferme le **dernier** overlay seulement.
+- **A12** : drawer pose `inert` sur le fond + filtre focus robuste.
+- **A13** : shell `aria-hidden` seulement en overlay `≤64rem`.
+- **A14** : `createInteractions` WeakMap / destroy idempotent.
+- **A15** : tabs orientation + Home/End + scope `[data-nova-tabs]`.
+
 ## 1.6.1 — Stabilisation audit P0 (2026-12-11)
 
 - **A01** : `npm run check:theme` scanne toutes les palettes/univers sans argument — `npm run check` atteint le build.

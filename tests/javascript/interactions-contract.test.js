@@ -40,5 +40,8 @@ test('tabs support arrow-key navigation', async () => {
   const source = await read('src/javascript/components.js');
   assert.match(source, /ArrowRight/u);
   assert.match(source, /ArrowLeft/u);
-  assert.match(source, /tabs\[\(index \+ next \+ tabs\.length\) % tabs\.length\]/u);
+  assert.match(source, /aria-orientation/u);
+  assert.match(source, /Home/u);
+  assert.match(source, /End/u);
+  assert.match(source, /activateTab/u);
 });
