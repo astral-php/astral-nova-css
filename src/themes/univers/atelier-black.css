@@ -100,5 +100,6 @@
 [data-nova-univers="atelier-black"][data-nova-mode="light"],
 [data-nova-univers="atelier-noir"][data-nova-mode="light"] {
   color-scheme: dark;
+
   /* même tokens dark : pas de variante claire */
 }

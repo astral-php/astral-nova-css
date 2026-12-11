@@ -148,6 +148,7 @@
   gap: clamp(var(--nova-space-8), 4vw, var(--nova-space-12));
   align-items: center;
   box-sizing: border-box;
+
   /* Même chasse horizontale que .pg-container / --nova-gutter (pas --nova-space-6) */
   width: min(calc(100% - 2 * var(--nova-gutter, 1.5rem)), var(--nova-container-width, 74rem));
   max-width: none;
@@ -201,6 +202,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(2rem, 4vw, 3.5rem);
+
   /* Bottom plus court : le fond suit le contenu (évite le vide sous les CTA) */
   padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.75rem, 3.5vw, 2.75rem);
 }

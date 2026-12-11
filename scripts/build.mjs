@@ -1,13 +1,26 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { bundle } from 'lightningcss';
+import { bundle, Features } from 'lightningcss';
 import * as esbuild from 'esbuild';
 
 const outputDir = 'dist';
 await mkdir(outputDir, { recursive: true });
 
+// drafts.customMedia parse seulement ; include force l’expansion (sinon @media (--nova-*) reste brut).
+const cssBundleOptions = {
+  drafts: {
+    customMedia: true,
+  },
+  include: Features.CustomMediaQueries,
+  sourceMap: false,
+};
+
 // --- Core CSS ---
 for (const [filename, minify] of [['nova.css', false], ['nova.min.css', true]]) {
-  const result = bundle({ filename: 'src/core/index.css', minify, sourceMap: false });
+  const result = bundle({
+    filename: 'src/core/index.css',
+    minify,
+    ...cssBundleOptions,
+  });
   await writeFile(`${outputDir}/${filename}`, result.code);
 }
 
@@ -35,7 +48,11 @@ for (const [filename, minify] of [
   ['nova-motion.css', false],
   ['nova-motion.min.css', true],
 ]) {
-  const result = bundle({ filename: 'src/motion/index.css', minify, sourceMap: false });
+  const result = bundle({
+    filename: 'src/motion/index.css',
+    minify,
+    ...cssBundleOptions,
+  });
   await writeFile(`${outputDir}/${filename}`, result.code);
 }
 

@@ -188,7 +188,7 @@
   overflow-wrap: anywhere;
 }
 
-@media (width <= 40rem) {
+@media (--nova-sm) {
   .nova-description-list > div {
     align-items: flex-start;
     flex-direction: column;
@@ -293,7 +293,11 @@
   height: 100%;
   border-radius: inherit;
   background: var(--nova-primary);
-  transition: width var(--nova-transition-normal, 220ms ease);
+
+  /* Préférer --nova-progress: 0–1 (GPU). Legacy style="width:…" reste supporté. */
+  transform: scaleX(var(--nova-progress, 1));
+  transform-origin: left center;
+  transition: transform var(--nova-transition-normal, 220ms ease);
 }
 
 .nova-progress--success .nova-progress__bar {

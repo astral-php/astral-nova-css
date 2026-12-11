@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.6.1 — Stabilisation audit P0 (2026-12-11)
+
+- **A01** : `npm run check:theme` scanne toutes les palettes/univers sans argument — `npm run check` atteint le build.
+- **A02** : fusion CDN `Object.assign(window.Nova ?? {}, …)` (core + motion) sans écraser les extensions.
+- **A03** : `motion.destroy()` nettoie listeners, RAF, marqueurs `data-nova-motion-*-bound` ; `disable()` délègue.
+- **A04** : `options.root` mémorisé — requêtes Motion scopées via `queryAll`.
+- **A05** : Motion ne ferme plus les dialogs (`dialog.close`) — propriétaire = `components.js`.
+- Progress : `transform: scaleX(var(--nova-progress))` (legacy `width:` inline OK).
+- Breakpoints : `src/core/breakpoints.css` + LightningCSS `drafts.customMedia` + `include: Features.CustomMediaQueries` (expand réel au build ; hors `@layer`).
+- `check:accessibility` : contraste hex palettes.
+- Skill agents : `.agents/skills/design-system-audit/`.
+- Playground-v16 : cache-bust 1.6.1, progress `--nova-progress`, lien smoke Vite relatif.
+- Gate `lint:css` : stylelint calibré design system + inclus dans `npm run check`.
+- Dist : aucune `@media (--nova-*)` résiduelle (test contrat).
+
 ## 1.6.0 — Motion + direction (2026-12-06)
 
 - **Motion opt-in** : `data-nova-motion="on"|"off"`, sources `src/motion/`, bundles `dist/nova-motion(.min).css` + IIFE — non chargé par défaut avec le core.

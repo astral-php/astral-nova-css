@@ -1,6 +1,7 @@
 /**
- * Astral Nova CSS — Contrôleur Motion Opt-In (1.6)
+ * Astral Nova CSS — Contrôleur Motion Opt-In (1.6.1)
  * Activation : <html data-nova-motion="on"> puis createMotion().init() / auto-init CDN.
+ * Fermeture des dialogs = components.js (A05) — Motion n’appelle pas dialog.close().
  */
 
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
@@ -19,12 +20,33 @@ export class NovaMotionController {
   constructor() {
     this.observer = null;
     this.rafScrollPending = false;
+    this.scrollRafId = null;
+    this.root = typeof document !== 'undefined' ? document.documentElement : null;
     this.boundOnScroll = this.handleScroll.bind(this);
     this.boundOnResize = this.repositionAllTabs.bind(this);
+    this.cleanupCallbacks = [];
+  }
+
+  addCleanup(target, type, listener, options) {
+    target.addEventListener(type, listener, options);
+    this.cleanupCallbacks.push(() => target.removeEventListener(type, listener, options));
+  }
+
+  scopeRoot() {
+    return this.root || document.documentElement;
+  }
+
+  queryAll(selector) {
+    const root = this.scopeRoot();
+    if (root === document.documentElement || root === document.body) {
+      return document.querySelectorAll(selector);
+    }
+    return root.querySelectorAll(selector);
   }
 
   init(options = {}) {
     const root = options.root || document.documentElement;
+    this.root = root;
     if (options.enable === true) {
       root.setAttribute('data-nova-motion', 'on');
     }
@@ -37,7 +59,6 @@ export class NovaMotionController {
     this.assignStaggerIndices();
     this.initScrollReveal();
     this.initTabs();
-    this.initModals();
     this.initNavigation();
     this.initPointerEffects();
     this.initScrollProgress();
@@ -46,22 +67,44 @@ export class NovaMotionController {
   }
 
   enable() {
-    document.documentElement.setAttribute('data-nova-motion', 'on');
-    return this.init();
+    const root = this.scopeRoot();
+    root.setAttribute('data-nova-motion', 'on');
+    return this.init({ root });
   }
 
   disable() {
-    const root = document.documentElement;
-    root.setAttribute('data-nova-motion', 'off');
+    this.destroy();
+    this.scopeRoot().setAttribute('data-nova-motion', 'off');
+  }
+
+  destroy() {
+    const root = this.scopeRoot();
     root.removeAttribute('data-nova-motion-ready');
     if (this.observer) {
       this.observer.disconnect();
       this.observer = null;
     }
+    window.removeEventListener('resize', this.boundOnResize);
+    window.removeEventListener('scroll', this.boundOnScroll);
+    this.cleanupCallbacks.splice(0).forEach((cleanup) => cleanup());
+    if (this.scrollRafId !== null && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(this.scrollRafId);
+    }
+    this.scrollRafId = null;
+    this.rafScrollPending = false;
+    this.queryAll('[data-nova-motion-tabs-bound]').forEach((list) => {
+      delete list.dataset.novaMotionTabsBound;
+    });
+    this.queryAll('[data-nova-motion-spotlight-bound]').forEach((element) => {
+      delete element.dataset.novaMotionSpotlightBound;
+    });
+    this.queryAll('[data-nova-motion-magnetic-bound]').forEach((element) => {
+      delete element.dataset.novaMotionMagneticBound;
+    });
   }
 
   refresh() {
-    if (!isMotionEnabled()) {
+    if (!isMotionEnabled(this.scopeRoot())) {
       return;
     }
     this.assignStaggerIndices();
@@ -71,7 +114,7 @@ export class NovaMotionController {
   }
 
   assignStaggerIndices() {
-    document.querySelectorAll('.nova-motion-stagger').forEach((container) => {
+    this.queryAll('.nova-motion-stagger').forEach((container) => {
       const children = Array.from(container.children);
       children.forEach((child, index) => {
         if (!child.style.getPropertyValue('--nova-motion-stagger-index')) {
@@ -88,7 +131,7 @@ export class NovaMotionController {
   }
 
   initScrollReveal() {
-    const targets = document.querySelectorAll(
+    const targets = this.queryAll(
       '.nova-motion-reveal, .nova-motion-mask, .nova-hero',
     );
 
@@ -123,8 +166,12 @@ export class NovaMotionController {
     targets.forEach((el) => this.observer.observe(el));
   }
 
-  initTabs(scope = document) {
-    const tabLists = scope.querySelectorAll('.nova-tabs-list, .nova-tabs [role="tablist"]');
+  initTabs(scope) {
+    const root = scope || this.scopeRoot();
+    const tabLists = (root === document.documentElement || root === document.body)
+      ? document.querySelectorAll('.nova-tabs-list, .nova-tabs [role="tablist"]')
+      : root.querySelectorAll('.nova-tabs-list, .nova-tabs [role="tablist"]');
+
     tabLists.forEach((list) => {
       let indicator = list.querySelector('.nova-tabs-indicator');
       if (!indicator) {
@@ -148,12 +195,13 @@ export class NovaMotionController {
 
       if (!list.dataset.novaMotionTabsBound) {
         list.dataset.novaMotionTabsBound = 'true';
-        list.addEventListener('click', (e) => {
+        const onTabClick = (e) => {
           const tab = e.target.closest('[role="tab"], .nova-tab');
           if (tab && list.contains(tab)) {
             requestAnimationFrame(() => updateIndicator(tab));
           }
-        });
+        };
+        this.addCleanup(list, 'click', onTabClick);
       }
     });
 
@@ -162,32 +210,12 @@ export class NovaMotionController {
   }
 
   repositionAllTabs() {
-    document.querySelectorAll('.nova-tabs-list, .nova-tabs [role="tablist"]').forEach((list) => {
+    this.queryAll('.nova-tabs-list, .nova-tabs [role="tablist"]').forEach((list) => {
       const activeTab = list.querySelector('[aria-selected="true"], .is-active');
       if (activeTab) {
         list.style.setProperty('--nova-tab-x', `${activeTab.offsetLeft}px`);
         list.style.setProperty('--nova-tab-w', String(activeTab.offsetWidth));
       }
-    });
-  }
-
-  initModals() {
-    document.querySelectorAll('[data-nova-modal-close]').forEach((btn) => {
-      if (btn.dataset.novaMotionBound) {
-        return;
-      }
-      btn.dataset.novaMotionBound = 'true';
-      btn.addEventListener('click', () => {
-        const dialog = btn.closest('dialog, .nova-modal');
-        if (!dialog) {
-          return;
-        }
-        if (typeof dialog.close === 'function' && dialog.open) {
-          dialog.close();
-        } else {
-          dialog.classList.remove('is-open');
-        }
-      });
     });
   }
 
@@ -200,37 +228,39 @@ export class NovaMotionController {
       return;
     }
 
-    document.querySelectorAll('.nova-motion-spotlight').forEach((el) => {
+    this.queryAll('.nova-motion-spotlight').forEach((el) => {
       if (el.dataset.novaMotionSpotlightBound) {
         return;
       }
       el.dataset.novaMotionSpotlightBound = 'true';
-      el.addEventListener('pointermove', (e) => {
+      const onPointerMove = (e) => {
         const rect = el.getBoundingClientRect();
         el.style.setProperty('--nova-sx', `${e.clientX - rect.left}px`);
         el.style.setProperty('--nova-sy', `${e.clientY - rect.top}px`);
-      });
+      };
+      this.addCleanup(el, 'pointermove', onPointerMove);
     });
 
-    document.querySelectorAll('.nova-motion-magnetic').forEach((el) => {
+    this.queryAll('.nova-motion-magnetic').forEach((el) => {
       if (el.dataset.novaMotionMagneticBound) {
         return;
       }
       el.dataset.novaMotionMagneticBound = 'true';
       const strength = Number.parseFloat(el.dataset.novaMotionStrength || '0.22');
 
-      el.addEventListener('pointermove', (e) => {
+      const onPointerMove = (e) => {
         const rect = el.getBoundingClientRect();
         const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
         const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
         el.style.setProperty('--nova-mx', `${dx.toFixed(2)}px`);
         el.style.setProperty('--nova-my', `${dy.toFixed(2)}px`);
-      });
-
-      el.addEventListener('pointerleave', () => {
+      };
+      const onPointerLeave = () => {
         el.style.setProperty('--nova-mx', '0px');
         el.style.setProperty('--nova-my', '0px');
-      });
+      };
+      this.addCleanup(el, 'pointermove', onPointerMove);
+      this.addCleanup(el, 'pointerleave', onPointerLeave);
     });
   }
 
@@ -246,7 +276,8 @@ export class NovaMotionController {
     }
     this.rafScrollPending = true;
 
-    requestAnimationFrame(() => {
+    this.scrollRafId = requestAnimationFrame(() => {
+      this.scrollRafId = null;
       this.rafScrollPending = false;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -254,7 +285,7 @@ export class NovaMotionController {
 
       document.documentElement.style.setProperty('--nova-scroll-progress', progress.toFixed(4));
 
-      document.querySelectorAll('.nova-navbar, .nova-header').forEach((nav) => {
+      this.queryAll('.nova-navbar, .nova-header').forEach((nav) => {
         nav.dataset.scrolled = scrollTop > 16 ? 'true' : 'false';
       });
     });
@@ -283,7 +314,8 @@ if (typeof document !== 'undefined') {
 
 if (typeof window !== 'undefined') {
   window.NovaMotion = motion;
-  window.Nova = window.Nova ?? {};
-  window.Nova.motion = motion;
-  window.Nova.createMotion = createMotion;
+  window.Nova = Object.assign(window.Nova ?? {}, {
+    motion,
+    createMotion,
+  });
 }

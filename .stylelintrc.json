@@ -10,7 +10,32 @@
     "at-rule-no-unknown": [
       true,
       {
-        "ignoreAtRules": ["theme"]
+        "ignoreAtRules": ["theme", "custom-media"]
+      }
+    ],
+    "import-notation": null,
+    "color-hex-length": null,
+    "color-function-notation": null,
+    "color-function-alias-notation": null,
+    "alpha-value-notation": null,
+    "value-keyword-case": null,
+    "no-descending-specificity": null,
+    "custom-property-empty-line-before": null,
+    "selector-not-notation": null,
+    "length-zero-no-unit": null,
+    "block-no-empty": null,
+    "comment-empty-line-before": [
+      "always",
+      {
+        "except": ["first-nested"],
+        "ignore": ["stylelint-commands", "after-comment"]
+      }
+    ],
+    "rule-empty-line-before": [
+      "always-multi-line",
+      {
+        "except": ["first-nested"],
+        "ignore": ["after-comment", "inside-block"]
       }
     ]
   }

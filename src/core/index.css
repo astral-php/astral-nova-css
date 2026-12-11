@@ -1,5 +1,7 @@
 @layer nova.reset, nova.tokens, nova.themes, nova.components, nova.utilities, nova.accessibility;
 
+/* @custom-media hors layer — LightningCSS ne les expanse pas depuis un @layer. */
+@import url("./breakpoints.css");
 @import url("./reset.css") layer(nova.reset);
 @import url("./tokens.css") layer(nova.tokens);
 @import url("../themes/index.css") layer(nova.themes);

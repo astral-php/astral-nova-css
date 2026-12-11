@@ -15,7 +15,7 @@ test('NPM exports expose source modules and both generated CSS bundles', async (
   ]) {
     assert.ok(pkg.exports[key], `Missing package export: ${key}`);
   }
-  assert.match(pkg.version, /^1\.6\.0(-dev)?$/);
+  assert.match(pkg.version, /^1\.6\.\d+(-dev)?$/);
   assert.ok(pkg.files.includes('src'));
   assert.ok(pkg.files.includes('dist'));
 });
@@ -26,6 +26,14 @@ test('Composer metadata exposes the same Nova asset families', async () => {
   for (const key of ['assets', 'themes', 'components', 'layouts', 'utilities', 'accessibility', 'javascript', 'stylesheet']) {
     assert.ok(assets[key], `Missing Composer Nova asset mapping: ${key}`);
   }
+});
+
+test('built CSS expands @custom-media (no raw --nova-* media left)', async () => {
+  const css = await read('dist/nova.min.css');
+  assert.equal((css.match(/@custom-media/g) || []).length, 0);
+  assert.equal((css.match(/@media \(--nova-/g) || []).length, 0);
+  assert.match(css, /@media \(width<=40rem\)/);
+  assert.match(css, /scaleX\(var\(--nova-progress/);
 });
 
 test('main CSS entry point imports every foundation and component index', async () => {

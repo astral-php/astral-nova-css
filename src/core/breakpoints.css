@@ -1,0 +1,8 @@
+/* Breakpoints Nova — expansés au build (LightningCSS drafts.customMedia). */
+@custom-media --nova-xs (width <= 30rem);
+@custom-media --nova-sm (width <= 40rem);
+@custom-media --nova-md (width <= 64rem);
+@custom-media --nova-lg (width >= 48rem);
+@custom-media --nova-marketing-sm (width <= 960px);
+@custom-media --nova-marketing-xs (width <= 640px);
+@custom-media --nova-marketing-md (width >= 720px);
