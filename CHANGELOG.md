@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0-dev — Univers métier (en cours)
+
+- **Palettes** : `mineral`, `cobalt-steel`, `ocean`.
+- **Univers** : `commerce-editorial`, `industrial-precision`, `coastal-living` (+ alias `commerce` / `industrial` / `coastal`).
+- Signatures direction + registre JS · canvas pale bloqué · soft-harmonize opt-out identité.
+- Playground : `commerce-editorial.html`, `industrial-precision.html`, `coastal-living.html`.
+
 ## 1.6.2 — Cascade & a11y (2026-12-11)
 
 - **A06** : `setMode('system')` écoute `prefers-color-scheme` (+ `disposeModeListener`).

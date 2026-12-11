@@ -11,6 +11,9 @@ const requiredUnivers = [
   'saas-tech-modern',
   'premium',
   'family',
+  'commerce-editorial',
+  'industrial-precision',
+  'coastal-living',
 ];
 const requiredThemes = [
   'white',
@@ -20,6 +23,9 @@ const requiredThemes = [
   'maroon-light',
   'orange',
   'red',
+  'mineral',
+  'cobalt-steel',
+  'ocean',
 ];
 const requiredTokens = [
   '--nova-display-tracking',
@@ -91,4 +97,4 @@ if (errors > 0) {
   process.exit(1);
 }
 
-console.log('[OK] Audit directionnel Nova 1.6 validé (univers ×8, palettes ×7, canvas pale, naming).');
+console.log('[OK] Audit directionnel Nova 1.7 validé (univers ×11, palettes ×10, canvas pale, naming).');

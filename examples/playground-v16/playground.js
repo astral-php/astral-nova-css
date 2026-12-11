@@ -31,6 +31,9 @@ const LAB_LABELS = {
   'editorial-dark': 'Editorial',
   'saas-tech-modern': 'Tech',
   'warm-atelier-light': 'Atelier',
+  'commerce-editorial': 'Commerce',
+  'industrial-precision': 'Industrial',
+  'coastal-living': 'Coastal',
 };
 
 /** Pages contenu (pas les vitrines univers / hub) */

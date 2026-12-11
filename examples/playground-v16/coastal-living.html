@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="coastal-living" data-nova-theme="ocean" data-nova-mode="light" data-pg-force-univers>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS 1.7 — univers Coastal Living × ocean.">
+  <title>Coastal Living — Nova playground v1.7</title>
+  <link rel="stylesheet" href="../../dist/nova.css?v=17-170">
+  <link rel="stylesheet" href="./playground.css?v=17-170">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova</a>
+      <nav class="pg-nav-links" aria-label="Navigation">
+        <a href="./univers.html">Univers</a>
+        <a href="./composants.html">Composants</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="pg-container nova-stack" style="padding-block:2rem;gap:2rem">
+    <header class="nova-stack" style="gap:.75rem">
+      <p class="nova-eyebrow">Hospitality · 1.7</p>
+      <h1 class="nova-display">Coastal Living</h1>
+      <p class="nova-lead" style="max-width:38rem">Hébergement, galerie et réservation — rythme aéré, accents océan / sable.</p>
+    </header>
+
+    <section class="nova-hero nova-hero--cover" style="--nova-hero-image:linear-gradient(135deg,var(--nova-primary-soft),var(--nova-surface-hover));min-height:14rem;border-radius:var(--nova-radius-lg);overflow:hidden">
+      <div class="nova-hero-inner">
+        <p class="nova-eyebrow">Côte Atlantique</p>
+        <h2 class="nova-display" style="font-size:clamp(1.6rem,3vw,2.2rem)">Villa Horizon</h2>
+        <p>4 chambres · vue mer · 2–12 août</p>
+        <button type="button" class="nova-btn nova-btn-primary">Réserver</button>
+      </div>
+    </section>
+
+    <section class="nova-grid" style="grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem" aria-label="Galerie">
+      <div class="nova-thumb" style="aspect-ratio:1;background:var(--nova-primary-soft);border-radius:var(--nova-radius-md)"></div>
+      <div class="nova-thumb" style="aspect-ratio:1;background:var(--nova-surface-hover);border-radius:var(--nova-radius-md)"></div>
+      <div class="nova-thumb" style="aspect-ratio:1;background:color-mix(in oklch,var(--nova-primary) 22%,transparent);border-radius:var(--nova-radius-md)"></div>
+    </section>
+  </main>
+  <script type="module" src="./playground.js?v=17-170"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* Palette ocean — pétrole / sable (Coastal Living 1.7) */
+[data-nova-theme="ocean"] {
+  color-scheme:light;
+
+  --nova-primary: #0f6b7a;
+  --nova-primary-hover: #0b5561;
+  --nova-primary-contrast: #fff;
+  --nova-background: #f5f8fa;
+  --nova-surface: #fff;
+  --nova-surface-hover: #e8f1f4;
+  --nova-surface-elevated: #fff;
+  --nova-text: #1c2b33;
+  --nova-text-muted: #5a7380;
+  --nova-text-secondary: #5a7380;
+  --nova-border: #c5d5dc;
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+  --nova-focus-ring: #0f6b7a;
+  --nova-success: #15803d;
+  --nova-warning: #a16207;
+  --nova-danger: #b91c1c;
+  --nova-danger-contrast: #fff;
+  --nova-info: #0284c7;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+  --nova-success-soft: #ecfdf3;
+  --nova-warning-soft: #fffaeb;
+  --nova-danger-soft: #fef3f2;
+  --nova-info-soft: #e0f2fe;
+  --nova-success-contrast: #14532d;
+  --nova-warning-contrast: #713f12;
+  --nova-info-contrast: #0c4a6e;
+  --nova-accent: var(--nova-primary);
+}
+
+[data-nova-theme="ocean"][data-nova-mode="dark"] {
+  color-scheme:dark;
+
+  --nova-primary: #5ec4d4;
+  --nova-primary-hover: #8ad6e2;
+  --nova-primary-contrast: #0a1e24;
+  --nova-background: #0c161a;
+  --nova-surface: #152228;
+  --nova-surface-hover: #1d2f37;
+  --nova-surface-elevated: #1d2f37;
+  --nova-text: #e6f0f3;
+  --nova-text-muted: #8fa9b5;
+  --nova-text-secondary: #8fa9b5;
+  --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+  --nova-focus-ring: #5ec4d4;
+  --nova-success: #4ade80;
+  --nova-warning: #facc15;
+  --nova-danger: #fca5a5;
+  --nova-danger-contrast: #0a1e24;
+  --nova-info: #7dd3fc;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 16%, transparent);
+  --nova-success-soft: #123a2a;
+  --nova-warning-soft: #3b2b12;
+  --nova-danger-soft: #421d1b;
+  --nova-info-soft: #132f45;
+  --nova-success-contrast: #dcfce7;
+  --nova-warning-contrast: #fef3c7;
+  --nova-info-contrast: #e0f2fe;
+  --nova-accent: var(--nova-primary);
+}

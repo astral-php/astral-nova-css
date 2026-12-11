@@ -1,0 +1,70 @@
+/* Univers commerce-editorial — typo / rythme Shop premium (couleurs = data-nova-theme, ex. mineral).
+   Usage : <html data-nova-univers="commerce-editorial" data-nova-theme="mineral" data-nova-mode="light"> */
+
+[data-nova-univers="commerce-editorial"] {
+  --nova-font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --nova-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --nova-radius-sm: 0.25rem;
+  --nova-radius-md: 0.5rem;
+  --nova-radius-lg: 0.5rem;
+  --nova-radius-xl: 0.75rem;
+  --nova-shadow-card: 0 20px 40px -28px color-mix(in oklch, var(--nova-text, #202923) 18%, transparent);
+  --nova-container-width: 72rem;
+  --nova-text-display: clamp(2rem, 3.2vw, 2.85rem);
+  --nova-surface-mode: raw;
+}
+
+/* Fallback si aucune palette */
+[data-nova-univers="commerce-editorial"]:not([data-nova-theme]) {
+  color-scheme: light;
+  --nova-background: #f8f7f2;
+  --nova-surface: #fff;
+  --nova-surface-elevated: #fff;
+  --nova-surface-hover: #f0efe8;
+  --nova-text: #202923;
+  --nova-text-muted: #526057;
+  --nova-text-secondary: #526057;
+  --nova-primary: #254d3c;
+  --nova-primary-contrast: #fff;
+  --nova-primary-hover: #1c3d2f;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+  --nova-border: #d6dcd4;
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+  --nova-focus-ring: var(--nova-primary);
+  --nova-success: #15803d;
+  --nova-warning: #a16207;
+  --nova-danger: #b91c1c;
+  --nova-danger-contrast: #fff;
+  --nova-info: #0f766e;
+  --nova-success-soft: #ecfdf3;
+  --nova-warning-soft: #fffaeb;
+  --nova-danger-soft: #fef3f2;
+  --nova-info-soft: #f0fdfa;
+}
+
+[data-nova-univers="commerce-editorial"]:not([data-nova-theme])[data-nova-mode="dark"] {
+  color-scheme: dark;
+  --nova-background: #131b17;
+  --nova-surface: #202c25;
+  --nova-surface-elevated: #2a3a31;
+  --nova-surface-hover: #2a3a31;
+  --nova-text: #f0f4ef;
+  --nova-text-muted: #b9c9bd;
+  --nova-text-secondary: #b9c9bd;
+  --nova-primary: #a7d4b5;
+  --nova-primary-contrast: #13251a;
+  --nova-primary-hover: #c5e6cf;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 16%, transparent);
+  --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+  --nova-focus-ring: var(--nova-primary);
+  --nova-success: #4ade80;
+  --nova-warning: #facc15;
+  --nova-danger: #fca5a5;
+  --nova-danger-contrast: #13251a;
+  --nova-info: #5eead4;
+  --nova-success-soft: #123a2a;
+  --nova-warning-soft: #3b2b12;
+  --nova-danger-soft: #421d1b;
+  --nova-info-soft: #134e4a;
+}

@@ -4,7 +4,10 @@ import { readFile } from 'node:fs/promises';
 
 test('theme module exposes the documented palette identifiers', async () => {
   const source = await readFile(new URL('../../src/javascript/theme.js', import.meta.url), 'utf8');
-  for (const name of ['white', 'blue', 'maroon-light', 'red', 'indigo', 'orange', 'green']) {
+  for (const name of [
+    'white', 'blue', 'maroon-light', 'red', 'indigo', 'orange', 'green',
+    'mineral', 'cobalt-steel', 'ocean',
+  ]) {
     assert.ok(source.includes(`'${name}'`));
   }
 });
@@ -22,6 +25,9 @@ test('theme module exposes univers API with aliases', async () => {
   assert.ok(source.includes("'storybook-parchment'"));
   assert.ok(source.includes("'atelier-black'"));
   assert.ok(source.includes("'atelier-noir'"));
+  assert.ok(source.includes("'commerce-editorial'"));
+  assert.ok(source.includes("'industrial-precision'"));
+  assert.ok(source.includes("'coastal-living'"));
   assert.ok(source.includes('supportsCanvasPale'));
   assert.ok(source.includes('setCanvas'));
   assert.ok(source.includes('isPaletteUnivers'));

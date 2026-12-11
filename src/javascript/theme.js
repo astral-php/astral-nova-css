@@ -1,4 +1,7 @@
-const THEMES = new Set(['white', 'blue', 'maroon-light', 'red', 'indigo', 'orange', 'green']);
+const THEMES = new Set([
+  'white', 'blue', 'maroon-light', 'red', 'indigo', 'orange', 'green',
+  'mineral', 'cobalt-steel', 'ocean',
+]);
 const UNIVERS_CANONICAL = new Set([
   'editorial-dark',
   'swiss-minimal-light',
@@ -8,6 +11,9 @@ const UNIVERS_CANONICAL = new Set([
   'premium',
   'family',
   'atelier-black',
+  'commerce-editorial',
+  'industrial-precision',
+  'coastal-living',
 ]);
 const UNIVERS_ALIASES = {
   'swiss-light': 'swiss-minimal-light',
@@ -19,16 +25,30 @@ const UNIVERS_ALIASES = {
   'storybook-parchment': 'family',
   /** Studio minimal gold / noir */
   'atelier-noir': 'atelier-black',
+  /** Métier 1.7 */
+  commerce: 'commerce-editorial',
+  industrial: 'industrial-precision',
+  coastal: 'coastal-living',
 };
 const MODES = new Set(['light', 'dark', 'system']);
 const CANVAS = new Set(['brand', 'pale']);
 /** Univers à identité forte — pas de canvas pale */
-const CANVAS_PALE_BLOCKED = new Set(['family', 'atelier-black', 'editorial-dark', 'dev']);
+const CANVAS_PALE_BLOCKED = new Set([
+  'family', 'atelier-black', 'editorial-dark', 'dev',
+  'commerce-editorial', 'industrial-precision', 'coastal-living',
+]);
 const CANVAS_PALE_UNIVERS = new Set([
   'swiss-minimal-light',
   'saas-tech-modern',
   'warm-atelier-light',
   'premium',
+]);
+/** Univers direction-only (couleurs via data-nova-theme) */
+const PALETTE_UNIVERS = new Set([
+  'premium',
+  'commerce-editorial',
+  'industrial-precision',
+  'coastal-living',
 ]);
 
 /** Aligné shell CSS : overlay sidebar ≤ 64rem (= --nova-md). */
@@ -132,9 +152,9 @@ export const theme = {
     if (root) delete root.dataset.novaUnivers;
     normalizeThemeState(this);
   },
-  /** Univers « premium » = typo seule ; les couleurs viennent de data-nova-theme */
+  /** Univers direction-only ; les couleurs viennent de data-nova-theme */
   isPaletteUnivers(name = this.getUnivers()) {
-    return resolveUnivers(name ?? '') === 'premium';
+    return PALETTE_UNIVERS.has(resolveUnivers(name ?? ''));
   },
   /**
    * Canvas pale — toute couleur Premium (7) + palettes apps + swiss/tech/atelier.

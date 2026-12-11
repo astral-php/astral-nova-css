@@ -5,6 +5,9 @@
 @import url("./palettes/indigo.css");
 @import url("./palettes/orange.css");
 @import url("./palettes/green.css");
+@import url("./palettes/mineral.css");
+@import url("./palettes/cobalt-steel.css");
+@import url("./palettes/ocean.css");
 
 /* v1.5 — univers sectoriels (data-nova-univers) */
 @import url("./univers/index.css");

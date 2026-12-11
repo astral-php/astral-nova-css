@@ -1,0 +1,69 @@
+/* Univers industrial-precision — typo compacte B2B (couleurs = data-nova-theme, ex. cobalt-steel). */
+
+[data-nova-univers="industrial-precision"] {
+  --nova-font-display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --nova-font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --nova-radius-sm: 0.125rem;
+  --nova-radius-md: 0.25rem;
+  --nova-radius-lg: 0.375rem;
+  --nova-radius-xl: 0.5rem;
+  --nova-shadow-card: 0 12px 28px -20px color-mix(in oklch, var(--nova-text, #1a2332) 20%, transparent);
+  --nova-container-width: 74rem;
+  --nova-text-display: clamp(1.75rem, 2.6vw, 2.35rem);
+
+  font-variant-numeric: tabular-nums;
+}
+
+[data-nova-univers="industrial-precision"]:not([data-nova-theme]) {
+  color-scheme: light;
+  --nova-background: #f4f6f8;
+  --nova-surface: #fff;
+  --nova-surface-elevated: #fff;
+  --nova-surface-hover: #e8eef4;
+  --nova-text: #1a2332;
+  --nova-text-muted: #5a6578;
+  --nova-text-secondary: #5a6578;
+  --nova-primary: #1e4d8c;
+  --nova-primary-contrast: #fff;
+  --nova-primary-hover: #173d70;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 12%, transparent);
+  --nova-border: #c8d0da;
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 22%, transparent);
+  --nova-focus-ring: var(--nova-primary);
+  --nova-success: #15803d;
+  --nova-warning: #a16207;
+  --nova-danger: #b91c1c;
+  --nova-danger-contrast: #fff;
+  --nova-info: #0369a1;
+  --nova-success-soft: #ecfdf3;
+  --nova-warning-soft: #fffaeb;
+  --nova-danger-soft: #fef3f2;
+  --nova-info-soft: #eff8ff;
+}
+
+[data-nova-univers="industrial-precision"]:not([data-nova-theme])[data-nova-mode="dark"] {
+  color-scheme: dark;
+  --nova-background: #0e141c;
+  --nova-surface: #17202b;
+  --nova-surface-elevated: #1f2b3a;
+  --nova-surface-hover: #1f2b3a;
+  --nova-text: #e8eef5;
+  --nova-text-muted: #9aa8bc;
+  --nova-text-secondary: #9aa8bc;
+  --nova-primary: #6ba3e0;
+  --nova-primary-contrast: #0a1628;
+  --nova-primary-hover: #93c0ef;
+  --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 16%, transparent);
+  --nova-border: color-mix(in oklch, var(--nova-text) 14%, transparent);
+  --nova-border-strong: color-mix(in oklch, var(--nova-text) 24%, transparent);
+  --nova-focus-ring: var(--nova-primary);
+  --nova-success: #4ade80;
+  --nova-warning: #facc15;
+  --nova-danger: #fca5a5;
+  --nova-danger-contrast: #0a1628;
+  --nova-info: #7dd3fc;
+  --nova-success-soft: #123a2a;
+  --nova-warning-soft: #3b2b12;
+  --nova-danger-soft: #421d1b;
+  --nova-info-soft: #132f45;
+}

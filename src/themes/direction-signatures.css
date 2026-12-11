@@ -146,6 +146,54 @@
   --nova-motion-spotlight-color: rgba(180, 130, 70, 0.08);
 }
 
+/* Commerce Editorial — serif posée, reveal produit doux */
+[data-nova-univers="commerce-editorial"] {
+  --nova-display-tracking: -0.028em;
+  --nova-display-leading: 1.08;
+  --nova-body-leading: 1.55;
+  --nova-measure: 58ch;
+  --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nova-duration-reveal: 400ms;
+  --nova-motion-distance-md: 18px;
+  --nova-motion-duration-base: 180ms;
+  --nova-motion-duration-slow: 400ms;
+  --nova-motion-stagger-step: 55ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+  --nova-motion-spotlight-color: rgba(37, 77, 60, 0.08);
+}
+
+/* Industrial Precision — géométrie nette, feedback court */
+[data-nova-univers="industrial-precision"] {
+  --nova-display-tracking: -0.04em;
+  --nova-display-leading: 1.05;
+  --nova-body-leading: 1.45;
+  --nova-measure: 68ch;
+  --nova-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nova-duration-reveal: 320ms;
+  --nova-motion-distance-md: 12px;
+  --nova-motion-duration-base: 160ms;
+  --nova-motion-duration-slow: 320ms;
+  --nova-motion-stagger-step: 40ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+  --nova-motion-spotlight-color: rgba(30, 77, 140, 0.09);
+}
+
+/* Coastal Living — ample, fondu aéré */
+[data-nova-univers="coastal-living"] {
+  --nova-display-tracking: -0.03em;
+  --nova-display-leading: 1.12;
+  --nova-body-leading: 1.65;
+  --nova-measure: 60ch;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nova-duration-reveal: 560ms;
+  --nova-motion-distance-md: 22px;
+  --nova-motion-duration-base: 420ms;
+  --nova-motion-duration-slow: 680ms;
+  --nova-motion-stagger-step: 70ms;
+  --nova-motion-ease-out-expo: var(--nova-ease-out);
+  --nova-motion-spotlight-color: rgba(15, 107, 122, 0.08);
+}
+
 /* Canvas pale (attribut canvas, pas un univers) */
 [data-nova-canvas="pale"] {
   --nova-display-tracking: -0.024em;
@@ -157,7 +205,7 @@
   --nova-motion-ease-out-expo: var(--nova-ease-out);
 }
 
-/* --- Palettes (7) — modulateurs direction seuls (pas de rewrite couleur) --- */
+/* --- Palettes — modulateurs direction seuls (pas de rewrite couleur) --- */
 
 [data-nova-theme="white"] {
   --nova-display-tracking: -0.022em;
@@ -199,4 +247,22 @@
   --nova-display-tracking: -0.028em;
   --nova-duration-reveal: 520ms;
   --nova-ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+[data-nova-theme="mineral"] {
+  --nova-display-tracking: -0.026em;
+  --nova-duration-reveal: 400ms;
+  --nova-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-nova-theme="cobalt-steel"] {
+  --nova-display-tracking: -0.036em;
+  --nova-duration-reveal: 320ms;
+  --nova-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-nova-theme="ocean"] {
+  --nova-display-tracking: -0.024em;
+  --nova-duration-reveal: 560ms;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }

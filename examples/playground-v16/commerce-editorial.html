@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr" data-nova-univers="commerce-editorial" data-nova-theme="mineral" data-nova-mode="light" data-nova-surface="raw" data-pg-force-univers>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova CSS 1.7 — univers Commerce Editorial × palette mineral.">
+  <title>Commerce Editorial — Nova playground v1.7</title>
+  <link rel="stylesheet" href="../../dist/nova.css?v=17-170">
+  <link rel="stylesheet" href="./playground.css?v=17-170">
+</head>
+<body class="pg">
+  <a class="nova-skip-link" href="#main">Aller au contenu</a>
+  <header class="pg-nav">
+    <div class="pg-container pg-nav-inner">
+      <a class="pg-brand" href="./index.html">Nova</a>
+      <nav class="pg-nav-links" aria-label="Navigation">
+        <a href="./univers.html">Univers</a>
+        <a href="./composants.html">Composants</a>
+        <a href="./shop.html">Shop</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="pg-container nova-stack" style="padding-block:2rem;gap:2rem">
+    <header class="nova-stack" style="gap:.75rem">
+      <p class="nova-eyebrow">Maison Astral · 1.7</p>
+      <h1 class="nova-display">Commerce Editorial</h1>
+      <p class="nova-lead" style="max-width:38rem">Grille éditoriale, fiche produit et panier — typo serif, palette mineral, sans Motion.</p>
+      <div class="nova-cluster" style="gap:.5rem">
+        <span class="nova-badge">mineral</span>
+        <span class="nova-badge nova-badge--info">clair / sombre</span>
+        <span class="nova-badge">pas de canvas pale</span>
+      </div>
+    </header>
+
+    <section class="nova-stack" style="gap:1rem" aria-labelledby="cat">
+      <h2 id="cat" class="nova-heading">Collection</h2>
+      <div class="nova-grid" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem">
+        <article class="nova-card">
+          <div class="nova-thumb" style="aspect-ratio:4/5;background:var(--nova-primary-soft)"></div>
+          <h3 class="nova-heading" style="font-size:1.1rem;margin:.85rem 0 .35rem">Fauteuil Pinède</h3>
+          <p class="nova-text-muted" style="margin:0">Ivoire · lin</p>
+          <p style="margin:.5rem 0 0;font-variant-numeric:tabular-nums"><strong>420 €</strong></p>
+        </article>
+        <article class="nova-card">
+          <div class="nova-thumb" style="aspect-ratio:4/5;background:var(--nova-surface-hover)"></div>
+          <h3 class="nova-heading" style="font-size:1.1rem;margin:.85rem 0 .35rem">Lampe Mineral</h3>
+          <p class="nova-text-muted" style="margin:0">Pierre · laiton</p>
+          <p style="margin:.5rem 0 0;font-variant-numeric:tabular-nums"><strong>185 €</strong></p>
+        </article>
+        <article class="nova-card">
+          <div class="nova-thumb" style="aspect-ratio:4/5;background:color-mix(in oklch,var(--nova-primary) 18%,transparent)"></div>
+          <h3 class="nova-heading" style="font-size:1.1rem;margin:.85rem 0 .35rem">Vase Encre</h3>
+          <p class="nova-text-muted" style="margin:0">Céramique</p>
+          <p style="margin:.5rem 0 0;font-variant-numeric:tabular-nums"><strong>96 €</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="nova-card nova-stack" style="gap:1rem;padding:1.25rem" aria-labelledby="fiche">
+      <h2 id="fiche" class="nova-heading">Fiche produit</h2>
+      <p>Stock limité · livraison atelier 5–8 jours.</p>
+      <div class="nova-cluster" style="gap:.75rem">
+        <button type="button" class="nova-btn nova-btn-primary">Ajouter au panier</button>
+        <button type="button" class="nova-btn nova-btn-outline">Liste d’envies</button>
+      </div>
+    </section>
+
+    <section class="nova-card" aria-labelledby="panier">
+      <h2 id="panier" class="nova-heading" style="margin-top:0">Panier</h2>
+      <dl class="nova-description-list">
+        <div><dt>Fauteuil Pinède</dt><dd>420 €</dd></div>
+        <div><dt>Livraison</dt><dd>Offerte</dd></div>
+        <div><dt>Total</dt><dd><strong>420 €</strong></dd></div>
+      </dl>
+      <button type="button" class="nova-btn nova-btn-primary" style="margin-top:1rem">Checkout</button>
+    </section>
+  </main>
+  <script type="module" src="./playground.js?v=17-170"></script>
+</body>
+</html>

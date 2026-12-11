@@ -4,7 +4,7 @@
 
 /* Opt-out identité forte (A10) : family, atelier-black, editorial-dark, dev (+ alias). */
 /* Surfaces soft (toujours, y compris canvas pale) */
-[data-nova-theme]:not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
+[data-nova-theme]:not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
   --nova-surface: color-mix(in oklch, var(--nova-primary) 4%, #ffffff);
   --nova-surface-hover: color-mix(in oklch, var(--nova-primary) 7%, #ffffff);
   --nova-surface-elevated: #ffffff;
@@ -17,11 +17,11 @@
 }
 
 /* Fond teinté page — hors canvas pale (sinon spécificité > pale et le blanc ne passe pas) */
-[data-nova-theme]:not([data-nova-canvas="pale"]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
+[data-nova-theme]:not([data-nova-canvas="pale"]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
   --nova-background: color-mix(in oklch, var(--nova-primary) 3%, #fafafa);
 }
 
-[data-nova-theme][data-nova-mode="dark"]:not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
+[data-nova-theme][data-nova-mode="dark"]:not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]) {
   --nova-background: color-mix(in oklch, var(--nova-primary) 6%, #0c0c0f);
   --nova-surface: color-mix(in oklch, var(--nova-primary) 8%, #141418);
   --nova-surface-hover: color-mix(in oklch, var(--nova-primary) 12%, #1a1a20);
@@ -35,14 +35,14 @@
 }
 
 /* Univers sectoriels (hors palette) — cards / tables soft, sauf raw / identité forte / premium */
-[data-nova-univers]:not([data-nova-theme]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]):not([data-nova-univers="premium"]) {
+[data-nova-univers]:not([data-nova-theme]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]):not([data-nova-univers="premium"]) {
   --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 8%, transparent);
   --nova-card-bg: #ffffff;
   --nova-table-bg: #ffffff;
   --nova-table-stripe: color-mix(in oklch, var(--nova-primary) 6%, #ffffff);
 }
 
-[data-nova-univers]:not([data-nova-theme]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]):not([data-nova-univers="premium"])[data-nova-mode="dark"] {
+[data-nova-univers]:not([data-nova-theme]):not([data-nova-surface="raw"]):not([data-nova-univers="family"]):not([data-nova-univers="storybook-parchment"]):not([data-nova-univers="atelier-black"]):not([data-nova-univers="atelier-noir"]):not([data-nova-univers="commerce-editorial"]):not([data-nova-univers="industrial-precision"]):not([data-nova-univers="coastal-living"]):not([data-nova-univers="commerce"]):not([data-nova-univers="industrial"]):not([data-nova-univers="coastal"]):not([data-nova-univers="editorial-dark"]):not([data-nova-univers="dev"]):not([data-nova-univers="astral-dev"]):not([data-nova-univers="premium"])[data-nova-mode="dark"] {
   --nova-primary-soft: color-mix(in oklch, var(--nova-primary) 14%, transparent);
   --nova-card-bg: var(--nova-surface-elevated, var(--nova-surface));
   --nova-table-bg: var(--nova-surface);

@@ -8,15 +8,19 @@ describe('nova direction signatures (1.6)', () => {
     assert.match(index, /direction-signatures\.css/);
   });
 
-  it('couvre les 8 univers et 7 palettes', () => {
+  it('couvre les 11 univers et 10 palettes', () => {
     const css = readFileSync('src/themes/direction-signatures.css', 'utf8');
     for (const u of [
       'atelier-black', 'warm-atelier-light', 'editorial-dark', 'swiss-minimal-light',
       'dev', 'saas-tech-modern', 'premium', 'family',
+      'commerce-editorial', 'industrial-precision', 'coastal-living',
     ]) {
       assert.match(css, new RegExp(`\\[data-nova-univers="${u}"\\]`));
     }
-    for (const t of ['white', 'blue', 'green', 'indigo', 'maroon-light', 'orange', 'red']) {
+    for (const t of [
+      'white', 'blue', 'green', 'indigo', 'maroon-light', 'orange', 'red',
+      'mineral', 'cobalt-steel', 'ocean',
+    ]) {
       assert.match(css, new RegExp(`\\[data-nova-theme="${t}"\\]`));
     }
     assert.match(css, /\[data-nova-canvas="pale"\]/);
